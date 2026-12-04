@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/upload-test.yml"
+      - "samples/upload_test.trigger"
 
 permissions:
   contents: write
