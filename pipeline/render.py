@@ -202,50 +202,66 @@ def is_key(word):
     return bool(re.search(r"[\d$%]", word))
 
 
+_BRAIN = {}
+
+
 def countdown(tt, start, secs, accent):
-    """Big countdown: glowing gradient ring with ticks, flipping number, red + shake for the last 3."""
-    size = 560
-    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    c = size / 2
+    """Brain-shaped countdown: the brain is full of colour and drains as time runs out,
+    with a moving liquid surface, jigsaw lines and a bouncing number. Red + shake for the last 3."""
+    if not _BRAIN:
+        _BRAIN["mask"] = Image.open(TEMPLATES / "brain_mask.png").convert("L")
+        _BRAIN["lines"] = Image.open(TEMPLATES / "brain_lines.png").convert("RGBA")
+    mask, lines = _BRAIN["mask"], _BRAIN["lines"]
+    size = mask.width
     el = tt - start
     remaining = max(0.0, secs - el)
     frac = remaining / secs
-    hot = remaining <= 3 and remaining > 0
+    hot = 0 < remaining <= 3
     col = (255, 77, 94) if hot else accent
-    # soft glow pulse each second
     beat = 1 - min(1.0, (el % 1.0) / 0.5)
-    glow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    gr = 190 + 30 * beat
-    ImageDraw.Draw(glow).ellipse((c - gr, c - gr, c + gr, c + gr), fill=(*col, int(70 + 60 * beat)))
-    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
-    # dark disc + ticks
-    d.ellipse((c - 215, c - 215, c + 215, c + 215), fill=(14, 18, 44, 235))
-    for k in range(60):
-        a = math.radians(k * 6 - 90)
-        r1, r2 = (236, 262) if k % 5 == 0 else (244, 258)
-        on = k / 60 < frac
-        d.line((c + r1 * math.cos(a), c + r1 * math.sin(a), c + r2 * math.cos(a), c + r2 * math.sin(a)),
-               fill=(*col, 255) if on else (255, 255, 255, 50), width=6 if k % 5 == 0 else 3)
-    # progress arc + head dot
-    if frac > 0:
-        d.arc((c - 205, c - 205, c + 205, c + 205), -90, -90 + 360 * frac, fill=(*col, 255), width=26)
-        a = math.radians(-90 + 360 * frac)
-        hx, hy = c + 205 * math.cos(a), c + 205 * math.sin(a)
-        d.ellipse((hx - 20, hy - 20, hx + 20, hy + 20), fill=(255, 255, 255, 255))
-    # number with flip-bounce
+    pad = 60
+    im = Image.new("RGBA", (size + 2 * pad, size + 2 * pad), (0, 0, 0, 0))
+    # glow behind the brain, pulsing every second
+    glow = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    glow.paste(Image.new("RGBA", mask.size, (*col, int(110 + 90 * beat))), (pad, pad), mask)
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(28 + 10 * beat)))
+    # empty brain
+    body = Image.new("RGBA", mask.size, (14, 18, 44, 240))
+    # liquid: level drops as time runs out, surface waves
+    liquid = Image.new("RGBA", mask.size, (0, 0, 0, 0))
+    ld = ImageDraw.Draw(liquid)
+    level = size * (1 - frac) + 10
+    pts = [(x, level + 10 * math.sin(x / 38 + el * 5) + 5 * math.sin(x / 17 - el * 7)) for x in range(0, size + 8, 8)]
+    ld.polygon(pts + [(size, size), (0, size)], fill=(*col, 255))
+    # lighter band near the surface for depth
+    ld.line(pts, fill=tuple(min(255, c + 70) for c in col) + (255,), width=10)
+    # bubbles rising
+    for k in range(7):
+        bx = (k * 73 + 40) % (size - 60) + 30
+        by = size - ((el * 120 + k * 61) % max(1, size - level + 1))
+        if by > level + 15:
+            r = 5 + k % 3 * 3
+            ld.ellipse((bx - r, by - r, bx + r, by + r), outline=(255, 255, 255, 140), width=3)
+    body.alpha_composite(liquid)
+    im.paste(body, (pad, pad), mask)
+    im.alpha_composite(lines, (pad, pad))
+    d = ImageDraw.Draw(im)
+    c = im.width / 2
+    cy = im.height / 2 + 10
     if remaining > 0:
         n = int(math.ceil(remaining))
-        ph = 1 - (remaining - (n - 1))          # 0 at the start of this second
+        ph = 1 - (remaining - (n - 1))
         sc = 1 + 0.45 * max(0.0, 1 - ph / 0.25)
-        f = font("Display", int(230 * sc))
-        d.text((c + 6, c + 14), str(n), font=f, fill=(0, 0, 0, 120), anchor="mm")
-        d.text((c, c + 6), str(n), font=f, fill=(255, 255, 255, 255), anchor="mm")
+        f = font("Display", int(220 * sc))
+        d.text((c + 7, cy + 13), str(n), font=f, fill=(0, 0, 0, 140), anchor="mm")
+        d.text((c, cy + 4), str(n), font=f, fill=(255, 255, 255, 255), anchor="mm", stroke_width=6,
+               stroke_fill=(14, 18, 44, 255))
     else:
-        f = font("Display", 120)
-        d.text((c, c - 30), "TIME'S", font=f, fill=(*col, 255), anchor="mm")
-        d.text((c, c + 80), "UP!", font=f, fill=(255, 255, 255, 255), anchor="mm")
-    shake = (math.sin(el * 70) * 9 if hot and (el % 1.0) < 0.3 else 0)
+        f = font("Display", 92)
+        d.text((c, cy - 45), "TIME'S", font=f, fill=(*col, 255), anchor="mm", stroke_width=6, stroke_fill=(14, 18, 44, 255))
+        d.text((c, cy + 50), "UP!", font=f, fill=(255, 255, 255, 255), anchor="mm", stroke_width=6,
+               stroke_fill=(14, 18, 44, 255))
+    shake = math.sin(el * 70) * 10 if hot and (el % 1.0) < 0.3 else 0
     return im, shake
 
 
@@ -450,11 +466,6 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
         if tt >= span["hook"][0] and tt < span["outro"][0]:
             bp = ease_out((tt - span["hook"][0]) / 0.45)
             paste(frame, badge, W / 2, 150 + (1 - bp) * -120, bp)
-            foot = 0.9 * (1 - ease_out((tt - span["timer"][0]) / 0.3) + ease_out((tt - span["reveal"][0]) / 0.3)
-                         if tt >= span["timer"][0] else 1)
-            if foot > 0.01:
-                paste(frame, small_logo, 106, H - 104, foot)
-                paste(frame, handle, W / 2 + 40, H - 104, foot)
 
         a, b = span["hook"]
         if a <= tt < b + 0.3:
@@ -513,7 +524,7 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
             pp = back_out((tt - a) / 0.4)
             paste(frame, prompt_layer, W / 2, 1230, min(1, max(0, pp)) * fade, max(0.01, pp))
             ring, shake = countdown(tt, a, timer_s, accent)
-            paste(frame, ring, W / 2 + shake, 1560, p * fade, 0.6 + 0.4 * back_out((tt - a) / 0.5))
+            paste(frame, ring, W / 2 + shake, 1610, p * fade, 1.0 * (0.6 + 0.4 * back_out((tt - a) / 0.5)))
 
         a, b = span["reveal"]
         if a <= tt < b + 0.3:
