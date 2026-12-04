@@ -1,2 +1,2 @@
 
-Fri Dec  4 21:17:59 +04 2026 render-ahead
+Fri Dec  4 23:37:22 +04 2026 re-render with pronunciation fixes + audio review

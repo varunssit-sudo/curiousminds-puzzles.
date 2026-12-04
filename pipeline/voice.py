@@ -128,3 +128,24 @@ def spoken_money(text):
         return f"{w} and {words(c)} cent{'s' if c != 1 else ''}" if c else w
 
     return re.sub(r"\$(\d[\d,]*|)(?:\.(\d{2}))?", rep, text)
+
+
+SYMBOLS = [("→", " to "), ("->", " to "), ("×", " times "), ("÷", " divided by "), ("²", " squared"),
+           ("³", " cubed"), (" = ", " equals "), ("=", " equals "), (" + ", " plus "), (" − ", " minus "),
+           ("%", " percent"), ("&", " and "), ("≈", " about "), ("…", "..."), ("–", ", "), ("—", ", "),
+           (" v ", " versus "), ("½", " a half"), ("¼", " a quarter")]
+
+
+def spoken_text(text):
+    """Everything the voice reads: money in words, symbols as words, no stray characters."""
+    import re
+    parts = re.split(r"(<[^>]+>)", spoken_money(text))   # keep <break .../> tags untouched
+    for i, part in enumerate(parts):
+        if part.startswith("<"):
+            continue
+        for a, b in SYMBOLS:
+            part = part.replace(a, b)
+        parts[i] = re.sub(r"(\d)\s*x\s*(\d)", r"\1 times \2", part)       # 3 x 4
+    out = "".join(parts)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    return out.strip()

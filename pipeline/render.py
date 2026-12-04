@@ -365,7 +365,14 @@ def read_audio(path):
     return np.frombuffer(out, dtype=np.int16).astype(np.float32) / 32768
 
 
-def mix(total, events, bed_gain=0.10):
+def tpl():
+    import json
+    from common import ROOT
+    return json.loads((ROOT / "config" / "template.json").read_text(encoding="utf-8"))
+
+
+def mix(total, events, bed_gain=None):
+    bed_gain = tpl().get("music_bed_gain", 0.10) if bed_gain is None else bed_gain
     track = np.zeros(int(total * SR) + SR, dtype=np.float32)
     bed = read_audio(SFX / "bed.wav")
     n = len(track)
@@ -403,6 +410,8 @@ def write_wav(path, x):
 
 # ---------- render ----------
 def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None):
+    from common import screen_puzzle
+    puzzle = screen_puzzle(puzzle)
     """voices: dict hook/puzzle/prompt/reveal/outro -> (mp3 path, duration)."""
     accent = hex_rgb(level_cfg["accent"])
     bg = Image.open(TEMPLATES / "background.png").convert("RGBA")
@@ -421,13 +430,14 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
         beats.append((name, t, t + dur))
         t += dur
 
-    beat("intro", 1.5)
+    T = tpl()
+    beat("intro", T["timings_s"]["intro"])
     beat("hook", voices["hook"][1] + 0.35)
     beat("puzzle", voices["puzzle"][1] + 0.5)
-    cd_delay = voices["prompt"][1] + 0.5               # countdown starts after the "pause and comment" line
+    cd_delay = voices["prompt"][1] + T["timings_s"]["countdown_after_prompt"]               # countdown starts after the "pause and comment" line
     beat("timer", cd_delay + timer_s + 0.4)
     beat("reveal", voices["reveal_intro"][1] + 0.5 + voices["reveal"][1] + 0.9)
-    beat("outro", max(3.0, voices["outro"][1] + 1.0))
+    beat("outro", max(T["timings_s"]["outro_min"], voices["outro"][1] + 1.0))
     total = t
     span = {n: (a, b) for n, a, b in beats}
 
@@ -781,23 +791,22 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
         raise RuntimeError("ffmpeg video encode failed")
 
     # audio
-    events = [(0.0, read_audio(SFX / "sparkle.wav"), 0.55, False),
-              (0.12, read_audio(SFX / "pop.wav"), 0.8, False),
-              (span["outro"][0], read_audio(SFX / "chime.wav"), 0.45, False),
-              (span["outro"][0] + 0.45, read_audio(SFX / "pop.wav"), 0.6, False),
-              (span["hook"][0] - 0.05, read_audio(SFX / "blip.wav"), 0.45, False),
-              (span["hook"][0] + 0.15, read_audio(voices["hook"][0]), 1.0, True),
-              (span["puzzle"][0] - 0.05, read_audio(SFX / "blip.wav"), 0.35, False),
-              (span["puzzle"][0] + 0.2, read_audio(voices["puzzle"][0]), 1.0, True),
-              (span["timer"][0] + 0.1, read_audio(voices["prompt"][0]), 1.0, True),
-              (span["reveal"][0], read_audio(SFX / "chime.wav"), 0.6, False),
-              (span["reveal"][0] + 0.35, read_audio(voices["reveal_intro"][0]), 1.0, True),
-              (span["reveal"][0] + 0.35 + voices["reveal_intro"][1] + 0.15, read_audio(voices["reveal"][0]), 1.0, True),
-              (span["outro"][0] + 0.3, read_audio(voices["outro"][0]), 1.0, True),
-              (span["reveal"][0] + 0.35 + voices["reveal_intro"][1] + 0.15, read_audio(SFX / "tada.wav"), 0.6, False)]
-    tick, tock = read_audio(SFX / "tick.wav"), read_audio(SFX / "tock.wav")
-    for s in range(timer_s):
-        events.append((span["timer"][0] + cd_delay + s, tick if s % 2 == 0 else tock, 0.9, False))
+    S, vg = T["sounds"], T.get("voice_gain", 1.0)
+    snd = lambda k: (read_audio(SFX / S[k]["file"]), S[k]["gain"])  # noqa: E731
+    ans_t = span["reveal"][0] + 0.35 + voices["reveal_intro"][1] + 0.15
+    events = []
+    for t0, key in ((0.0, "intro_sting"), (0.12, "intro_pop"), (span["hook"][0] - 0.05, "scene_change"),
+                    (span["puzzle"][0] - 0.05, "puzzle_in"), (span["reveal"][0], "reveal_chime"),
+                    (ans_t, "celebration"), (span["outro"][0], "outro_chime"), (span["outro"][0] + 0.45, "outro_pop")):
+        clip, g = snd(key)
+        events.append((t0, clip, g, False))
+    for t0, key in ((span["hook"][0] + 0.15, "hook"), (span["puzzle"][0] + 0.2, "puzzle"),
+                    (span["timer"][0] + 0.1, "prompt"), (span["reveal"][0] + 0.35, "reveal_intro"),
+                    (ans_t, "reveal"), (span["outro"][0] + 0.3, "outro")):
+        events.append((t0, read_audio(voices[key][0]), vg, True))
+    for s_ in range(timer_s):
+        clip, g = snd("tick" if s_ % 2 == 0 else "tock")
+        events.append((span["timer"][0] + cd_delay + s_, clip, g, False))
     audio = mix(total, events)
     wav = OUT / f"{puzzle['id']}.wav"
     write_wav(wav, audio)

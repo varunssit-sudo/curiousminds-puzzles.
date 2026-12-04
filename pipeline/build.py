@@ -29,7 +29,7 @@ from common import OUT, ROOT, config, load_bank, playlists, save_bank  # noqa: E
 import gemini  # noqa: E402
 from render import render  # noqa: E402
 from post_image import render_post  # noqa: E402
-from voice import duration, spoken_money, synth  # noqa: E402
+from voice import duration, spoken_money, spoken_text, synth  # noqa: E402
 from youtube_upload import access_token, upload  # noqa: E402
 
 DUBAI = ZoneInfo("Asia/Dubai")
@@ -54,10 +54,10 @@ def script_for(p, n):
     sh = tpl["shared"]
     lines = {
         "hook": (hook_for(p, tpl)[0], True),
-        "puzzle": (spoken_money(tpl["per_puzzle"]["puzzle"].format(**p)), False),
+        "puzzle": (spoken_text(tpl["per_puzzle"]["puzzle"].format(**p)), False),
         "prompt": (pick(sh["prompt"], n), True),
         "reveal_intro": (pick(sh["reveal_intro"], n), True),
-        "reveal": (spoken_money(tpl["per_puzzle"]["reveal"].format(**p)), False),
+        "reveal": (spoken_text(tpl["per_puzzle"]["reveal"].format(**p)), False),
         "outro": (pick(sh["outro"], n), True),
     }
     return lines
@@ -166,6 +166,11 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
     log(f"  review: {score}/10 {issues}")
     if score < cfg["review"]["min_score"]:
         return {"status": "Failed", "note": f"Review score {score}: {'; '.join(issues)[:200]}", "video": str(mp4)}
+    a_score, a_issues = gemini.review_audio(mp4, script)
+    log(f"  audio review: {a_score}/10 {a_issues}")
+    if a_score < cfg["review"]["min_score"]:
+        return {"status": "Failed", "note": f"Audio review {a_score}: {'; '.join(a_issues)[:200]}",
+                "audio_review": a_score}
 
     if preview:                                   # design check: no YouTube upload, video goes to a preview release
         url, img = release(p, mp4, jpg, tag=f"{p['id']}-preview") if os.environ.get("GITHUB_ACTIONS") else ("", "")

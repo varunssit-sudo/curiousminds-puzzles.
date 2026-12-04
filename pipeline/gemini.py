@@ -75,3 +75,32 @@ def review(frames, script, level_name):
     except Exception:
         m = re.search(r"(\d+(?:\.\d+)?)", raw)
         return (float(m.group(1)) if m else 0.0), [raw[:200]]
+
+
+def review_audio(media_path, script):
+    """Listen to the finished soundtrack and compare it with the script.
+    Returns (score, issues). Mispronounced words, numbers, money or symbols are critical."""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        mp3 = os.path.join(tmp, "a.mp3")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(media_path), "-vn", "-ac", "1", "-ar", "22050",
+                        "-b:a", "48k", mp3], check=True)
+        data = base64.b64encode(open(mp3, "rb").read()).decode()
+    parts = [{"text": (
+        "Listen to this puzzle video's soundtrack (voice over music and sound effects). Compare what is SAID with "
+        "the script below. Check every word, and especially numbers, money amounts (US dollars and cents), "
+        "percentages and symbols: they must be spoken naturally and correctly (e.g. '$0.50' as 'fifty cents', "
+        "'$100 to $120' not 'arrow'). Also check the voice is clear and not cut off, garbled or drowned by music. "
+        "Score 1-10 (10 = every line clear and correctly pronounced). Any mispronounced, skipped, garbled or "
+        "wrongly read word, number or amount caps the score at 6. "
+        'Reply as JSON: {"score": number, "issues": [short strings quoting the exact wrong words]}.\n\n'
+        "Script:\n" + re.sub(r"<[^>]+>", "", script))},
+        {"inline_data": {"mime_type": "audio/mp3", "data": data}}]
+    raw = _call(parts, max_tokens=500, json_mode=True)
+    try:
+        d = json.loads(raw)
+        return float(d.get("score", 0)), d.get("issues", [])
+    except Exception:
+        m = re.search(r"(\d+(?:\.\d+)?)", raw)
+        return (float(m.group(1)) if m else 0.0), [raw[:200]]

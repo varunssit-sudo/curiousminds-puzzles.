@@ -43,6 +43,8 @@ def _glow(size, color, radius):
 
 
 def render_post(p, level_cfg, level_no, out_path, handle="@curiousmindspuzzle", emojis=None):
+    from common import screen_puzzle
+    p = screen_puzzle(p)
     accent = hex_rgb(level_cfg["accent"])
     bg = Image.open(TEMPLATES / "background.png").convert("RGBA")
     # 4:5 crop from the tall background, scaled to fill

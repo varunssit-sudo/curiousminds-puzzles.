@@ -1,0 +1,19 @@
+{
+ "_about": "The reusable video + audio template. Every Short uses these values; change them here, not in code. Sound files live in assets/sfx (made by pipeline/make_assets.py), pictures in assets/templates, fonts in assets/fonts.",
+ "fonts": {"headline": "Display (Lilita One)", "body": "Round (Fredoka SemiBold)", "small": "Poppins"},
+ "timings_s": {"intro": 1.5, "outro_min": 3.0, "countdown_after_prompt": 0.5},
+ "music_bed_gain": 0.10,
+ "sounds": {
+  "intro_sting":   {"file": "sparkle.wav", "gain": 0.55},
+  "intro_pop":     {"file": "pop.wav",     "gain": 0.8},
+  "scene_change":  {"file": "blip.wav",    "gain": 0.45},
+  "puzzle_in":     {"file": "blip.wav",    "gain": 0.35},
+  "reveal_chime":  {"file": "chime.wav",   "gain": 0.6},
+  "celebration":   {"file": "tada.wav",    "gain": 0.6},
+  "tick":          {"file": "tick.wav",    "gain": 0.9},
+  "tock":          {"file": "tock.wav",    "gain": 0.9},
+  "outro_chime":   {"file": "chime.wav",   "gain": 0.45},
+  "outro_pop":     {"file": "pop.wav",     "gain": 0.6}
+ },
+ "voice_gain": 1.0
+}

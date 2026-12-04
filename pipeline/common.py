@@ -54,3 +54,21 @@ def font(weight="Bold", size=60):
         f = ImageFont.truetype(str(FONTS / f"Poppins-{weight}.ttf"), size)
     _FONT_CACHE[key] = f
     return f
+
+
+SCREEN_SWAPS = {"→": "to", "->": "to", "≈": "~", "√": "root ", "✓": "OK"}
+
+
+def screen_text(text):
+    """Text for drawing: swaps characters the fonts can't draw (they would show as empty boxes)."""
+    for a, b in SCREEN_SWAPS.items():
+        text = text.replace(a, b)
+    return text
+
+
+def screen_puzzle(p):
+    q = dict(p)
+    for k in ("puzzle", "answer", "reason"):
+        if isinstance(q.get(k), str):
+            q[k] = screen_text(q[k])
+    return q
