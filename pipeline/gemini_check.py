@@ -14,7 +14,7 @@ def call(url, body=None):
     req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
                                  headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
     try:
-        with urllib.request.urlopen(req, timeout=180) as r:
+        with urllib.request.urlopen(req, timeout=45) as r:
             return r.status, json.load(r)
     except urllib.error.HTTPError as e:
         try:
@@ -34,17 +34,23 @@ def main():
         names = [m["name"] for m in models.get("models", [])
                  if "generateContent" in m.get("supportedGenerationMethods", [])
                  and "flash" in m["name"]
-                 and not any(x in m["name"] for x in ("image", "tts", "live", "audio"))]
-        model = names[0] if names else ""
-        status, resp = call(f"{BASE}/{model}:generateContent",
-                            {"contents": [{"parts": [{"text": QUESTION}]}]})
-        if status != 200:
+                 and not any(x in m["name"] for x in ("image", "tts", "live", "audio", "preview", "exp"))]
+        lines.append("Flash models available: " + ", ".join(n.split("/")[-1] for n in names[:12]))
+        model, answer = "", "no model answered"
+        for name in sorted(names, key=lambda n: ("lite" not in n, n))[:4]:
+            body = {"contents": [{"parts": [{"text": QUESTION}]}],
+                    "generationConfig": {"maxOutputTokens": 50, "thinkingConfig": {"thinkingBudget": 0}}}
+            status, resp = call(f"{BASE}/{name}:generateContent", body)
+            if status == 400:  # model may not accept thinkingConfig
+                body["generationConfig"].pop("thinkingConfig")
+                status, resp = call(f"{BASE}/{name}:generateContent", body)
+            if status == 200:
+                cand = (resp.get("candidates") or [{}])[0]
+                parts = [p.get("text", "") for p in cand.get("content", {}).get("parts", []) if not p.get("thought")]
+                model, answer = name, " ".join(t.strip() for t in parts if t) or f"EMPTY ({cand.get('finishReason')})"
+                break
             err = resp.get("error", {})
-            answer = f"ERROR HTTP {status} {err.get('status', '')}: {err.get('message', '')[:200]}"
-        else:
-            cand = (resp.get("candidates") or [{}])[0]
-            parts = [p.get("text", "") for p in cand.get("content", {}).get("parts", []) if not p.get("thought")]
-            answer = " ".join(t.strip() for t in parts if t) or f"EMPTY (finishReason={cand.get('finishReason')})"
+            lines.append(f"{name.split('/')[-1]}: HTTP {status} {err.get('status', '')} {err.get('message', '')[:120]}")
         lines += ["Gemini: key accepted", f"Model: {model}", f"Answer: {answer}", "Expected: $0.50"]
     text = "\n".join(lines)
     print(text)
