@@ -35,7 +35,7 @@
     "note": "Chosen 4 Dec 2026: one voice across all three levels"
   },
   "currency": {"code": "USD", "rule": "Use US dollars in every puzzle; never AED/dirham"},
-  "review": {"provider": "gemini", "min_score": 8},
+  "review": {"provider": "gemini", "model": "gemini-3.1-flash-lite", "min_score": 8, "note": "free tier; thinking off for answer checks"},
   "upload": {"youtube_privacy": "scheduled", "post_time_dubai": "19:00"},
   "cross_post": {
     "via": "make.com webhook",
