@@ -2,6 +2,9 @@
 
 Everything for the Curious Minds Puzzles channel runs here on GitHub Actions. Nothing runs on a personal machine.
 
+> **Curious Minds Puzzles Publisher uses YouTube API Services.** It uploads videos only to its owner's YouTube channel.
+> **[Privacy policy](PRIVACY.md)** · **[Terms of service](TERMS.md)** · [YouTube Terms of Service](https://www.youtube.com/t/terms) · [Google Privacy Policy](http://www.google.com/policies/privacy)
+
 **Channel:** [YouTube @CuriousMindsPuzzle](https://www.youtube.com/@CuriousMindsPuzzle) · Facebook Page "Curious Minds Puzzles" · X @CMindsPuzzle (pending) · Instagram / TikTok (pending)
 **Channel email:** curiousmindpuzzle@gmail.com
 
