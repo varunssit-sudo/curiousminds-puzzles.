@@ -1,78 +1,80 @@
-CM-L2-012 (level 2)
-  answer check: OK (Gemini: $0.05)
-  voice: hook 2.3s, puzzle 7.4s, prompt 3.1s, reveal_intro 1.5s, reveal 9.9s, outro 2.4s
-  visuals: ⚾ 🏏 | answer 🪙 | title THE PRICE GAP
-  render: 42.1s -> CM-L2-012.mp4
-  image post: CM-L2-012.jpg
-  review: 10.0/10 []
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-012/CM-L2-012.mp4
 CM-L2-013 (level 2)
   answer check: OK (Gemini: The speaker's son)
-  voice: hook 2.6s, puzzle 7.5s, prompt 3.1s, reveal_intro 1.5s, reveal 6.7s, outro 1.7s
-  visuals: 🖼️ 👤 🔍 | answer 👦 | title WHO IS HE?
-  render: 38.9s -> CM-L2-013.mp4
+  voice: hook 2.6s, puzzle 7.2s, prompt 3.1s, reveal_intro 1.5s, reveal 7.8s, outro 1.7s
+  visuals: 🖼️ 👤 | answer 👦 | title WHO IS HE?
+  render: 39.8s -> CM-L2-013.mp4
   image post: CM-L2-013.jpg
-  review: 6.0/10 ["The answer 'His son' is incorrect for the classic riddle; the correct answer is 'The speaker's son'.", 'The explanation provided in the reveal contradicts the answer given.', 'The logic in the explanation is confusing and does not clearly lead to the correct conclusion.']
-CM-L3-011 (level 3)
-  answer check: OK (Gemini: $20)
-  voice: hook 2.2s, puzzle 8.2s, prompt 3.1s, reveal_intro 1.5s, reveal 3.8s, outro 2.4s
-  visuals: 🐎 💰 📈 | answer 💵 | title HORSE TRADING MATH
-  render: 41.7s -> CM-L3-011.mp4
-  image post: CM-L3-011.jpg
-  review: 8.0/10 ["The answer is mathematically correct, but the explanation '+10 dollars on each trade' is slightly ambiguous and could be clearer.", "The 'Only 3 percent' hook is a common clickbait trope that may alienate some viewers."]
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-011/CM-L3-011.mp4
+  review: 9.0/10 ["The riddle phrasing 'that man's father is my father's son' is a classic but can be confusing for some viewers to parse quickly in a short format.", 'The explanation in the reveal is slightly wordy for a fast-paced video.']
+  audio review: 6.0/10 ["The speaker says 'Brothers and sisters I have none, but that man's father is my father's son.' The script says 'Brothers and sisters I have none, but that man's father is my father's son.'", 'The speaker says \'The speaker\'s son! My father\'s son is the speaker himself, so the man in the portrait is the speaker\'s son.\' The script says \'The speaker\'s son! "My father\'s son" is the speaker himself, so the man in the portrait is the speaker\'s son.\'']
 CM-L2-014 (level 2)
   answer check: MISMATCH (Gemini: Turn the first switch on for a few minutes, turn it off, turn the second switch )
-CM-L1-015 (level 1)
-  answer check: OK (Gemini: An echo)
-  voice: hook 2.6s, puzzle 5.6s, prompt 3.1s, reveal_intro 1.5s, reveal 3.3s, outro 2.4s
-  visuals: 🌬️ ⛰️ | answer 🗣️ | title VOICE WITHOUT MOUTH
-  render: 29.1s -> CM-L1-015.mp4
-  image post: CM-L1-015.jpg
-  review: 9.0/10 ["The hook text 'VOICE WITHOUT MOUTH' is slightly different from the spoken script 'I speak without a mouth', which may cause minor confusion.", 'The timer frame includes the full riddle text again, which is redundant.']
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-015/CM-L1-015.mp4
 CM-L2-015 (level 2)
-  answer check: OK (Gemini: Ask either guard, "If I were to ask the other guard which door is the safe one, )
-  voice: hook 2.3s, puzzle 7.8s, prompt 3.1s, reveal_intro 1.5s, reveal 7.5s, outro 1.7s
-  visuals: 🚪 🛡️ 🤔 | answer 🚪 | title THE LYING GUARD
-  render: 39.8s -> CM-L2-015.mp4
+  answer check: OK (Gemini: "If I were to ask the other guard which door is the safe one, which door would t)
+  voice: hook 2.3s, puzzle 9.0s, prompt 3.1s, reveal_intro 1.5s, reveal 11.7s, outro 1.7s
+  visuals: 🚪 🛡️ 🤔 | answer 🚪 | title THE TRUTH TRAP
+  render: 45.2s -> CM-L2-015.mp4
   image post: CM-L2-015.jpg
-  review: 6.0/10 ['The explanation of the answer is confusing and technically incorrect as written.', "The phrase 'Both answers point to the wrong door' contradicts the logic of the classic riddle.", "The logic requires the user to understand that the 'other' door is the correct one, but the phrasing makes it sound like the answer leads to a failure."]
-CM-L3-013 (level 3)
-  answer check: OK (Gemini: There is no missing dollar; the math in the riddle incorrectly adds the bellboy')
-  voice: hook 2.3s, puzzle 16.2s, prompt 3.1s, reveal_intro 1.5s, reveal 8.8s, outro 2.4s
-  visuals: 🏨 💰 🛎️ | answer 🧮 | title THE MISSING DOLLAR
-  render: 54.9s -> CM-L3-013.mp4
-  image post: CM-L3-013.jpg
-  review: 9.0/10 ['The explanation in the reveal frame is slightly confusing because it uses the same logic structure as the riddle, which may still leave some viewers puzzled.', "The math notation '25 + 2 + 3 = 30' is correct but could be clearer by explicitly stating that the $27 paid by guests already includes the $2 kept by the bellboy."]
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-013/CM-L3-013.mp4
-CM-L1-016 (level 1)
-  answer check: OK (Gemini: The letter 'm')
-  voice: hook 2.8s, puzzle 5.0s, prompt 3.1s, reveal_intro 1.5s, reveal 4.3s, outro 1.7s
-  visuals: ⏱️ ⏳ | answer Ⓜ️ | title TIMELESS LETTER MYSTERY
-  render: 29.4s -> CM-L1-016.mp4
-  image post: CM-L1-016.jpg
-  review: 9.0/10 ["The riddle logic is slightly flawed as 'thousand' contains an 'm', making the answer technically incorrect based on the phrasing provided."]
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-016/CM-L1-016.mp4
+  review: 9.0/10 ['The explanation text in the reveal frame is slightly dense for a short video', 'The puzzle phrasing is a classic riddle but could be slightly more concise for better readability']
+  audio review: 6.0/10 ['The script says \'Ask: "Which door would the other guard say is safe?" Then take the other door.!\', but the audio says \'Ask: "Which door would the other guard say is safe?" Then, take the other door.\'']
 CM-L2-016 (level 2)
-  answer check: OK (Gemini: The farmer takes the goat over, returns alone, takes the wolf over, returns with)
-  voice: hook 2.5s, puzzle 6.5s, prompt 3.1s, reveal_intro 1.5s, reveal 11.5s, outro 2.4s
-  visuals: 🐺 🐐 🥬 | answer 🐐 | title THE RIVER CROSSING
-  render: 43.0s -> CM-L2-016.mp4
+  answer check: OK (Gemini: Take the goat over, return alone, take the wolf over, return with the goat, take)
+  voice: hook 2.5s, puzzle 6.7s, prompt 3.1s, reveal_intro 1.5s, reveal 13.0s, outro 2.4s
+  visuals: 🐺 🐐 🥬 | answer 🐐 | title RIVER CROSSING CHALLENGE
+  render: 44.8s -> CM-L2-016.mp4
   image post: CM-L2-016.jpg
-  review: 9.0/10 ['The answer text is slightly dense and could be formatted with bullet points or line breaks for better readability.', "The phrase 'back' in the answer is ambiguous without specifying that the farmer returns alone."]
-  audio review: 6.0/10 ["The audio says 'Goat over; back; wolf over; goat back; cabbage over; back; goat over.' while the script says 'Goat over; back; wolf over; goat back; cabbage over; back; goat over.! The goat is never left alone with the wolf or the cabbage. 7 crossings.'"]
-CM-L3-014 (level 3)
-  answer check: OK (Gemini: Supplier A)
-  voice: hook 2.2s, puzzle 11.7s, prompt 3.1s, reveal_intro 1.5s, reveal 9.4s, outro 1.7s
-  visuals: 📦 ⚖️ 💰 | answer 📦 | title WHICH DEAL WINS
-  render: 50.4s -> CM-L3-014.mp4
-  image post: CM-L3-014.jpg
+  review: 8.0/10 ["The reveal text is slightly cut off at the bottom, making 'goat' hard to read.", 'The puzzle text is clear, but the visual presentation of the answer is a bit cramped.', 'The pacing of the reveal is slightly fast for the amount of text provided.']
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-016/CM-L2-016.mp4
+CM-L1-017 (level 1)
+  answer check: OK (Gemini: A clock)
+  voice: hook 2.3s, puzzle 1.9s, prompt 3.1s, reveal_intro 1.5s, reveal 2.9s, outro 2.4s
+  visuals: 🕰️ ⌚ | answer ⏰ | title HANDS WITHOUT CLAPS
+  render: 24.7s -> CM-L1-017.mp4
+  image post: CM-L1-017.jpg
   review: 10.0/10 []
   audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-014/CM-L3-014.mp4
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.mp4
+CM-L2-017 (level 2)
+  answer check: OK (Gemini: 9)
+  voice: hook 2.3s, puzzle 4.9s, prompt 3.1s, reveal_intro 1.5s, reveal 3.1s, outro 1.7s
+  visuals: 🐑 🌾 | answer 🐑 | title THE REMAINING FLOCK
+  render: 32.5s -> CM-L2-017.mp4
+  image post: CM-L2-017.jpg
+  review: 10.0/10 []
+  audio review: 6.0/10 ["The audio says 'All but nine means nine stay' instead of 'Nine! All but nine means nine stay'."]
+CM-L3-015 (level 3)
+  answer check: OK (Gemini: No)
+  voice: hook 2.4s, puzzle 5.0s, prompt 3.1s, reveal_intro 1.5s, reveal 6.3s, outro 2.4s
+  visuals: 🏷️ 🧮 | answer 📉 | title Double Discount Trap
+  render: 41.3s -> CM-L3-015.mp4
+  image post: CM-L3-015.jpg
+  review: 10.0/10 []
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-015/CM-L3-015.mp4
+CM-L1-018 (level 1)
+  answer check: OK (Gemini: A stamp)
+  voice: hook 2.7s, puzzle 3.3s, prompt 3.1s, reveal_intro 1.5s, reveal 4.2s, outro 1.7s
+  visuals: ✉️ 🌍 | answer ✉️ | title WORLD IN CORNERS
+  render: 27.4s -> CM-L1-018.mp4
+  image post: CM-L1-018.jpg
+  review: 10.0/10 []
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.mp4
+CM-L2-018 (level 2)
+  answer check: OK (Gemini: 5 minutes)
+  voice: hook 2.6s, puzzle 7.0s, prompt 3.1s, reveal_intro 1.5s, reveal 4.4s, outro 2.4s
+  visuals: ⚙️ ⏱️ | answer 5️⃣ | title THE WIDGET TRAP
+  render: 36.6s -> CM-L2-018.mp4
+  image post: CM-L2-018.jpg
+  review: 10.0/10 []
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-018/CM-L2-018.mp4
+CM-L3-016 (level 3)
+  answer check: OK (Gemini: Yes)
+  voice: hook 2.2s, puzzle 8.9s, prompt 3.1s, reveal_intro 1.5s, reveal 5.6s, outro 1.7s
+  visuals: 💰 📅 📉 | answer ✅ | title Early Payment Profit
+  render: 43.8s -> CM-L3-016.mp4
+  image post: CM-L3-016.jpg
+  review: 9.0/10 ['The explanation of the 37% calculation is simplified and lacks the context of compounding, which might confuse viewers looking for a precise mathematical breakdown.', "The 'Pause & Comment' button appears on the same frame as the puzzle text, which is slightly cluttered."]
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-016/CM-L3-016.mp4
