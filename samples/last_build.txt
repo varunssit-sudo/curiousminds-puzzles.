@@ -1,2 +1,6 @@
 CM-L2-002 (level 2)
-  FAILED: RuntimeError: Gemini HTTP 400 (gemini-flash-lite-latest): b'{\n  "error": {\n    "code": 400,\n    "message": "Request contains an invalid argument.",\n    "status": "INVALID_ARGUMENT"\n  }\n}\n'
+  answer check: OK (Gemini: $0.50)
+  voice: hook 2.1s, puzzle 7.9s, prompt 3.1s, reveal_intro 1.5s, reveal 7.7s, outro 2.4s
+  render: 36.1s -> CM-L2-002.mp4
+  review: 10.0/10 []
+  upload: https://youtu.be/_g-7uNoq56M (private)
