@@ -64,6 +64,7 @@ jobs:
             ARGS="$(head -1 samples/build.trigger)"
           fi
           echo "args: $ARGS"
+          [ -z "$ARGS" ] && python pipeline/replenish.py || true
           python pipeline/build.py $ARGS
 
       - name: Keep the finished videos for 14 days
