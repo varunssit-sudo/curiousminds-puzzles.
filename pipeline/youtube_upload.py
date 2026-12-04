@@ -56,7 +56,7 @@ def upload(path, title, description, privacy, publish_at=None, tags=None, catego
         with urllib.request.urlopen(init, timeout=60) as r:
             location = r.headers["Location"]
     except urllib.error.HTTPError as e:
-        sys.exit(f"Upload start failed: HTTP {e.code} {e.read()[:400]!r}")
+        raise RuntimeError(f"Upload start failed: HTTP {e.code} {e.read()[:400]!r}")
     with open(path, "rb") as fh:
         put = urllib.request.Request(location, data=fh.read(), method="PUT", headers={
             "Authorization": f"Bearer {token}", "Content-Type": "video/mp4"})
@@ -64,7 +64,7 @@ def upload(path, title, description, privacy, publish_at=None, tags=None, catego
         with urllib.request.urlopen(put, timeout=600) as r:
             return json.load(r)["id"]
     except urllib.error.HTTPError as e:
-        sys.exit(f"Upload failed: HTTP {e.code} {e.read()[:400]!r}")
+        raise RuntimeError(f"Upload failed: HTTP {e.code} {e.read()[:400]!r}")
 
 
 def main():

@@ -45,6 +45,11 @@ def main():
                       "youtube_uploaded": dt.datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M")})
             done.append(f"{p['id']} -> https://youtu.be/{vid} ({at or 'private'})")
         except Exception as e:
+            if "exceeded the number of videos" in str(e):
+                p["youtube_error"] = "YouTube daily upload limit; retried at the next run"
+                done.append(f"{p['id']} waiting: YouTube daily upload limit")
+                save_bank(bank)
+                break                             # no point trying the rest today
             p["youtube_error"] = f"{type(e).__name__}: {e}"[:200]
             done.append(f"{p['id']} FAILED: {p['youtube_error']}")
         save_bank(bank)
