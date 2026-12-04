@@ -74,7 +74,7 @@
   },
   "voice": {
     "provider": "elevenlabs",
-    "elevenlabs_voice_id": "REPLACE_WITH_VOICE_ID",
+    "elevenlabs_voice_id": "tVrM8QsFiHlHZf0ly1sA",
     "elevenlabs_model": "eleven_multilingual_v2",
     "elevenlabs_settings": {
       "stability": 0.5,
@@ -83,7 +83,8 @@
       "use_speaker_boost": true
     },
     "azure_voice": "en-US-AndrewMultilingualNeural",
-    "note": "ElevenLabs Starter plan (commercial licence). Falls back to Azure Andrew if the ElevenLabs key is missing."
+    "note": "ElevenLabs Starter plan (commercial licence). Falls back to Azure Andrew if the ElevenLabs key is missing.",
+    "elevenlabs_voice_name": "Puzzle voice"
   },
   "currency": {
     "code": "USD",
