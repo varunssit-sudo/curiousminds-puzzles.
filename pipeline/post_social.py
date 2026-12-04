@@ -46,19 +46,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="post just this puzzle now, whatever its date or status (test)")
     ap.add_argument("--kind", choices=["reel", "image"], default="reel")
+    ap.add_argument("--at", help="simulate this Dubai time, e.g. '2026-12-05 14:05' (with --dry-run)")
+    ap.add_argument("--dry-run", action="store_true", help="show what would be posted; send nothing")
     ap.add_argument("--platform", choices=["both", "instagram", "facebook"], default="both",
                     help="post to one platform only (for tests)")
     a = ap.parse_args()
-    hook = os.environ.get("MAKE_WEBHOOK_URL", "")
+    hook = os.environ.get("MAKE_WEBHOOK_URL", "") or ("dry-run" if a.dry_run else "")
     if not hook or hook == "REPLACE_ME":
         print("MAKE_WEBHOOK_URL not set yet; nothing posted.")
         return
     cfg = config()
     bank = load_bank()
-    today = dt.datetime.now(DUBAI).date().isoformat()
+    now_ = dt.datetime.strptime(a.at, "%Y-%m-%d %H:%M").replace(tzinfo=DUBAI) if a.at else dt.datetime.now(DUBAI)
+    today = now_.date().isoformat()
     flag = "social_posted" if a.kind == "reel" else "image_posted"
     media_key = "video_url" if a.kind == "reel" else "image_url"
-    now = dt.datetime.now(DUBAI)
+    now = now_
     img_time = cfg.get("schedule", {}).get("image_post_time", "12:00")
     posted = []
     todays = [p for p in bank["puzzles"] if p.get("publish_date") == today]
@@ -85,10 +88,15 @@ def main():
         payload = {"kind": a.kind, "id": p["id"], "video_url": latest(p, "video_url"), "image_url": latest(p, "image_url"),
                    "caption": caption(p, cfg, a.kind), "youtube_url": f"https://youtu.be/{latest(p, 'youtube_id')}",
                    "level": p["level"], "only": "" if a.platform == "both" else a.platform}
+        if a.dry_run:
+            print(f"WOULD POST {a.kind} {p['id']} at {now:%Y-%m-%d %H:%M}: {url}\n  caption: {payload['caption'][:140]!r}")
+            continue
         status, body = send(hook, payload)
         print(f"{p['id']} {a.kind}: Make answered {status} {body}")
         p[flag] = dt.datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M") + (" (test)" if a.only else "")
         posted.append(p["id"])
+    if a.dry_run:
+        return
     save_bank(bank)
     text = f"Posted {a.kind} to Make: {', '.join(posted) or 'nothing due today'}"
     print(text)

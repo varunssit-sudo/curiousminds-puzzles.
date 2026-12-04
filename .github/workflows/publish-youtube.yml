@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "0 1 * * *"    # 05:00 Dubai: upload the day's rendered videos, scheduled for their slots
     - cron: "0 7 * * *"    # 11:00 Dubai: retry anything that failed (e.g. YouTube daily limit)
+  push:
+    branches: [main]
+    paths:
+      - "samples/youtube.trigger"
   workflow_dispatch:
     inputs:
       date:
@@ -35,6 +39,7 @@ jobs:
         env:
           DAY: ${{ github.event.inputs.date }}
         run: |
+          if [ "${{ github.event_name }}" = "push" ]; then DAY="$(head -n1 samples/youtube.trigger)"; fi
           pip install -q "pillow>=11" "numpy>=2" openpyxl
           if [ -n "$DAY" ]; then python pipeline/publish_youtube.py --date "$DAY"; else python pipeline/publish_youtube.py; fi
       - name: Save tracker
