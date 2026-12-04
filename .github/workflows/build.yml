@@ -48,7 +48,7 @@ jobs:
 
       - name: Install tools
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg librsvg2-bin
           pip install -q "pillow>=11" "numpy>=2"
 
       - name: Setup check
@@ -79,6 +79,6 @@ jobs:
         run: |
           git config user.name "curiousminds-bot"
           git config user.email "curiousmindpuzzle@gmail.com"
-          git add puzzles/bank.json assets/voice samples/last_build.txt || true
+          git add puzzles/bank.json assets/voice assets/emoji samples/last_build.txt || true
           git commit -m "Build results [skip ci]" || echo "No change"
           git pull --rebase -q && git push

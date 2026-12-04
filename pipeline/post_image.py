@@ -26,11 +26,11 @@ def _wrap(text, fnt, width):
 
 def _fit(text, max_w, max_h, start=78, minimum=36):
     for size in range(start, minimum - 1, -2):
-        f = font("Bold", size)
+        f = font("RoundBold", size)
         lines = _wrap(text, f, max_w)
         if len(lines) * size * 1.3 <= max_h:
             return f, lines, size
-    f = font("Bold", minimum)
+    f = font("RoundBold", minimum)
     return f, _wrap(text, f, max_w), minimum
 
 
@@ -42,7 +42,7 @@ def _glow(size, color, radius):
     return g.filter(ImageFilter.GaussianBlur(radius))
 
 
-def render_post(p, level_cfg, level_no, out_path, handle="@curiousmindspuzzle"):
+def render_post(p, level_cfg, level_no, out_path, handle="@curiousmindspuzzle", emojis=None):
     accent = hex_rgb(level_cfg["accent"])
     bg = Image.open(TEMPLATES / "background.png").convert("RGBA")
     # 4:5 crop from the tall background, scaled to fill
@@ -90,16 +90,24 @@ def render_post(p, level_cfg, level_no, out_path, handle="@curiousmindspuzzle"):
     im.alpha_composite(qm)
     d = ImageDraw.Draw(im)
 
-    d.text((PW / 2, 310), "CAN YOU SOLVE IT?", font=font("Bold", 40), fill=accent, anchor="mm")
+    d.text((PW / 2, 310), "CAN YOU SOLVE IT?", font=font("Display", 50), fill=accent, anchor="mm")
     d.line((PW / 2 - 90, 350, PW / 2 + 90, 350), fill=(*accent, 255), width=5)
-    f, lines, size = _fit(p["puzzle"], 800, 560, 72)
+    from visuals import emoji_png, pick_emojis, sequence
+    ems = [] if sequence(p["puzzle"]) else (emojis if emojis is not None else pick_emojis(p, use_gemini=False))
+    imgs = [x for x in (emoji_png(e, 150) for e in ems) if x is not None][:3]
+    for k, ic in enumerate(imgs):
+        ex = PW / 2 + (k - (len(imgs) - 1) / 2) * 190
+        im.alpha_composite(ic.rotate(6 * ((-1) ** k), resample=Image.BICUBIC, expand=True), (int(ex - 80), 385))
+    d = ImageDraw.Draw(im)
+    top_y, box_h = (560, 460) if imgs else (400, 620)
+    f, lines, size = _fit(p["puzzle"], 800, box_h - 40, 72)
     lh = size * 1.3
-    y0 = 400 + (620 - lh * len(lines)) / 2
+    y0 = top_y + (box_h - lh * len(lines)) / 2
     for i, ln in enumerate(lines):
         d.text((PW / 2, y0 + i * lh + lh / 2), ln, font=f, fill=WHITE, anchor="mm")
 
     # call to action
-    cta_f = font("Bold", 44)
+    cta_f = font("Display", 50)
     cta = "Comment your answer"
     w = int(cta_f.getlength(cta)) + 110
     d.rounded_rectangle((PW / 2 - w / 2, 1110, PW / 2 + w / 2, 1196), 43, fill=WHITE)

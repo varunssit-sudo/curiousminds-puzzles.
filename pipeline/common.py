@@ -35,6 +35,22 @@ def hex_rgb(h):
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 
 
+_FONT_CACHE = {}
+
+
 def font(weight="Bold", size=60):
+    """Poppins weights, plus "Display" (Lilita One, for headlines and numbers)
+    and "Round"/"RoundBold" (Fredoka SemiBold/Bold, friendly body text)."""
     from PIL import ImageFont
-    return ImageFont.truetype(str(FONTS / f"Poppins-{weight}.ttf"), size)
+    key = (weight, size)
+    if key in _FONT_CACHE:
+        return _FONT_CACHE[key]
+    if weight == "Display":
+        f = ImageFont.truetype(str(FONTS / "LilitaOne-Regular.ttf"), size)
+    elif weight in ("Round", "RoundBold"):
+        f = ImageFont.truetype(str(FONTS / "Fredoka-Variable.ttf"), size)
+        f.set_variation_by_axes([600 if weight == "Round" else 700, 100])
+    else:
+        f = ImageFont.truetype(str(FONTS / f"Poppins-{weight}.ttf"), size)
+    _FONT_CACHE[key] = f
+    return f

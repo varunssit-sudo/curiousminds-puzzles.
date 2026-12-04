@@ -10,13 +10,15 @@ Timeline (voice-first: every beat is as long as its voice line):
 """
 import io
 import math
+import re
 import subprocess
 import wave
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from common import FPS, H, OUT, SFX, TEMPLATES, W, font, hex_rgb
+from visuals import emoji_png, inline_emoji, pick_emojis, sequence, strip_sequence
 
 SR = 48000
 WHITE = (255, 255, 255)
@@ -169,6 +171,84 @@ def shine(layer, p):
     return out
 
 
+def word_layout(text, fnt, size, max_w, spacing=1.3, icon_w=None):
+    """Centered word positions: list of (word, x_center, y_offset, width). icon_w(word) adds room for an icon."""
+    icon_w = icon_w or (lambda w: 0)
+    space = fnt.getlength(" ")
+    wid = lambda w: fnt.getlength(w) + icon_w(w)
+    lines, line = [], []
+    for w in text.split():
+        trial = line + [w]
+        if sum(wid(x) for x in trial) + space * (len(trial) - 1) <= max_w or not line:
+            line = trial
+        else:
+            lines.append(line)
+            line = [w]
+    if line:
+        lines.append(line)
+    lh = size * spacing
+    out = []
+    for li, words in enumerate(lines):
+        total = sum(wid(w) for w in words) + space * (len(words) - 1)
+        x = -total / 2
+        for w in words:
+            wl = wid(w)
+            out.append((w, x + wl / 2, li * lh - (len(lines) - 1) * lh / 2, wl))
+            x += wl + space
+    return out
+
+
+def is_key(word):
+    return bool(re.search(r"[\d$%]", word))
+
+
+def countdown(tt, start, secs, accent):
+    """Big countdown: glowing gradient ring with ticks, flipping number, red + shake for the last 3."""
+    size = 560
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = size / 2
+    el = tt - start
+    remaining = max(0.0, secs - el)
+    frac = remaining / secs
+    hot = remaining <= 3 and remaining > 0
+    col = (255, 77, 94) if hot else accent
+    # soft glow pulse each second
+    beat = 1 - min(1.0, (el % 1.0) / 0.5)
+    glow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    gr = 190 + 30 * beat
+    ImageDraw.Draw(glow).ellipse((c - gr, c - gr, c + gr, c + gr), fill=(*col, int(70 + 60 * beat)))
+    im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(40)))
+    # dark disc + ticks
+    d.ellipse((c - 215, c - 215, c + 215, c + 215), fill=(14, 18, 44, 235))
+    for k in range(60):
+        a = math.radians(k * 6 - 90)
+        r1, r2 = (236, 262) if k % 5 == 0 else (244, 258)
+        on = k / 60 < frac
+        d.line((c + r1 * math.cos(a), c + r1 * math.sin(a), c + r2 * math.cos(a), c + r2 * math.sin(a)),
+               fill=(*col, 255) if on else (255, 255, 255, 50), width=6 if k % 5 == 0 else 3)
+    # progress arc + head dot
+    if frac > 0:
+        d.arc((c - 205, c - 205, c + 205, c + 205), -90, -90 + 360 * frac, fill=(*col, 255), width=26)
+        a = math.radians(-90 + 360 * frac)
+        hx, hy = c + 205 * math.cos(a), c + 205 * math.sin(a)
+        d.ellipse((hx - 20, hy - 20, hx + 20, hy + 20), fill=(255, 255, 255, 255))
+    # number with flip-bounce
+    if remaining > 0:
+        n = int(math.ceil(remaining))
+        ph = 1 - (remaining - (n - 1))          # 0 at the start of this second
+        sc = 1 + 0.45 * max(0.0, 1 - ph / 0.25)
+        f = font("Display", int(230 * sc))
+        d.text((c + 6, c + 14), str(n), font=f, fill=(0, 0, 0, 120), anchor="mm")
+        d.text((c, c + 6), str(n), font=f, fill=(255, 255, 255, 255), anchor="mm")
+    else:
+        f = font("Display", 120)
+        d.text((c, c - 30), "TIME'S", font=f, fill=(*col, 255), anchor="mm")
+        d.text((c, c + 80), "UP!", font=f, fill=(255, 255, 255, 255), anchor="mm")
+    shake = (math.sin(el * 70) * 9 if hot and (el % 1.0) < 0.3 else 0)
+    return im, shake
+
+
 # ---------- audio ----------
 def read_audio(path):
     out = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
@@ -213,7 +293,7 @@ def write_wav(path, x):
 
 
 # ---------- render ----------
-def render(puzzle, level_cfg, level_no, voices, out_path):
+def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
     """voices: dict hook/puzzle/prompt/reveal/outro -> (mp3 path, duration)."""
     accent = hex_rgb(level_cfg["accent"])
     bg = Image.open(TEMPLATES / "background.png").convert("RGBA")
@@ -243,33 +323,79 @@ def render(puzzle, level_cfg, level_no, voices, out_path):
 
     # static layers
     title = text_layer(["CURIOUS MINDS", "PUZZLES"], font("Bold", 64), 64, WHITE, 900, 1.15)
-    hook_f, hook_lines, hook_size = fit_text(level_cfg["hook"].replace("...", "…"), "Bold", 880, 420, 92, 60)
+    hook_f, hook_lines, hook_size = fit_text(level_cfg["hook"].replace("...", "…"), "Display", 880, 420, 130, 80)
     hook_layer = text_layer(hook_lines, hook_f, hook_size, accent, 960)
-    pf, plines, psize = fit_text(puzzle["puzzle"], "Bold", 840, 720, 66, 38)
-    puzzle_layer = text_layer(plines, pf, psize, WHITE, 900)
-    prompt_layer = text_layer(["Pause & comment", "your answer \U0001F447" if False else "your answer"],
-                              font("Medium", 52), 52, SOFT, 900, 1.2)
-    ans_label = text_layer(["ANSWER"], font("Bold", 48), 48, accent, 600)
-    af, alines, asize = fit_text(puzzle["answer"], "Bold", 840, 300, 96, 52, 1.2)
+    seq = sequence(puzzle["puzzle"])
+    emojis = [] if seq else (emojis if emojis is not None else pick_emojis(puzzle))
+    em_imgs = [im for im in (emoji_png(e, 190) for e in emojis) if im is not None][:3]
+    has_art = bool(seq or em_imgs)
+    text_h = 470 if has_art else 760
+    ptext = strip_sequence(puzzle["puzzle"]) if seq else puzzle["puzzle"]
+    psize = 84 if seq else 76
+    while True:                                   # largest size whose layout fits the card
+        pf = font("Round", psize)
+        icon_w = (lambda w, s=psize: int(s * 1.0) + 10 if inline_emoji(w) else 0)
+        words = word_layout(ptext, pf, psize, 850, 1.3, icon_w)
+        rows = len({round(wy) for _, _, wy, _ in words})
+        if rows * psize * 1.3 <= text_h or psize <= 40:
+            break
+        psize -= 4
+    # when each word is spoken, approximated by its share of the characters (numbers read longer)
+    weights = [max(2, len(w)) * (2.2 if re.search(r"\d", w) else 1.0) + (3 if w[-1:] in ".?!," else 0)
+               for w, *_ in words]
+    word_starts, acc = [], 0.0
+    for wgt in weights:
+        word_starts.append(acc / sum(weights))
+        acc += wgt
+    if seq:                                       # the sequence is read before the question
+        word_starts = [0.55 + 0.45 * x for x in word_starts]
+    word_cache = {}
+    for w, *_ in words:
+        if w not in word_cache:
+            col = accent if is_key(w) else WHITE
+            layer = text_layer([w], pf, psize, col, int(pf.getlength(w)) + 40, 1.3)
+            em = inline_emoji(w)
+            ic = emoji_png(em, int(psize * 1.0)) if em else None
+            if ic is not None:
+                comb = Image.new("RGBA", (ic.width + 10 + layer.width - 40, max(ic.height, layer.height)), (0, 0, 0, 0))
+                comb.alpha_composite(ic, (0, (comb.height - ic.height) // 2))
+                comb.alpha_composite(layer, (ic.width + 10 - 20, (comb.height - layer.height) // 2))
+                layer = comb
+            word_cache[w] = layer
+    tiles = []
+    if seq:
+        tf2 = font("Display", 76 if len(seq) <= 6 else 62)
+        tw = 128 if len(seq) <= 6 else 112
+        for item in seq:
+            t = Image.new("RGBA", (tw + 12, tw + 18), (0, 0, 0, 0))
+            td = ImageDraw.Draw(t)
+            td.rounded_rectangle((6, 12, tw + 6, tw + 12), 26, fill=(0, 0, 0, 90))
+            q = item == "?"
+            td.rounded_rectangle((6, 6, tw + 6, tw + 6), 26, fill=(*accent, 255) if q else (255, 255, 255, 245))
+            td.text((6 + tw / 2, 6 + tw / 2 + 4), item, font=tf2, fill=(20, 24, 48) if not q else WHITE, anchor="mm")
+            tiles.append(t)
+    prompt_layer = pill("PAUSE  &  COMMENT", font("Display", 56), (255, 255, 255), (20, 24, 48), (50, 22))
+    ans_label = text_layer(["ANSWER"], font("Display", 64), 64, accent, 600)
+    af, alines, asize = fit_text(puzzle["answer"], "Display", 840, 300, 130, 60, 1.15)
     ans_layer = text_layer(alines, af, asize, WHITE, 900, 1.2)
-    rf, rlines, rsize = fit_text(puzzle["reason"], "Medium", 820, 420, 46, 32, 1.35)
+    rf, rlines, rsize = fit_text(puzzle["reason"], "Round", 820, 420, 50, 34, 1.35)
     reason_layer = text_layer(rlines, rf, rsize, SOFT, 900, 1.35)
     handle = text_layer(["@CuriousMindsPuzzle"], font("Medium", 34), 34, (170, 180, 220), 700)
     small_logo = logo.resize((92, 92), Image.LANCZOS)
     big_logo = logo.resize((440, 440), Image.LANCZOS)
     title_letters = []
-    tf = font("Bold", 76)
+    tf = font("Display", 96)
     for word_i, word in enumerate(["CURIOUS", "MINDS"]):
         wx = W / 2 - tf.getlength(word) / 2
         for ch in word:
             lw = tf.getlength(ch)
-            title_letters.append((ch, wx + lw / 2, 1150 + word_i * 92))
+            title_letters.append((ch, wx + lw / 2, 1150 + word_i * 104))
             wx += lw
     letter_cache = {}
     sub_layer = text_layer(["P U Z Z L E S"], font("Medium", 40), 40, accent, 900)
     chip = pill(f"LEVEL {level_no}  ·  {level_cfg['name'].upper()}", font("Bold", 38), accent, (20, 24, 48))
-    did_layer = text_layer(["Did you", "get it?"], font("Bold", 120), 120, WHITE, 1000, 1.05)
-    follow_btn = pill("+  FOLLOW", font("Bold", 64), accent, (20, 24, 48), (70, 30))
+    did_layer = text_layer(["Did you", "get it?"], font("Display", 150), 150, WHITE, 1000, 1.0)
+    follow_btn = pill("+  FOLLOW", font("Display", 76), accent, (20, 24, 48), (70, 28))
     daily_layer = text_layer(["A new puzzle every day", "7 PM Dubai"], font("Medium", 46), 46, SOFT, 1000, 1.3)
     comment_layer = pill("Comment your answer below", font("Medium", 38), (255, 255, 255), (30, 34, 70), (40, 18))
     seed = sum(ord(c) for c in puzzle["id"])
@@ -311,12 +437,12 @@ def render(puzzle, level_cfg, level_no, voices, out_path):
                 if lp <= 0:
                     continue
                 if ch not in letter_cache:
-                    letter_cache[ch] = text_layer([ch], tf, 76, WHITE, 120, 1.0)
+                    letter_cache[ch] = text_layer([ch], tf, 96, WHITE, 140, 1.0)
                 paste(frame, letter_cache[ch], W / 2 + (lx - W / 2) * punch, ly - 70 * (1 - min(1, lp)),
                       min(1, max(0, lp)) * out_fade, 0.6 + 0.4 * min(1, lp))
-            paste(frame, sub_layer, W / 2, 1345, ease_out((tt - 0.75) / 0.3) * out_fade)
+            paste(frame, sub_layer, W / 2, 1370, ease_out((tt - 0.75) / 0.3) * out_fade)
             cp = ease_out((tt - 0.85) / 0.35)
-            paste(frame, chip, W / 2 + (1 - cp) * -700, 1470, cp * out_fade)
+            paste(frame, chip, W / 2 + (1 - cp) * -700, 1490, cp * out_fade)
             if b - 0.12 <= tt < b + 0.1:                        # white flash cut
                 fl = Image.new("RGBA", frame.size, (255, 255, 255, int(120 * (1 - abs(tt - (b - 0.01)) / 0.12))))
                 frame.alpha_composite(fl)
@@ -324,8 +450,11 @@ def render(puzzle, level_cfg, level_no, voices, out_path):
         if tt >= span["hook"][0] and tt < span["outro"][0]:
             bp = ease_out((tt - span["hook"][0]) / 0.45)
             paste(frame, badge, W / 2, 150 + (1 - bp) * -120, bp)
-            frame.alpha_composite(small_logo, (60, H - 150))
-            paste(frame, handle, W / 2 + 40, H - 104, 0.9)
+            foot = 0.9 * (1 - ease_out((tt - span["timer"][0]) / 0.3) + ease_out((tt - span["reveal"][0]) / 0.3)
+                         if tt >= span["timer"][0] else 1)
+            if foot > 0.01:
+                paste(frame, small_logo, 106, H - 104, foot)
+                paste(frame, handle, W / 2 + 40, H - 104, foot)
 
         a, b = span["hook"]
         if a <= tt < b + 0.3:
@@ -339,27 +468,52 @@ def render(puzzle, level_cfg, level_no, voices, out_path):
             p = ease_out((tt - a) / 0.45)
             fade = 1 - ease_out((tt - rend) / 0.25)
             in_timer = tt >= span["timer"][0]
-            cy = card_cy - (220 * ease_out((tt - span["timer"][0]) / 0.5) if in_timer else 0)
+            lift = 220 * ease_out((tt - span["timer"][0]) / 0.5) if in_timer else 0
+            cy = card_cy - lift
             paste(frame, card, W / 2, cy, p * fade, 0.94 + 0.06 * p)
-            paste(frame, puzzle_layer, W / 2, cy, p * fade)
+            art_y = cy - 330
+            text_cy = cy + (-120 if seq else (110 if has_art else 0))
+            if tiles:
+                n = len(tiles)
+                gapx = tiles[0].width + 14
+                x0 = W / 2 - (n - 1) * gapx / 2
+                for k, tl in enumerate(tiles):
+                    step = max(0.22, voices["puzzle"][1] * 0.5 / n)
+                    tp = back_out((tt - a - 0.25 - k * step) / 0.4)
+                    if tp <= 0:
+                        continue
+                    bob = 8 * math.sin(tt * 3 + k) if seq[k] == "?" else 0
+                    sc = (1 + 0.08 * math.sin(tt * 6)) if seq[k] == "?" and tt > a + 0.25 + n * step else 1
+                    paste(frame, tl, x0 + k * gapx, art_y + bob, min(1, tp) * fade, max(0.01, min(1.2, tp)) * sc)
+            for k, im_e in enumerate(em_imgs):
+                n = len(em_imgs)
+                ep = back_out((tt - a - 0.2 - k * 0.18) / 0.45)
+                if ep <= 0:
+                    continue
+                ex = W / 2 + (k - (n - 1) / 2) * 230
+                bob = 12 * math.sin(tt * 2.4 + k * 1.7)
+                rot = 6 * math.sin(tt * 1.8 + k)
+                paste(frame, im_e.rotate(rot, resample=Image.BICUBIC, expand=True), ex, art_y + bob,
+                      min(1, ep) * fade, max(0.01, min(1.15, ep)))
+            # words appear in step with the voice
+            vdur = max(1.0, voices["puzzle"][1])
+            t0 = a + 0.2
+            for k, (w, wx, wy, _) in enumerate(words):
+                wt = t0 + vdur * 0.95 * word_starts[k]
+                wp = ease_out((tt - wt) / 0.22)
+                if wp <= 0:
+                    continue
+                pop = 1 + (0.25 * (1 - wp) if is_key(w) else 0)
+                paste(frame, word_cache[w], W / 2 + wx, text_cy + wy + 26 * (1 - wp), wp * fade, pop)
 
         a, b = span["timer"]
         if a <= tt < b + 0.2:
             p = ease_out((tt - a) / 0.4)
             fade = 1 - ease_out((tt - b) / 0.2)
-            paste(frame, prompt_layer, W / 2, 1240, p * fade)
-            remaining = max(0.0, (a + timer_s) - tt)
-            frac = remaining / timer_s
-            ring = Image.new("RGBA", (420, 420), (0, 0, 0, 0))
-            d = ImageDraw.Draw(ring)
-            d.ellipse((20, 20, 400, 400), outline=(255, 255, 255, 40), width=22)
-            if frac > 0:
-                d.arc((20, 20, 400, 400), -90, -90 + 360 * frac, fill=(*accent, 255), width=22)
-            num = int(math.ceil(remaining)) if remaining > 0 else 0
-            pulse = 1 + 0.08 * max(0, 1 - ((a + timer_s - tt) % 1) * 4) if remaining > 0 else 1
-            d.text((210, 210), str(num) if remaining > 0 else "?", font=font("Bold", int(150 * pulse)),
-                   fill=WHITE, anchor="mm")
-            paste(frame, ring, W / 2, 1560, p * fade)
+            pp = back_out((tt - a) / 0.4)
+            paste(frame, prompt_layer, W / 2, 1230, min(1, max(0, pp)) * fade, max(0.01, pp))
+            ring, shake = countdown(tt, a, timer_s, accent)
+            paste(frame, ring, W / 2 + shake, 1560, p * fade, 0.6 + 0.4 * back_out((tt - a) / 0.5))
 
         a, b = span["reveal"]
         if a <= tt < b + 0.3:

@@ -67,7 +67,8 @@ def description_for(p, cfg):
             "New puzzle every day. Follow for more.\n\n"
             "Instagram: https://www.instagram.com/curiousmindspuzzle/\n"
             "Facebook: https://www.facebook.com/curiousmindspuzzles\n\n"
-            "#puzzle #brainteaser #riddle #curiousminds #shorts")
+            "#puzzle #brainteaser #riddle #curiousminds #shorts\n\n"
+            "Emoji art: Twemoji, CC-BY 4.0")
 
 
 def tags_for(p):
@@ -124,9 +125,12 @@ def build_one(p, n, cfg, test=False, log=print):
 
     OUT.mkdir(exist_ok=True)
     mp4 = OUT / f"{p['id']}.mp4"
-    total, frames = render(p, level_cfg, p["level"], voices, mp4)
+    from visuals import pick_emojis
+    emojis = pick_emojis(p)
+    log(f"  visuals: {' '.join(emojis)}")
+    total, frames = render(p, level_cfg, p["level"], voices, mp4, emojis=emojis)
     log(f"  render: {total:.1f}s -> {mp4.name}")
-    jpg = render_post(p, level_cfg, p["level"], OUT / f"{p['id']}.jpg")
+    jpg = render_post(p, level_cfg, p["level"], OUT / f"{p['id']}.jpg", emojis=emojis)
     log(f"  image post: {jpg.name}")
 
     script = "\n".join(t for t, _ in lines.values())
