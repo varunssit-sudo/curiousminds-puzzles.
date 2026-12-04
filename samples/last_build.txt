@@ -1,3 +1,2 @@
 CM-L2-002 (level 2)
-  answer check: OK (Gemini: $0.50)
-  FAILED: RuntimeError: ElevenLabs TTS failed: HTTP 403 b'{"detail":{"type":"authorization_error","code":"subscription_required","message":"Output format \'mp3_44100_192\' is only available on the Creator tier 
+  FAILED: RuntimeError: Gemini HTTP 400 (gemini-flash-lite-latest): b'{\n  "error": {\n    "code": 400,\n    "message": "Request contains an invalid argument.",\n    "status": "INVALID_ARGUMENT"\n  }\n}\n'
