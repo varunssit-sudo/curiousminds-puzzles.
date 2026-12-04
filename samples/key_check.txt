@@ -1,0 +1,4 @@
+Gemini: OK
+Model: models/gemini-flash-latest
+Answer to notebook-and-pen puzzle: NO ANSWER
+Expected: $0.50
