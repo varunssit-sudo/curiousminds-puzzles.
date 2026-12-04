@@ -39,11 +39,21 @@ def pick(variants, idx):
     return variants[idx % len(variants)]
 
 
+def hook_for(p, tpl=None):
+    """(spoken line, on-screen line) with this puzzle's rotating percentage."""
+    tpl = tpl or json.loads((ROOT / "config" / "script_template.json").read_text(encoding="utf-8"))
+    hp = tpl["hook_percent"][str(p["level"])]
+    same_level = [x["id"] for x in load_bank()["puzzles"] if x["level"] == p["level"]]
+    idx = same_level.index(p["id"]) if p["id"] in same_level else 0
+    n = hp["values"][idx % len(hp["values"])]
+    return hp["line"].format(n=n), hp["screen"].format(n=n)
+
+
 def script_for(p, n):
     tpl = json.loads((ROOT / "config" / "script_template.json").read_text(encoding="utf-8"))
     sh = tpl["shared"]
     lines = {
-        "hook": (pick(sh["hook"][str(p["level"])], n), True),
+        "hook": (hook_for(p, tpl)[0], True),
         "puzzle": (spoken_money(tpl["per_puzzle"]["puzzle"].format(**p)), False),
         "prompt": (pick(sh["prompt"], n), True),
         "reveal_intro": (pick(sh["reveal_intro"], n), True),
@@ -127,6 +137,7 @@ def build_one(p, n, cfg, test=False, log=print):
     mp4 = OUT / f"{p['id']}.mp4"
     from visuals import visual_plan
     plan = visual_plan(p)
+    plan["hook_text"] = hook_for(p)[1]
     emojis = plan["emojis"]
     log(f"  visuals: {' '.join(emojis)} | answer {plan['answer_emoji']} | title {plan['title']}")
     total, frames = render(p, level_cfg, p["level"], voices, mp4, plan=plan)

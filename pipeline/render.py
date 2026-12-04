@@ -440,7 +440,7 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
     dust = make_dust(sum(ord(c) for c in puzzle["id"]))
     jig = JigsawGlow(bg, tuple(min(255, int(c * 0.6 + 255 * 0.4)) for c in accent))
     # typewriter title for the hook (falls back to the level hook line)
-    title = (plan.get("title") or level_cfg["hook"].replace("...", "")).upper()
+    title = (plan.get("title") or (plan.get("hook_text") or level_cfg["hook"]).replace("...", "").replace("…", "")).upper()
     tsz = 150
     while True:
         tfnt = font("Display", tsz)
@@ -459,7 +459,7 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
             title_chars.append((ch, x + cw / 2, y, colr))
             x += cw
     tchar_cache = {}
-    hook_small = text_layer([level_cfg["hook"].replace("...", "…")], font("Round", 52), 52, SOFT, 1000)
+    hook_small = text_layer([plan.get("hook_text") or level_cfg["hook"].replace("...", "…")], font("Round", 56), 56, SOFT, 1000)
     ans_em = emoji_png(plan.get("answer_emoji") or "💡", 260)
     gold = (255, 196, 40)
     ans_pill = pill("ANSWER", font("Display", 60), gold, (20, 24, 48), (54, 16))
