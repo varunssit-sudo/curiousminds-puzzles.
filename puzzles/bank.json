@@ -21,15 +21,15 @@
     },
     {
       "id": "CM-L2-002", "level": 2, "slot": "Week 1 Thu", "status": "Draft",
-      "puzzle": "A notebook and a pen cost AED 11 together. The notebook costs AED 10 more than the pen. How much is the pen?",
-      "answer": "AED 0.50",
-      "reason": "The notebook is AED 10.50; together they make AED 11. Most people say AED 1."
+      "puzzle": "A notebook and a pen cost $11 together. The notebook costs $10 more than the pen. How much is the pen?",
+      "answer": "$0.50",
+      "reason": "The notebook is $10.50; together they make $11. Most people say $1."
     },
     {
       "id": "CM-L3-001", "level": 3, "slot": "Week 1 Fri", "status": "Draft",
-      "puzzle": "Spend report: Supplier A AED 420,000 (35%), B AED 300,000 (25%), C AED 240,000 (20%), D AED 180,000 (15%). Total spend: AED 1,200,000. What's wrong with this report?",
-      "answer": "AED 60,000 is missing",
-      "reason": "The rows add up to AED 1,140,000 and the shares to 95%. Five per cent of spend sits outside the report, often unclassified or off-contract spend."
+      "puzzle": "Spend report: Supplier A $420,000 (35%), B $300,000 (25%), C $240,000 (20%), D $180,000 (15%). Total spend: $1,200,000. What's wrong with this report?",
+      "answer": "$60,000 is missing",
+      "reason": "The rows add up to $1,140,000 and the shares to 95%. Five per cent of spend sits outside the report, often unclassified or off-contract spend."
     },
     {
       "id": "CM-L1-003", "level": 1, "slot": "Week 2 Mon", "status": "Draft",
@@ -57,8 +57,8 @@
     },
     {
       "id": "CM-L3-002", "level": 3, "slot": "Week 2 Fri", "status": "Draft",
-      "puzzle": "You need 10,000 units. Supplier X: AED 100/unit, 5% defects, pays in 60 days. Supplier Y: AED 104/unit, 0.5% defects, pays in 30 days. Each defect costs the unit price again plus AED 20 handling. Your cost of money is 6% a year. Which supplier is cheaper?",
-      "answer": "Supplier Y, by about AED 8,900",
+      "puzzle": "You need 10,000 units. Supplier X: $100/unit, 5% defects, pays in 60 days. Supplier Y: $104/unit, 0.5% defects, pays in 30 days. Each defect costs the unit price again plus $20 handling. Your cost of money is 6% a year. Which supplier is cheaper?",
+      "answer": "Supplier Y, by about $8,900",
       "reason": "X: 1,000,000 + 500 defects × 120 = 1,060,000, less about 4,900 for the 30 extra days = about 1,055,100. Y: 1,040,000 + 50 × 124 = 1,046,200."
     }
   ]
