@@ -5,7 +5,9 @@
   "Built",
   "Uploaded",
   "Published",
-  "Failed"
+  "Failed",
+  "Rendered",
+  "Needs visual template"
  ],
  "puzzles": [
   {
