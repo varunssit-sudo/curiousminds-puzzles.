@@ -77,9 +77,17 @@
           "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.mp4",
           "review_score": 10.0,
           "duration_s": 37.1
+        },
+        {
+          "youtube_id": "NRqvUQDQfWw",
+          "publish_at": null,
+          "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.mp4",
+          "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.jpg",
+          "review_score": 10.0,
+          "duration_s": 37.8
         }
       ],
-      "last_built": "2026-12-04 19:21",
+      "last_built": "2026-12-04 19:36",
       "social_posted": "2026-12-04 19:22 (test)"
     },
     {
