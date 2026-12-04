@@ -71,7 +71,7 @@ def _group(e, n, size):
         return None
     if n == 1:
         return im1
-    step = int(size * 0.8)
+    step = int(size * 0.95)
     g = Image.new("RGBA", (size + step * (n - 1), size), (0, 0, 0, 0))
     for k in range(n):
         g.alpha_composite(im1, (k * step, 0))

@@ -218,7 +218,8 @@
       "answer": "10",
       "reason": "Apple = 6, banana = 4, so 6 + 4 = 10.",
       "title": "FRUIT MATHS",
-      "publish_date": "2026-12-21"
+      "publish_date": "2026-12-21",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-005",
@@ -245,7 +246,8 @@
           "duration_s": 42.2
         }
       ],
-      "last_built": "2026-12-04 21:12"
+      "last_built": "2026-12-04 21:12",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L3-003",
@@ -262,7 +264,8 @@
       "answer": "$500",
       "reason": "Truck = $400, each box = $10. Five boxes = $50, times 2 first: 400 + 100 = $500.",
       "title": "DELIVERY BILL",
-      "publish_date": "2026-12-23"
+      "publish_date": "2026-12-23",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-006",
@@ -279,7 +282,8 @@
       "answer": "14",
       "reason": "Book = 20, pencil = 6, so 20 − 6 = 14.",
       "title": "BOOKS AND PENCILS",
-      "publish_date": "2026-12-24"
+      "publish_date": "2026-12-24",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-006",
@@ -297,7 +301,8 @@
       "answer": "32",
       "reason": "Pizza = 8, burger = 6, fries = 4. Multiply first: 8 + 6 × 4 = 32. Most people say 56.",
       "title": "FAST FOOD MATHS",
-      "publish_date": "2026-12-25"
+      "publish_date": "2026-12-25",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L3-004",
@@ -314,7 +319,8 @@
       "answer": "$400",
       "reason": "Box = $100. The tag means 20% off (× 0.8). 5 × $100 × 0.8 = $400.",
       "title": "THE DISCOUNT TAG",
-      "publish_date": "2026-12-28"
+      "publish_date": "2026-12-28",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-007",
@@ -331,7 +337,8 @@
       "answer": "20",
       "reason": "Star = 5, moon = 4, so 4 × 5 = 20.",
       "title": "STARS AND MOONS",
-      "publish_date": "2026-12-29"
+      "publish_date": "2026-12-29",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-007",
@@ -348,7 +355,8 @@
       "answer": "8",
       "reason": "Each book = 5, each pencil = 2. The last stack has only 2 books: 10 − 2 = 8.",
       "title": "COUNT THE STACK",
-      "publish_date": "2026-12-30"
+      "publish_date": "2026-12-30",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L3-005",
@@ -365,7 +373,8 @@
       "answer": "$360",
       "reason": "One fill-up = $30, so each truck uses 4 a week. Three trucks: 3 × 4 × $30 = $360.",
       "title": "FLEET FUEL BILL",
-      "publish_date": "2026-12-31"
+      "publish_date": "2026-12-31",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-008",
@@ -382,7 +391,8 @@
       "answer": "11",
       "reason": "Donut = 5, cookie = 3, so 3 + 3 + 5 = 11.",
       "title": "SNACK MATHS",
-      "publish_date": "2027-01-01"
+      "publish_date": "2027-01-01",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-008",
@@ -400,7 +410,8 @@
       "answer": "14",
       "reason": "Cupcake = 6, cookie = 4, donut = 2. Multiply first: 6 + 4 × 2 = 14. Most people say 20.",
       "title": "SWEET ORDER",
-      "publish_date": "2027-01-04"
+      "publish_date": "2027-01-04",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L3-006",
@@ -418,7 +429,8 @@
       "answer": "$330",
       "reason": "Box = $10, truck = $100, hire = 3 hours. 3 boxes = $30, then 30 + 100 × 3 = $330.",
       "title": "HIRE COST",
-      "publish_date": "2027-01-05"
+      "publish_date": "2027-01-05",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-009",
@@ -435,7 +447,8 @@
       "answer": "13",
       "reason": "Football = 8, basketball = 5, so 5 + 8 = 13.",
       "title": "BALL GAME",
-      "publish_date": "2027-01-06"
+      "publish_date": "2027-01-06",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-009",
@@ -453,7 +466,8 @@
       "answer": "29",
       "reason": "Each star = 2, moon = 5, sun = 9. Two stars = 4, then 9 + 4 × 5 = 29.",
       "title": "SKY MATHS",
-      "publish_date": "2027-01-07"
+      "publish_date": "2027-01-07",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L3-007",
@@ -470,7 +484,8 @@
       "answer": "$121",
       "reason": "Each pile = $100 and growth = × 1.1. Two years: 100 × 1.1 × 1.1 = $121, not $120.",
       "title": "TWO YEARS OF GROWTH",
-      "publish_date": "2027-01-08"
+      "publish_date": "2027-01-08",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-010",
@@ -487,7 +502,8 @@
       "answer": "3",
       "reason": "Cat = 10, dog = 7, so 10 − 7 = 3.",
       "title": "CATS VS DOGS",
-      "publish_date": "2027-01-11"
+      "publish_date": "2027-01-11",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-010",
@@ -505,7 +521,8 @@
       "answer": "8",
       "reason": "Car = 10, bike = 3, scooter = 2. Divide first: 10 ÷ 2 + 3 = 8.",
       "title": "ON THE ROAD",
-      "publish_date": "2027-01-12"
+      "publish_date": "2027-01-12",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L3-008",
@@ -522,7 +539,8 @@
       "answer": "810",
       "reason": "Each factory = 500 and a drop = × 0.9. Both: 1,000 × 0.9 × 0.9 = 810, not 800.",
       "title": "OUTPUT DROP",
-      "publish_date": "2027-01-13"
+      "publish_date": "2027-01-13",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-011",
@@ -539,7 +557,8 @@
       "answer": "3",
       "reason": "Strawberry = 9, cherries = 3, so 9 ÷ 3 = 3.",
       "title": "BERRY SPLIT",
-      "publish_date": "2027-01-14"
+      "publish_date": "2027-01-14",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-011",
@@ -557,7 +576,8 @@
       "answer": "30",
       "reason": "Each gift = 5, balloon = 3. Three gifts = 15, then 15 + 3 × 5 = 30.",
       "title": "PARTY MATHS",
-      "publish_date": "2027-01-15"
+      "publish_date": "2027-01-15",
+      "answer_emoji": "🎯"
     },
     {
       "id": "CM-L3-009",
@@ -574,7 +594,8 @@
       "answer": "$1,620",
       "reason": "Each invoice = $500, shipping = $120, charged once per order: 1,500 + 120 = $1,620.",
       "title": "THE SHIPPING CHARGE",
-      "publish_date": "2027-01-18"
+      "publish_date": "2027-01-18",
+      "answer_emoji": "🎯"
     }
   ]
 }
