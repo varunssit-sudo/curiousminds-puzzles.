@@ -46,6 +46,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="post just this puzzle now, whatever its date or status (test)")
     ap.add_argument("--kind", choices=["reel", "image"], default="reel")
+    ap.add_argument("--platform", choices=["both", "instagram", "facebook"], default="both",
+                    help="post to one platform only (for tests)")
     a = ap.parse_args()
     hook = os.environ.get("MAKE_WEBHOOK_URL", "")
     if not hook or hook == "REPLACE_ME":
@@ -69,7 +71,7 @@ def main():
             continue
         payload = {"kind": a.kind, "id": p["id"], "video_url": latest(p, "video_url"), "image_url": latest(p, "image_url"),
                    "caption": caption(p, cfg, a.kind), "youtube_url": f"https://youtu.be/{latest(p, 'youtube_id')}",
-                   "level": p["level"]}
+                   "level": p["level"], "only": "" if a.platform == "both" else a.platform}
         status, body = send(hook, payload)
         print(f"{p['id']} {a.kind}: Make answered {status} {body}")
         p[flag] = dt.datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M") + (" (test)" if a.only else "")
