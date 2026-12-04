@@ -1,0 +1,42 @@
+{
+  "channel": {
+    "display_name": "Curious Minds Puzzles",
+    "email": "curiousmindpuzzle@gmail.com",
+    "tagline": "Pause. Think. Comment.",
+    "handles": {
+      "youtube": "@CuriousMindsPuzzle",
+      "facebook": "curiousmindspuzzles",
+      "instagram": "curiousmindspuzzle",
+      "tiktok": "@curiousmindspuzzle",
+      "x": "@CMindsPuzzle"
+    },
+    "youtube_made_for_kids": false
+  },
+  "brand": {
+    "background": ["#1B2A5C", "#0B1330"],
+    "navy": "#0F1B45",
+    "amber": "#FFB627",
+    "font": "Poppins"
+  },
+  "levels": {
+    "1": {"name": "Quick Thinkers", "accent": "#1FD1C1", "timer_s": 5,  "short_len_s": [15, 25], "hook": "Quick one..."},
+    "2": {"name": "Brain Teasers",  "accent": "#FFB627", "timer_s": 10, "short_len_s": [25, 40], "hook": "Only 1% solve this..."},
+    "3": {"name": "Business Case",  "accent": "#9B6BFF", "timer_s": 15, "short_len_s": [30, 60], "hook": "Your CFO missed this. Will you?"}
+  },
+  "template_beats": ["hook", "puzzle", "timer", "reveal", "close"],
+  "formats": {
+    "short": {"width": 2160, "height": 3840, "fps": 30},
+    "long":  {"width": 3840, "height": 2160, "fps": 30}
+  },
+  "voice": {
+    "provider": "azure",
+    "name": "TO_BE_CHOSEN",
+    "note": "Adult voice; samples to be generated on GitHub and chosen before the first build"
+  },
+  "review": {"provider": "gemini", "min_score": 8},
+  "upload": {"youtube_privacy": "scheduled", "post_time_dubai": "19:00"},
+  "cross_post": {
+    "via": "make.com webhook",
+    "platforms": {"instagram": "all", "facebook": "all", "tiktok": "all", "x": "all", "linkedin": "level 3 + weekly best of"}
+  }
+}
