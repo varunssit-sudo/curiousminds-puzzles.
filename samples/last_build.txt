@@ -1,8 +1,80 @@
-CM-L2-005 (level 2)
-  answer check: OK (Gemini: 40)
-  voice: hook 2.5s, puzzle 5.2s, prompt 3.1s, reveal_intro 1.5s, reveal 11.9s, outro 2.4s
-  visuals: 🍎 🍌 | answer 4️⃣0️⃣ | title COUNT THE BANANAS
-  render: 42.2s -> CM-L2-005.mp4
-  image post: CM-L2-005.jpg
-  review: 9.0/10 ['The visual difference between 3 and 4 bananas is extremely subtle, which can be frustrating for viewers on mobile screens.', "The puzzle relies on a 'trick' that is common in social media engagement bait, which some viewers may find repetitive."]
-  preview: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-005-preview/CM-L2-005.mp4
+CM-L1-012 (level 1)
+  answer check: OK (Gemini: A piano)
+  voice: hook 2.3s, puzzle 3.0s, prompt 3.1s, reveal_intro 1.5s, reveal 4.2s, outro 1.7s
+  visuals: 🎹 🎼 | answer 🎹 | title KEYS WITHOUT LOCKS
+  render: 26.7s -> CM-L1-012.mp4
+  image post: CM-L1-012.jpg
+  review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-012/CM-L1-012.mp4
+CM-L2-012 (level 2)
+  answer check: OK (Gemini: $0.05)
+  voice: hook 2.3s, puzzle 7.0s, prompt 3.1s, reveal_intro 1.5s, reveal 9.9s, outro 2.4s
+  visuals: ⚾ 🏏 | answer 🪙 | title THE PRICE GAP
+  render: 41.7s -> CM-L2-012.mp4
+  image post: CM-L2-012.jpg
+  review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-012/CM-L2-012.mp4
+CM-L3-010 (level 3)
+  answer check: OK (Gemini: 4% decrease)
+  voice: hook 2.4s, puzzle 5.1s, prompt 3.1s, reveal_intro 1.5s, reveal 6.9s, outro 1.7s
+  visuals: 📈 📉 🧮 | answer 📉 | title The Percentage Trap
+  render: 41.6s -> CM-L3-010.mp4
+  image post: CM-L3-010.jpg
+  review: 9.0/10 ['The reveal slide contains broken character symbols (boxes) instead of arrows between the numbers', "The puzzle is slightly basic for a 'Level 3' designation"]
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-010/CM-L3-010.mp4
+CM-L1-013 (level 1)
+  answer check: OK (Gemini: A towel)
+  voice: hook 2.7s, puzzle 1.9s, prompt 3.1s, reveal_intro 1.5s, reveal 4.0s, outro 2.4s
+  visuals: 🚿 🧺 | answer 🧖 | title Drying Gets Wetter
+  render: 26.1s -> CM-L1-013.mp4
+  image post: CM-L1-013.jpg
+  review: 9.0/10 ["The hook text 'DRYING GETS WETTER' is grammatically awkward and slightly confusing compared to the actual riddle.", 'The timer is very short, which may be difficult for some viewers to read and process the riddle simultaneously.']
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-013/CM-L1-013.mp4
+CM-L2-013 (level 2)
+  answer check: OK (Gemini: The speaker's son)
+  voice: hook 2.6s, puzzle 7.5s, prompt 3.1s, reveal_intro 1.5s, reveal 7.5s, outro 1.7s
+  visuals: 🖼️ 👤 🔍 | answer 👦 | title WHO IS HE?
+  render: 39.9s -> CM-L2-013.mp4
+  image post: CM-L2-013.jpg
+  review: 8.0/10 ["The answer 'His son' is technically incorrect based on the classic riddle logic; the correct answer is 'The speaker's son'.", 'The explanation provided in the video contradicts the final answer given, which may confuse viewers.']
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-013/CM-L2-013.mp4
+CM-L3-011 (level 3)
+  answer check: OK (Gemini: $20)
+  voice: hook 2.2s, puzzle 8.3s, prompt 3.1s, reveal_intro 1.5s, reveal 4.2s, outro 2.4s
+  visuals: 🐎 💰 📈 | answer 💵 | title HORSE TRADING MATH
+  render: 42.1s -> CM-L3-011.mp4
+  image post: CM-L3-011.jpg
+  review: 9.0/10 ['The puzzle is a classic riddle that often confuses viewers, though the provided answer is mathematically correct.', "The phrasing 'Only 3 percent can crack this' is a common clickbait trope that may alienate some viewers."]
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-011/CM-L3-011.mp4
+CM-L1-014 (level 1)
+  answer check: OK (Gemini: Footsteps)
+  voice: hook 2.8s, puzzle 4.0s, prompt 3.1s, reveal_intro 1.5s, reveal 4.3s, outro 1.7s
+  visuals: 👣 🚶 | answer 👣 | title LEAVE THEM BEHIND
+  render: 28.2s -> CM-L1-014.mp4
+  image post: CM-L1-014.jpg
+  review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.mp4
+CM-L2-014 (level 2)
+  answer check: OK (Gemini: Turn the first switch on for a few minutes, turn it off, turn the second switch )
+  voice: hook 2.0s, puzzle 7.4s, prompt 3.1s, reveal_intro 1.5s, reveal 11.5s, outro 2.4s
+  visuals: 💡 🎚️ | answer 🔥 | title THE HEATED TRUTH
+  render: 43.4s -> CM-L2-014.mp4
+  image post: CM-L2-014.jpg
+  review: 9.0/10 ['The answer text is slightly dense and could be formatted for better readability', 'The puzzle premise is a classic riddle but the phrasing is slightly repetitive with the lightbulb emojis']
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-014/CM-L2-014.mp4
+CM-L3-012 (level 3)
+  answer check: OK (Gemini: $100)
+  voice: hook 2.1s, puzzle 13.2s, prompt 3.1s, reveal_intro 1.5s, reveal 7.1s, outro 1.7s
+  visuals: 👟 💵 🏪 | answer 💵 | title THE SHOP LOSS
+  render: 49.6s -> CM-L3-012.mp4
+  image post: CM-L3-012.jpg
+  review: 9.0/10 ["The puzzle phrasing is slightly ambiguous regarding the shop's total loss versus the net loss", 'The explanation is concise but could be clearer for those who struggle with this classic riddle']
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-012/CM-L3-012.mp4
+CM-L1-015 (level 1)
+  answer check: OK (Gemini: An echo)
+  voice: hook 2.6s, puzzle 5.6s, prompt 3.1s, reveal_intro 1.5s, reveal 3.7s, outro 2.4s
+  visuals: 🌬️ ⛰️ | answer 🗣️ | title VOICES ON THE WIND
+  render: 29.4s -> CM-L1-015.mp4
+  image post: CM-L1-015.jpg
+  review: 9.0/10 ["The hook text 'VOICES ON THE WIND' is slightly misleading as the answer is 'An echo', which is a sound, not a voice.", 'The puzzle text is clear and readable throughout.']
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-015/CM-L1-015.mp4
