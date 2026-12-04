@@ -1,0 +1,22 @@
+{
+  "_note": "Instagram allows at most 5 hashtags per post or Reel (since Dec 2025). Each caption gets: 1 brand + 1 level + 1 topic + 1 Dubai/UAE + 1 reach tag. Pools rotate by date so the set changes every day. Edit the pools any time.",
+  "brand": ["#curiousmindspuzzles"],
+  "level": {
+    "1": ["#riddle", "#riddles", "#quickquiz", "#riddleoftheday", "#thinkfast"],
+    "2": ["#brainteaser", "#brainteasers", "#logicpuzzle", "#puzzletime", "#braingames"],
+    "3": ["#businesspuzzle", "#businessmindset", "#mathpuzzle", "#financetips", "#entrepreneur"]
+  },
+  "topic": {
+    "math": ["#mathpuzzle", "#mathchallenge", "#iqtest"],
+    "money": ["#moneypuzzle", "#mathchallenge", "#iqtest"],
+    "logic": ["#logicpuzzle", "#iqtest", "#mindgames"],
+    "word": ["#wordpuzzle", "#riddleme", "#mindgames"],
+    "visual": ["#visualpuzzle", "#opticalillusion", "#iqtest"],
+    "default": ["#puzzle", "#iqtest", "#mindgames", "#quiz"]
+  },
+  "local": ["#dubai", "#uae", "#mydubai", "#dubailife", "#abudhabi"],
+  "reach": {
+    "reel": ["#reels", "#explorepage", "#reelsinstagram", "#viralreels", "#instagram"],
+    "image": ["#instagood", "#explorepage", "#instagram", "#instadaily", "#trending"]
+  }
+}

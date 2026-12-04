@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common import OUT, ROOT, config, load_bank, playlists, save_bank  # noqa: E402
 import gemini  # noqa: E402
 from render import render  # noqa: E402
+from post_image import render_post  # noqa: E402
 from voice import duration, spoken_money, synth  # noqa: E402
 from youtube_upload import access_token, upload  # noqa: E402
 
@@ -98,13 +99,13 @@ def add_to_playlist(video_id, level):
     urllib.request.urlopen(req, timeout=60).read()
 
 
-def release(p, path):
+def release(p, *paths):
     tag = p["id"]
     subprocess.run(["gh", "release", "delete", tag, "-y", "--cleanup-tag"], capture_output=True)
-    subprocess.run(["gh", "release", "create", tag, str(path), "--title", f"{tag}", "--notes",
+    subprocess.run(["gh", "release", "create", tag, *[str(x) for x in paths], "--title", f"{tag}", "--notes",
                     p["puzzle"][:500]], check=True, capture_output=True)
     repo = os.environ.get("GITHUB_REPOSITORY", "")
-    return f"https://github.com/{repo}/releases/download/{tag}/{path.name}"
+    return [f"https://github.com/{repo}/releases/download/{tag}/{x.name}" for x in paths]
 
 
 def build_one(p, n, cfg, test=False, log=print):
@@ -125,6 +126,8 @@ def build_one(p, n, cfg, test=False, log=print):
     mp4 = OUT / f"{p['id']}.mp4"
     total, frames = render(p, level_cfg, p["level"], voices, mp4)
     log(f"  render: {total:.1f}s -> {mp4.name}")
+    jpg = render_post(p, level_cfg, p["level"], OUT / f"{p['id']}.jpg")
+    log(f"  image post: {jpg.name}")
 
     script = "\n".join(t for t, _ in lines.values())
     score, issues = gemini.review(frames, script, level_cfg["name"])
@@ -140,9 +143,9 @@ def build_one(p, n, cfg, test=False, log=print):
             add_to_playlist(vid, p["level"])
         except Exception as e:  # playlist is nice-to-have
             log(f"  playlist: skipped ({e})")
-    url = release(p, mp4) if os.environ.get("GITHUB_ACTIONS") else ""
+    url, img = release(p, mp4, jpg) if os.environ.get("GITHUB_ACTIONS") else ("", "")
     return {"status": "Uploaded" if not test else p["status"], "youtube_id": vid, "publish_at": publish_at,
-            "video_url": url, "review_score": score, "duration_s": round(total, 1)}
+            "video_url": url, "image_url": img, "review_score": score, "duration_s": round(total, 1)}
 
 
 def main():

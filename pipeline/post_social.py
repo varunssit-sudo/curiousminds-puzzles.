@@ -14,15 +14,25 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import ROOT, config, load_bank, save_bank  # noqa: E402
+from hashtags import pick  # noqa: E402
 
 DUBAI = ZoneInfo("Asia/Dubai")
 
 
-def caption(p, cfg):
+def caption(p, cfg, kind="reel"):
     level = cfg["levels"][str(p["level"])]["name"]
+    tags = " ".join(pick(p, kind))
+    if kind == "image":
+        return (f"{p['puzzle']}\n\nCan you solve it? Comment your answer \U0001F447\n"
+                f"The answer drops in tonight's Reel at 7 PM Dubai.\n\n"
+                f"Level {p['level']} · {level} · Follow @curiousmindspuzzle for a new puzzle every day.\n\n{tags}")
     return (f"{p['puzzle']}\n\nComment your answer \U0001F447 Answer in the video.\n\n"
-            f"Level {p['level']} · {level}\nFollow @curiousmindspuzzle for a new puzzle every day.\n\n"
-            "#puzzle #brainteaser #riddle #curiousminds #logicpuzzle #mathpuzzle")
+            f"Level {p['level']} · {level} · Follow @curiousmindspuzzle for a new puzzle every day.\n\n{tags}")
+
+
+def latest(p, key):
+    runs = p.get("test_runs") or []
+    return p.get(key) or next((r.get(key) for r in reversed(runs) if r.get(key)), "")
 
 
 def send(hook, payload):
@@ -35,6 +45,7 @@ def send(hook, payload):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="post just this puzzle now, whatever its date or status (test)")
+    ap.add_argument("--kind", choices=["reel", "image"], default="reel")
     a = ap.parse_args()
     hook = os.environ.get("MAKE_WEBHOOK_URL", "")
     if not hook or hook == "REPLACE_ME":
@@ -43,33 +54,28 @@ def main():
     cfg = config()
     bank = load_bank()
     today = dt.datetime.now(DUBAI).date().isoformat()
+    flag = "social_posted" if a.kind == "reel" else "image_posted"
+    media_key = "video_url" if a.kind == "reel" else "image_url"
     posted = []
     for p in bank["puzzles"]:
         if a.only:
             if p["id"] != a.only:
                 continue
-            runs = p.get("test_runs") or []
-            url = p.get("video_url") or next((r.get("video_url") for r in reversed(runs) if r.get("video_url")), "")
-            yt = p.get("youtube_id") or next((r.get("youtube_id") for r in reversed(runs) if r.get("youtube_id")), "")
-            if not url:
-                print(f"{a.only}: no video link yet; build it first.")
-                continue
-            payload = {"id": p["id"], "video_url": url, "caption": caption(p, cfg),
-                       "youtube_url": f"https://youtu.be/{yt}", "level": p["level"]}
-            status, body = send(hook, payload)
-            print(f"{a.only}: Make answered {status} {body}")
-            p["social_posted"] = dt.datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M") + " (test)"
-            posted.append(p["id"])
+        elif p.get("status") != "Uploaded" or p.get(flag) or p.get("publish_date") != today:
             continue
-        if p.get("status") != "Uploaded" or p.get("social_posted") or p.get("publish_date") != today:
+        url = latest(p, media_key)
+        if not url:
+            print(f"{p['id']}: no {a.kind} file yet; build it first.")
             continue
-        payload = {"id": p["id"], "video_url": p.get("video_url", ""), "caption": caption(p, cfg),
-                   "youtube_url": f"https://youtu.be/{p.get('youtube_id', '')}", "level": p["level"]}
-        send(hook, payload)
-        p["social_posted"] = dt.datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M")
+        payload = {"kind": a.kind, "id": p["id"], "video_url": latest(p, "video_url"), "image_url": latest(p, "image_url"),
+                   "caption": caption(p, cfg, a.kind), "youtube_url": f"https://youtu.be/{latest(p, 'youtube_id')}",
+                   "level": p["level"]}
+        status, body = send(hook, payload)
+        print(f"{p['id']} {a.kind}: Make answered {status} {body}")
+        p[flag] = dt.datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M") + (" (test)" if a.only else "")
         posted.append(p["id"])
     save_bank(bank)
-    text = f"Posted to Make: {', '.join(posted) or 'nothing due today'}"
+    text = f"Posted {a.kind} to Make: {', '.join(posted) or 'nothing due today'}"
     print(text)
     (ROOT / "samples").mkdir(exist_ok=True)
     (ROOT / "samples" / "last_social.txt").write_text(text + "\n")

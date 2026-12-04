@@ -2,7 +2,8 @@ name: Post to Instagram and Facebook
 
 on:
   schedule:
-    - cron: "0 15 * * *"   # 19:00 Dubai, daily
+    - cron: "0 8 * * *"    # 12:00 Dubai: image post
+    - cron: "0 15 * * *"   # 19:00 Dubai: Reel
   workflow_dispatch:
     inputs:
       only:
@@ -37,6 +38,7 @@ jobs:
         run: |
           ARGS=""
           if [ -n "$ONLY" ]; then ARGS="--only $ONLY"; fi
+          if [ "${{ github.event.schedule }}" = "0 8 * * *" ]; then ARGS="--kind image"; fi
           if [ "${{ github.event_name }}" = "push" ]; then ARGS="$(head -n1 samples/social.trigger)"; fi
           python pipeline/post_social.py $ARGS
       - name: Save tracker
