@@ -1,0 +1,25 @@
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="https://www.w3.org/2001/mstts" xml:lang="en-US">
+  <voice name="en-US-AndrewMultilingualNeural">
+    <prosody rate="-3%">
+      Only one percent of people get this right.
+      <break time="500ms"/>
+      A notebook and a pen cost eleven dirhams together.
+      <break time="250ms"/>
+      The notebook costs ten dirhams more than the pen.
+      <break time="400ms"/>
+      So... how much is the pen?
+      <break time="700ms"/>
+      Pause the video, and drop your answer in the comments.
+      <break time="1200ms"/>
+      Three. <break time="600ms"/> Two. <break time="600ms"/> One.
+      <break time="800ms"/>
+      The pen costs... <break time="400ms"/> fifty fils.
+      <break time="300ms"/>
+      The notebook is ten dirhams fifty, and together, they make eleven.
+      <break time="500ms"/>
+      Most people say one dirham. Did you?
+      <break time="400ms"/>
+      Follow for tomorrow's puzzle.
+    </prosody>
+  </voice>
+</speak>
