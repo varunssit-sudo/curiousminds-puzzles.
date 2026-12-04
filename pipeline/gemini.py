@@ -17,14 +17,15 @@ FALLBACKS = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite"]
 def _call(parts, max_tokens=300, json_mode=False):
     import time
     models = [config()["review"]["model"]] + FALLBACKS
-    gen = {"maxOutputTokens": max_tokens, "temperature": 0.2, "thinkingConfig": {"thinkingBudget": 0}}
-    if json_mode:
-        gen["responseMimeType"] = "application/json"
-    body = json.dumps({"contents": [{"parts": parts}], "generationConfig": gen}).encode()
-    last = ""
-    data = None
-    for attempt in range(6):
+    last, data = "", None
+    for attempt in range(8):
         model = models[min(attempt // 2, len(models) - 1)]
+        gen = {"maxOutputTokens": max_tokens, "temperature": 0.2}
+        if model == models[0]:
+            gen["thinkingConfig"] = {"thinkingBudget": 0}
+        if json_mode:
+            gen["responseMimeType"] = "application/json"
+        body = json.dumps({"contents": [{"parts": parts}], "generationConfig": gen}).encode()
         req = urllib.request.Request(f"{BASE}/{model}:generateContent", data=body,
                                      headers={"Content-Type": "application/json",
                                               "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
@@ -34,11 +35,11 @@ def _call(parts, max_tokens=300, json_mode=False):
             break
         except urllib.error.HTTPError as e:
             last = f"Gemini HTTP {e.code} ({model}): {e.read()[:150]!r}"
-            if e.code not in (429, 500, 502, 503, 504):
+            if e.code in (401, 403):
                 raise RuntimeError(last) from None
         except Exception as e:  # timeouts
             last = f"Gemini {type(e).__name__} ({model})"
-        time.sleep(10 + 10 * attempt)
+        time.sleep(8 + 8 * attempt)
     if data is None:
         raise RuntimeError(last)
     cand = (data.get("candidates") or [{}])[0]
