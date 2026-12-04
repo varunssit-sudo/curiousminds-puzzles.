@@ -1,0 +1,46 @@
+name: Key check
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/key-check.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  gemini:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gemini answer check
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -uo pipefail
+          out=samples/key_check.txt
+          models=$(curl -sS "https://generativelanguage.googleapis.com/v1beta/models?key=${GEMINI_API_KEY}")
+          model=$(echo "$models" | python3 -c "import sys,json;ms=[m['name'] for m in json.load(sys.stdin).get('models',[]) if 'flash' in m['name'] and 'generateContent' in m.get('supportedGenerationMethods',[]) and 'image' not in m['name'] and 'tts' not in m['name'] and 'live' not in m['name']];print(ms[0] if ms else '')" 2>/dev/null)
+          if [ -z "$model" ]; then
+            echo "Gemini: FAILED to list models" > "$out"
+            echo "$models" | head -c 300 | sed 's/key=[^&"]*/key=***/g' >> "$out"
+          else
+            body='{"contents":[{"parts":[{"text":"Solve and reply with only the final answer: A notebook and a pen cost $11 together. The notebook costs $10 more than the pen. How much is the pen?"}]}]}'
+            resp=$(curl -sS -H "Content-Type: application/json" -d "$body" "https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${GEMINI_API_KEY}")
+            answer=$(echo "$resp" | python3 -c "import sys,json;print(json.load(sys.stdin)['candidates'][0]['content']['parts'][0]['text'].strip())" 2>/dev/null || echo "NO ANSWER")
+            printf "Gemini: OK\nModel: %s\nAnswer to notebook-and-pen puzzle: %s\nExpected: \$0.50\n" "$model" "$answer" > "$out"
+          fi
+          cat "$out"
+          cat "$out" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save result
+        run: |
+          git config user.name "curiousminds-bot"
+          git config user.email "curiousmindpuzzle@gmail.com"
+          git add samples/key_check.txt
+          git commit -m "Key check result [skip ci]" || echo "No change"
+          git push
