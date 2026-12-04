@@ -196,6 +196,370 @@
       "answer": "Supplier Y, by about $8,900",
       "reason": "X: 1,000,000 + 500 defects × 120 = 1,060,000, less about 4,900 for the 30 extra days = about 1,055,100. Y: 1,040,000 + 50 × 124 = 1,046,200.",
       "publish_date": "2026-12-18"
+    },
+    {
+      "id": "CM-L1-005",
+      "level": 1,
+      "slot": "Week 3 Mon",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "🍎 + 🍎 = 12",
+        "🍌 + 🍌 = 8",
+        "🍎 + 🍌 = ?"
+      ],
+      "puzzle": "Two apples make twelve. Two bananas make eight. So what is an apple plus a banana?",
+      "answer": "10",
+      "reason": "Apple = 6, banana = 4, so 6 + 4 = 10.",
+      "title": "FRUIT MATHS",
+      "publish_date": "2026-12-21"
+    },
+    {
+      "id": "CM-L2-005",
+      "level": 2,
+      "slot": "Week 3 Tue",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "🍎 + 🍎 + 🍎 = 30",
+        "🍌x4 + 🍌x4 = 8",
+        "🍎 + 🍌x4 = 14",
+        "🍎 + 🍌x3 × 🍎 = ?"
+      ],
+      "puzzle": "Each picture has a value. Count every piece carefully, then solve the last line.",
+      "answer": "40",
+      "reason": "Apple = 10, each banana = 1. The last bunch has 3 bananas, and multiply first: 10 + 3 × 10 = 40.",
+      "title": "COUNT THE BANANAS",
+      "publish_date": "2026-12-22"
+    },
+    {
+      "id": "CM-L3-003",
+      "level": 3,
+      "slot": "Week 3 Wed",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "🚚 + 🚚 = $800",
+        "📦x3 + 📦x3 = $60",
+        "🚚 + 📦x5 × 2 = ?"
+      ],
+      "puzzle": "Delivery costs. Two trucks cost 800 dollars a day. Two packs of three boxes cost 60. What does the last line cost?",
+      "answer": "$500",
+      "reason": "Truck = $400, each box = $10. Five boxes = $50, times 2 first: 400 + 100 = $500.",
+      "title": "DELIVERY BILL",
+      "publish_date": "2026-12-23"
+    },
+    {
+      "id": "CM-L1-006",
+      "level": 1,
+      "slot": "Week 3 Thu",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "📕 + 📕 = 40",
+        "✏️ + ✏️ = 12",
+        "📕 − ✏️ = ?"
+      ],
+      "puzzle": "Two books make forty. Two pencils make twelve. What is a book minus a pencil?",
+      "answer": "14",
+      "reason": "Book = 20, pencil = 6, so 20 − 6 = 14.",
+      "title": "BOOKS AND PENCILS",
+      "publish_date": "2026-12-24"
+    },
+    {
+      "id": "CM-L2-006",
+      "level": 2,
+      "slot": "Week 3 Fri",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "🍕 + 🍕 + 🍕 = 24",
+        "🍔 + 🍔 + 🍕 = 20",
+        "🍟 + 🍔 = 10",
+        "🍕 + 🍔 × 🍟 = ?"
+      ],
+      "puzzle": "Pizza, burger and fries each have a value. Work them out, then solve the last line. Careful with the order.",
+      "answer": "32",
+      "reason": "Pizza = 8, burger = 6, fries = 4. Multiply first: 8 + 6 × 4 = 32. Most people say 56.",
+      "title": "FAST FOOD MATHS",
+      "publish_date": "2026-12-25"
+    },
+    {
+      "id": "CM-L3-004",
+      "level": 3,
+      "slot": "Week 4 Mon",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "📦 + 📦 = $200",
+        "📦 × 🏷️ = $80",
+        "📦x5 × 🏷️ = ?"
+      ],
+      "puzzle": "Two boxes cost 200 dollars. One box with the discount tag costs 80. What do five boxes cost with the tag?",
+      "answer": "$400",
+      "reason": "Box = $100. The tag means 20% off (× 0.8). 5 × $100 × 0.8 = $400.",
+      "title": "THE DISCOUNT TAG",
+      "publish_date": "2026-12-28"
+    },
+    {
+      "id": "CM-L1-007",
+      "level": 1,
+      "slot": "Week 4 Tue",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "⭐ + ⭐ + ⭐ = 15",
+        "⭐ + 🌙 = 9",
+        "🌙 × ⭐ = ?"
+      ],
+      "puzzle": "Three stars make fifteen. A star and a moon make nine. What is a moon times a star?",
+      "answer": "20",
+      "reason": "Star = 5, moon = 4, so 4 × 5 = 20.",
+      "title": "STARS AND MOONS",
+      "publish_date": "2026-12-29"
+    },
+    {
+      "id": "CM-L2-007",
+      "level": 2,
+      "slot": "Week 4 Wed",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "📕x3 + 📕x3 = 30",
+        "✏️x2 + ✏️x2 = 8",
+        "📕x2 − ✏️ = ?"
+      ],
+      "puzzle": "Stacks of books and pairs of pencils. Count carefully. What does the last line make?",
+      "answer": "8",
+      "reason": "Each book = 5, each pencil = 2. The last stack has only 2 books: 10 − 2 = 8.",
+      "title": "COUNT THE STACK",
+      "publish_date": "2026-12-30"
+    },
+    {
+      "id": "CM-L3-005",
+      "level": 3,
+      "slot": "Week 4 Thu",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "⛽ + ⛽ + ⛽ = $90",
+        "🚚 × ⛽ = $120",
+        "🚚x3 × ⛽ = ?"
+      ],
+      "puzzle": "Fleet fuel. Three fill-ups cost 90 dollars. One truck's weekly fuel is 120. What does the whole fleet cost?",
+      "answer": "$360",
+      "reason": "One fill-up = $30, so each truck uses 4 a week. Three trucks: 3 × 4 × $30 = $360.",
+      "title": "FLEET FUEL BILL",
+      "publish_date": "2026-12-31"
+    },
+    {
+      "id": "CM-L1-008",
+      "level": 1,
+      "slot": "Week 4 Fri",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "🍩 + 🍩 = 10",
+        "🍩 + 🍪 = 8",
+        "🍪 + 🍪 + 🍩 = ?"
+      ],
+      "puzzle": "Two donuts make ten. A donut and a cookie make eight. What do two cookies and a donut make?",
+      "answer": "11",
+      "reason": "Donut = 5, cookie = 3, so 3 + 3 + 5 = 11.",
+      "title": "SNACK MATHS",
+      "publish_date": "2027-01-01"
+    },
+    {
+      "id": "CM-L2-008",
+      "level": 2,
+      "slot": "Week 5 Mon",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "🧁 × 🧁 = 36",
+        "🧁 + 🍪 = 10",
+        "🍪 × 🍩 = 8",
+        "🧁 + 🍪 × 🍩 = ?"
+      ],
+      "puzzle": "A cupcake, a cookie and a donut. Find each value, then solve the last line.",
+      "answer": "14",
+      "reason": "Cupcake = 6, cookie = 4, donut = 2. Multiply first: 6 + 4 × 2 = 14. Most people say 20.",
+      "title": "SWEET ORDER",
+      "publish_date": "2027-01-04"
+    },
+    {
+      "id": "CM-L3-006",
+      "level": 3,
+      "slot": "Week 5 Tue",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "📦x2 + 📦x2 = $40",
+        "🚚 − 📦x2 = $80",
+        "🚚 × ⏰ = $300",
+        "📦x3 + 🚚 × ⏰ = ?"
+      ],
+      "puzzle": "Boxes, a truck and hours of hire. Find each value, then work out the total on the last line.",
+      "answer": "$330",
+      "reason": "Box = $10, truck = $100, hire = 3 hours. 3 boxes = $30, then 30 + 100 × 3 = $330.",
+      "title": "HIRE COST",
+      "publish_date": "2027-01-05"
+    },
+    {
+      "id": "CM-L1-009",
+      "level": 1,
+      "slot": "Week 5 Wed",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "⚽ + ⚽ = 16",
+        "⚽ − 🏀 = 3",
+        "🏀 + ⚽ = ?"
+      ],
+      "puzzle": "Two footballs make sixteen. A football minus a basketball is three. What is a basketball plus a football?",
+      "answer": "13",
+      "reason": "Football = 8, basketball = 5, so 5 + 8 = 13.",
+      "title": "BALL GAME",
+      "publish_date": "2027-01-06"
+    },
+    {
+      "id": "CM-L2-009",
+      "level": 2,
+      "slot": "Week 5 Thu",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "⭐x3 + ⭐x3 = 12",
+        "🌙 + 🌙 + 🌙 = 15",
+        "☀️ − 🌙 = 4",
+        "☀️ + ⭐x2 × 🌙 = ?"
+      ],
+      "puzzle": "Stars, moons and a sun. Count every star, then solve the last line.",
+      "answer": "29",
+      "reason": "Each star = 2, moon = 5, sun = 9. Two stars = 4, then 9 + 4 × 5 = 29.",
+      "title": "SKY MATHS",
+      "publish_date": "2027-01-07"
+    },
+    {
+      "id": "CM-L3-007",
+      "level": 3,
+      "slot": "Week 5 Fri",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "💵 + 💵 = $200",
+        "💵 × 📈 = $110",
+        "💵 × 📈 × 📈 = ?"
+      ],
+      "puzzle": "Two cash piles make 200 dollars. One pile with one year of growth makes 110. What about two years of growth?",
+      "answer": "$121",
+      "reason": "Each pile = $100 and growth = × 1.1. Two years: 100 × 1.1 × 1.1 = $121, not $120.",
+      "title": "TWO YEARS OF GROWTH",
+      "publish_date": "2027-01-08"
+    },
+    {
+      "id": "CM-L1-010",
+      "level": 1,
+      "slot": "Week 6 Mon",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "🐱 + 🐱 + 🐱 = 30",
+        "🐶 + 🐶 = 14",
+        "🐱 − 🐶 = ?"
+      ],
+      "puzzle": "Three cats make thirty. Two dogs make fourteen. What is a cat minus a dog?",
+      "answer": "3",
+      "reason": "Cat = 10, dog = 7, so 10 − 7 = 3.",
+      "title": "CATS VS DOGS",
+      "publish_date": "2027-01-11"
+    },
+    {
+      "id": "CM-L2-010",
+      "level": 2,
+      "slot": "Week 6 Tue",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "🚗 + 🚗 = 20",
+        "🚗 + 🚲 = 13",
+        "🚲 + 🛴 = 5",
+        "🚗 ÷ 🛴 + 🚲 = ?"
+      ],
+      "puzzle": "A car, a bike and a scooter. Find each value. What does the last line make?",
+      "answer": "8",
+      "reason": "Car = 10, bike = 3, scooter = 2. Divide first: 10 ÷ 2 + 3 = 8.",
+      "title": "ON THE ROAD",
+      "publish_date": "2027-01-12"
+    },
+    {
+      "id": "CM-L3-008",
+      "level": 3,
+      "slot": "Week 6 Wed",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "🏭 + 🏭 = 1,000",
+        "🏭 × 📉 = 450",
+        "🏭x2 × 📉 × 📉 = ?"
+      ],
+      "puzzle": "Two factories make 1,000 units a day. One factory after a drop makes 450. What do both make after two drops?",
+      "answer": "810",
+      "reason": "Each factory = 500 and a drop = × 0.9. Both: 1,000 × 0.9 × 0.9 = 810, not 800.",
+      "title": "OUTPUT DROP",
+      "publish_date": "2027-01-13"
+    },
+    {
+      "id": "CM-L1-011",
+      "level": 1,
+      "slot": "Week 6 Thu",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "🍓 + 🍓 = 18",
+        "🍒 + 🍒 = 6",
+        "🍓 ÷ 🍒 = ?"
+      ],
+      "puzzle": "Two strawberries make eighteen. Two cherries make six. What is a strawberry divided by a cherry?",
+      "answer": "3",
+      "reason": "Strawberry = 9, cherries = 3, so 9 ÷ 3 = 3.",
+      "title": "BERRY SPLIT",
+      "publish_date": "2027-01-14"
+    },
+    {
+      "id": "CM-L2-011",
+      "level": 2,
+      "slot": "Week 6 Fri",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "🎁x2 + 🎁x2 = 20",
+        "🎈 + 🎈 + 🎈 = 9",
+        "🎁 − 🎈 = 2",
+        "🎁x3 + 🎈 × 🎁 = ?"
+      ],
+      "puzzle": "Gifts and balloons. Count the gifts in every row, then solve the last line.",
+      "answer": "30",
+      "reason": "Each gift = 5, balloon = 3. Three gifts = 15, then 15 + 3 × 5 = 30.",
+      "title": "PARTY MATHS",
+      "publish_date": "2027-01-15"
+    },
+    {
+      "id": "CM-L3-009",
+      "level": 3,
+      "slot": "Week 7 Mon",
+      "status": "Draft",
+      "type": "picture_equation",
+      "rows": [
+        "🧾 + 🧾 + 🧾 = $1,500",
+        "🧾 + 🚚 = $620",
+        "🧾x3 + 🚚 = ?"
+      ],
+      "puzzle": "An order of three invoices totals 1,500 dollars. One invoice plus shipping is 620. What does the full order cost with shipping?",
+      "answer": "$1,620",
+      "reason": "Each invoice = $500, shipping = $120, charged once per order: 1,500 + 120 = $1,620.",
+      "title": "THE SHIPPING CHARGE",
+      "publish_date": "2027-01-18"
     }
   ]
 }

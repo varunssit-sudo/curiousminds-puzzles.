@@ -19,6 +19,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from common import FPS, H, OUT, SFX, TEMPLATES, W, font, hex_rgb
 from visuals import emoji_png, inline_emoji, pick_emojis, sequence, strip_sequence, visual_plan
+from equations import is_equation, row_heights, row_image
 
 SR = 48000
 WHITE = (255, 255, 255)
@@ -465,12 +466,14 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
     gold = (255, 196, 40)
     ans_pill = pill("ANSWER", font("Display", 60), gold, (20, 24, 48), (54, 16))
     sparkle_img = star(54)
-    seq = sequence(puzzle["puzzle"])
-    emojis = [] if seq else (emojis if emojis is not None else pick_emojis(puzzle))
+    eq = is_equation(puzzle)                      # picture-equation puzzle: rows of pictures, no text on screen
+    eq_rows = [row_image(r, row_heights(len(puzzle["rows"])), accent) for r in puzzle["rows"]] if eq else []
+    seq = None if eq else sequence(puzzle["puzzle"])
+    emojis = [] if (seq or eq) else (emojis if emojis is not None else pick_emojis(puzzle))
     em_imgs = [im for im in (emoji_png(e, 190) for e in emojis) if im is not None][:3]
     has_art = bool(seq or em_imgs)
     text_h = 470 if has_art else 760
-    ptext = strip_sequence(puzzle["puzzle"]) if seq else puzzle["puzzle"]
+    ptext = "" if eq else (strip_sequence(puzzle["puzzle"]) if seq else puzzle["puzzle"])
     psize = 84 if seq else 76
     while True:                                   # largest size whose layout fits the card
         pf = font("Round", psize)
@@ -645,6 +648,19 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
                     bob = 8 * math.sin(tt * 3 + k) if seq[k] == "?" else 0
                     sc = (1 + 0.08 * math.sin(tt * 6)) if seq[k] == "?" and tt > a + 0.25 + n * step else 1
                     paste(frame, tl, x0 + k * gapx, art_y + bob, min(1, tp) * fade, max(0.01, min(1.2, tp)) * sc)
+            if eq_rows:                           # rows drop in one by one while the voice reads
+                n = len(eq_rows)
+                step = row_heights(n) + 42
+                y0 = cy - 40 - (n - 1) * step / 2
+                st = max(0.35, voices["puzzle"][1] * 0.75 / n)
+                for k, ri in enumerate(eq_rows):
+                    rp = back_out((tt - a - 0.2 - k * st) / 0.45)
+                    if rp <= 0:
+                        continue
+                    last = k == n - 1
+                    sc = (1 + 0.035 * math.sin(tt * 5)) if last and tt > a + 0.65 + k * st else 1
+                    paste(frame, ri, W / 2 + (1 - min(1, rp)) * (-160 if k % 2 else 160), y0 + k * step,
+                          min(1, rp) * fade, max(0.01, min(1.1, rp)) * sc)
             for k, im_e in enumerate(em_imgs):
                 n = len(em_imgs)
                 ep = back_out((tt - a - 0.2 - k * 0.18) / 0.45)

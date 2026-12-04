@@ -93,6 +93,16 @@ def render_post(p, level_cfg, level_no, out_path, handle="@curiousmindspuzzle", 
     d.text((PW / 2, 310), "CAN YOU SOLVE IT?", font=font("Display", 50), fill=accent, anchor="mm")
     d.line((PW / 2 - 90, 350, PW / 2 + 90, 350), fill=(*accent, 255), width=5)
     from visuals import emoji_png, pick_emojis, sequence
+    from equations import is_equation, row_image
+    if is_equation(p):                            # picture rows fill the card
+        n = len(p["rows"])
+        rh = {2: 170, 3: 150, 4: 125}.get(n, 115)
+        rows = [row_image(r, rh, accent, max_w=880) for r in p["rows"]]
+        step = (1030 - 400) / n
+        for k, ri in enumerate(rows):
+            cy = 400 + step * (k + 0.5)
+            im.alpha_composite(ri, (int(PW / 2 - ri.width / 2), int(cy - ri.height / 2)))
+        return _finish(im, accent, handle, out_path)
     ems = [] if sequence(p["puzzle"]) else (emojis if emojis is not None else pick_emojis(p, use_gemini=False))
     imgs = [x for x in (emoji_png(e, 150) for e in ems) if x is not None][:3]
     for k, ic in enumerate(imgs):
@@ -106,6 +116,11 @@ def render_post(p, level_cfg, level_no, out_path, handle="@curiousmindspuzzle", 
     for i, ln in enumerate(lines):
         d.text((PW / 2, y0 + i * lh + lh / 2), ln, font=f, fill=WHITE, anchor="mm")
 
+    return _finish(im, accent, handle, out_path)
+
+
+def _finish(im, accent, handle, out_path):
+    d = ImageDraw.Draw(im)
     # call to action
     cta_f = font("Display", 50)
     cta = "Comment your answer"

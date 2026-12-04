@@ -64,6 +64,9 @@ def pick_emojis(p, use_gemini=True):
     """1-3 emoji that picture the puzzle. Bank override: "visual_emojis": ["📓", "🖊️"]."""
     if p.get("visual_emojis"):
         return p["visual_emojis"][:3]
+    if p.get("type") == "picture_equation" and p.get("rows"):
+        from equations import emojis_in
+        return emojis_in(p)[:3]
     if use_gemini:
         try:
             import gemini

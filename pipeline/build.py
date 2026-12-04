@@ -64,6 +64,9 @@ def script_for(p, n):
 
 
 def title_for(p, cfg):
+    if p.get("type") == "picture_equation" and p.get("title"):
+        level = cfg["levels"][str(p["level"])]["name"]
+        return f"{p['title'].title()}: can you find the missing number? \U0001F9E9 {level} #shorts"
     q = p["puzzle"].split("?")[0].split(". ")[-1].strip()
     q = (q[:62] + "…") if len(q) > 63 else q
     level = cfg["levels"][str(p["level"])]["name"]
@@ -72,7 +75,12 @@ def title_for(p, cfg):
 
 def description_for(p, cfg):
     level = cfg["levels"][str(p["level"])]["name"]
-    return (f"{p['puzzle']}\n\nPause and comment your answer before the reveal!\n\n"
+    body = p["puzzle"]
+    if p.get("type") == "picture_equation" and p.get("rows"):
+        import re
+        body += "\n\n" + "\n".join(re.sub(r"(\S+?)x(\d+)", lambda m: m.group(1) * int(m.group(2)), r)
+                                    for r in p["rows"])
+    return (f"{body}\n\nPause and comment your answer before the reveal!\n\n"
             f"Level {p['level']} · {level} | Curious Minds Puzzles\n"
             "New puzzle every day. Follow for more.\n\n"
             "Instagram: https://www.instagram.com/curiousmindspuzzle/\n"
@@ -121,7 +129,8 @@ def release(p, *paths, tag=None):
 
 def build_one(p, n, cfg, test=False, log=print, preview=False):
     level_cfg = cfg["levels"][str(p["level"])]
-    ok, model_answer = gemini.check_answer(p["puzzle"], p["answer"])
+    from equations import check_text, is_equation
+    ok, model_answer = gemini.check_answer(check_text(p) if is_equation(p) else p["puzzle"], p["answer"])
     log(f"  answer check: {'OK' if ok else 'MISMATCH'} (Gemini: {model_answer[:80]})")
     if not ok:
         return {"status": "Failed", "note": f"Answer check mismatch; Gemini said: {model_answer[:150]}"}
