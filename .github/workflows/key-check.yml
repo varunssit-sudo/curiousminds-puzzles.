@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/key-check.yml"
       - "samples/key_check.trigger"
+      - "pipeline/gemini_check.py"
 
 permissions:
   contents: write
@@ -18,34 +19,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Gemini answer check
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          set -uo pipefail
-          out=samples/key_check.txt
-          models=$(curl -sS "https://generativelanguage.googleapis.com/v1beta/models?key=${GEMINI_API_KEY}")
-          model=$(echo "$models" | python3 -c "import sys,json;ms=[m['name'] for m in json.load(sys.stdin).get('models',[]) if 'flash' in m['name'] and 'generateContent' in m.get('supportedGenerationMethods',[]) and 'image' not in m['name'] and 'tts' not in m['name'] and 'live' not in m['name']];print(ms[0] if ms else '')" 2>/dev/null)
-          if [ -z "$model" ]; then
-            echo "Gemini: FAILED to list models" > "$out"
-            echo "$models" | head -c 300 | sed 's/key=[^&"]*/key=***/g' >> "$out"
-          else
-            body='{"contents":[{"parts":[{"text":"Solve and reply with only the final answer: A notebook and a pen cost $11 together. The notebook costs $10 more than the pen. How much is the pen?"}]}]}'
-            resp=$(curl -sS -H "Content-Type: application/json" -d "$body" "https://generativelanguage.googleapis.com/v1beta/${model}:generateContent?key=${GEMINI_API_KEY}")
-            answer=$(echo "$resp" | python3 -c "
-import sys,json
-d=json.load(sys.stdin)
-if 'error' in d:
-    e=d['error']; print('ERROR', e.get('code'), e.get('status'), e.get('message','')[:200])
-else:
-    c=d.get('candidates',[{}])[0]
-    parts=[p.get('text','') for p in c.get('content',{}).get('parts',[]) if not p.get('thought')]
-    print(' '.join(t.strip() for t in parts if t) or ('EMPTY, finishReason=' + str(c.get('finishReason'))))
-" 2>&1 | sed 's/key=[^&\"]*/key=***/g')
-            printf "Gemini: OK\nModel: %s\nAnswer to notebook-and-pen puzzle: %s\nExpected: \$0.50\n" "$model" "$answer" > "$out"
-          fi
-          cat "$out"
-          cat "$out" >> "$GITHUB_STEP_SUMMARY"
+        run: python pipeline/gemini_check.py
 
       - name: Save result
         run: |
