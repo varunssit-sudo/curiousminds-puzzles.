@@ -110,8 +110,8 @@ def add_to_playlist(video_id, level):
     urllib.request.urlopen(req, timeout=60).read()
 
 
-def release(p, *paths):
-    tag = p["id"]
+def release(p, *paths, tag=None):
+    tag = tag or p["id"]
     subprocess.run(["gh", "release", "delete", tag, "-y", "--cleanup-tag"], capture_output=True)
     subprocess.run(["gh", "release", "create", tag, *[str(x) for x in paths], "--title", f"{tag}", "--notes",
                     p["puzzle"][:500]], check=True, capture_output=True)
@@ -119,7 +119,7 @@ def release(p, *paths):
     return [f"https://github.com/{repo}/releases/download/{tag}/{x.name}" for x in paths]
 
 
-def build_one(p, n, cfg, test=False, log=print):
+def build_one(p, n, cfg, test=False, log=print, preview=False):
     level_cfg = cfg["levels"][str(p["level"])]
     ok, model_answer = gemini.check_answer(p["puzzle"], p["answer"])
     log(f"  answer check: {'OK' if ok else 'MISMATCH'} (Gemini: {model_answer[:80]})")
@@ -151,6 +151,11 @@ def build_one(p, n, cfg, test=False, log=print):
     if score < cfg["review"]["min_score"]:
         return {"status": "Failed", "note": f"Review score {score}: {'; '.join(issues)[:200]}", "video": str(mp4)}
 
+    if preview:                                   # design check: no YouTube upload, video goes to a preview release
+        url, img = release(p, mp4, jpg, tag=f"{p['id']}-preview") if os.environ.get("GITHUB_ACTIONS") else ("", "")
+        log(f"  preview: {url}")
+        return {"status": p["status"], "preview_url": url, "image_url": img, "review_score": score,
+                "duration_s": round(total, 1)}
     publish_at = None if test else publish_time(p, cfg)
     vid = upload(str(mp4), title_for(p, cfg), description_for(p, cfg), "private", publish_at, tags_for(p))
     log(f"  upload: https://youtu.be/{vid} ({'scheduled ' + publish_at if publish_at else 'private'})")
@@ -168,6 +173,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only")
     ap.add_argument("--test", action="store_true")
+    ap.add_argument("--preview", action="store_true", help="render only; no YouTube upload (implies --test)")
     a = ap.parse_args()
     cfg = config()
     bank = load_bank()
@@ -180,12 +186,12 @@ def main():
             continue
         log(f"{p['id']} (level {p['level']})")
         try:
-            result = build_one(p, n, cfg, test=a.test, log=log)
+            result = build_one(p, n, cfg, test=a.test or a.preview, log=log, preview=a.preview)
         except Exception as e:
             traceback.print_exc()
             result = {"status": "Failed", "note": f"{type(e).__name__}: {e}"[:200]}
             log(f"  FAILED: {result['note']}")
-        if a.test:
+        if a.test or a.preview:
             p.setdefault("test_runs", []).append({k: v for k, v in result.items() if k != "status"})
         else:
             p.update(result)

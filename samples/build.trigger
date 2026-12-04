@@ -1,2 +1,2 @@
---only CM-L2-002 --test
-Fri Dec  4 20:37:30 +04 2026
+--only CM-L2-002 --preview
+Fri Dec  4 20:43:44 +04 2026
