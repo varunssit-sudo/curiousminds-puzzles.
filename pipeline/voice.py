@@ -40,7 +40,7 @@ def _eleven(text, voice_id, cfg):
     body = json.dumps({"text": text, "model_id": cfg.get("elevenlabs_model", "eleven_multilingual_v2"),
                        "voice_settings": cfg.get("elevenlabs_settings", {"stability": 0.5, "similarity_boost": 0.8})})
     req = urllib.request.Request(
-        f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_192",
+        f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128",
         data=body.encode(), method="POST",
         headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json",
                  "Accept": "audio/mpeg"})
