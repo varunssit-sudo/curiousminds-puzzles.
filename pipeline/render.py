@@ -570,8 +570,8 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
         oy = 120 - 100 * (tt / total)
         frame = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).copy()
         frame.alpha_composite(jig.overlay(tt, int(ox), int(oy)))
-        if tt >= span["intro"][1]:
-            rays(frame, W / 2, 900, tt * 0.6, accent, 0.45)
+        if span["intro"][1] <= tt < span["puzzle"][0] + 0.4:     # rays only behind the title hook
+            rays(frame, W / 2, 900, tt * 0.6, accent, 0.45 * (1 - ease_out((tt - span["puzzle"][0]) / 0.4)))
         draw_dust(frame, dust, tt)
 
         a, b = span["intro"]
@@ -679,8 +679,9 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
             fade = 1 - ease_out((tt - b) / 0.3)
             ce = tt - ans_t                                       # celebration clock (0 = answer appears)
             if ce >= 0:
+                ray_fade = 1 - ease_out((tt - (span["outro"][0] - 0.5)) / 0.4)   # gone before the outro rays
                 rays(frame, W / 2, 760, tt * 2.2 + ce * 6 * max(0, 1 - ce), gold_rays,
-                     fade * (1.6 - 0.9 * ease_out(ce / 1.2)))
+                     ray_fade * (1.6 - 0.9 * ease_out(ce / 1.2)))
                 burst(frame, W / 2, 760, ce / 0.6, gold_rays, 1100)
                 burst(frame, W / 2, 760, (ce - 0.15) / 0.7, (255, 255, 255), 900)
             sw = (tt - a) / 0.55                                  # card swoops in, tilted, then settles
