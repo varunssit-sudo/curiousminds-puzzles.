@@ -24,7 +24,7 @@ def caption(p, cfg, kind="reel"):
     tags = " ".join(pick(p, kind))
     if kind == "image":
         return (f"{p['puzzle']}\n\nCan you solve it? Comment your answer \U0001F447\n"
-                f"The answer drops in tonight's Reel at 7 PM Dubai.\n\n"
+                f"The answer drops in tonight's Reel at {p.get('publish_time', '19:00')} Dubai.\n\n"
                 f"Level {p['level']} · {level} · Follow @curiousmindspuzzle for a new puzzle every day.\n\n{tags}")
     return (f"{p['puzzle']}\n\nComment your answer \U0001F447 Answer in the video.\n\n"
             f"Level {p['level']} · {level} · Follow @curiousmindspuzzle for a new puzzle every day.\n\n{tags}")
@@ -58,13 +58,26 @@ def main():
     today = dt.datetime.now(DUBAI).date().isoformat()
     flag = "social_posted" if a.kind == "reel" else "image_posted"
     media_key = "video_url" if a.kind == "reel" else "image_url"
+    now = dt.datetime.now(DUBAI)
+    img_time = cfg.get("schedule", {}).get("image_post_time", "12:00")
     posted = []
+    todays = [p for p in bank["puzzles"] if p.get("publish_date") == today]
     for p in bank["puzzles"]:
         if a.only:
             if p["id"] != a.only:
                 continue
-        elif p.get("status") != "Uploaded" or p.get(flag) or p.get("publish_date") != today:
-            continue
+        else:
+            if p.get("status") not in ("Rendered", "Uploaded") or p.get(flag) or p.get("publish_date") != today:
+                continue
+            if a.kind == "reel":
+                hh, mm = map(int, (p.get("publish_time") or "19:00").split(":"))
+                if now < now.replace(hour=hh, minute=mm, second=0, microsecond=0):
+                    continue                      # its slot hasn't come yet
+            else:
+                hh, mm = map(int, img_time.split(":"))
+                evening = max(todays, key=lambda x: x.get("publish_time", "19:00"))
+                if p is not evening or now < now.replace(hour=hh, minute=mm, second=0, microsecond=0):
+                    continue                      # one image a day: the evening puzzle, at noon
         url = latest(p, media_key)
         if not url:
             print(f"{p['id']}: no {a.kind} file yet; build it first.")

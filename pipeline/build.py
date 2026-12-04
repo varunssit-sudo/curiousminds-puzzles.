@@ -97,9 +97,16 @@ def tags_for(p):
 
 
 def publish_time(p, cfg):
+    t = _publish_time(p, cfg)
+    if t and dt.datetime.fromisoformat(t.replace("Z", "+00:00")) <= dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=20):
+        return None                               # slot already passed: upload without a schedule
+    return t
+
+
+def _publish_time(p, cfg):
     if not p.get("publish_date"):
         return None
-    hh, mm = map(int, cfg["upload"]["post_time_dubai"].split(":"))
+    hh, mm = map(int, (p.get("publish_time") or cfg["upload"]["post_time_dubai"]).split(":"))
     local = dt.datetime.fromisoformat(p["publish_date"]).replace(hour=hh, minute=mm, tzinfo=DUBAI)
     if local <= dt.datetime.now(DUBAI) + dt.timedelta(minutes=30):
         return None
@@ -165,17 +172,17 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
         log(f"  preview: {url}")
         return {"status": p["status"], "preview_url": url, "image_url": img, "review_score": score,
                 "duration_s": round(total, 1)}
-    publish_at = None if test else publish_time(p, cfg)
-    vid = upload(str(mp4), title_for(p, cfg), description_for(p, cfg), "private", publish_at, tags_for(p))
-    log(f"  upload: https://youtu.be/{vid} ({'scheduled ' + publish_at if publish_at else 'private'})")
-    if not test:
-        try:
-            add_to_playlist(vid, p["level"])
-        except Exception as e:  # playlist is nice-to-have
-            log(f"  playlist: skipped ({e})")
+    if test:                                      # test: upload now as private
+        vid = upload(str(mp4), title_for(p, cfg), description_for(p, cfg), "private", None, tags_for(p))
+        log(f"  upload: https://youtu.be/{vid} (private test)")
+        url, img = release(p, mp4, jpg) if os.environ.get("GITHUB_ACTIONS") else ("", "")
+        return {"status": p["status"], "youtube_id": vid, "video_url": url, "image_url": img,
+                "review_score": score, "duration_s": round(total, 1)}
+    # normal run: render ahead and park the files on GitHub; publish_youtube.py uploads on the day
     url, img = release(p, mp4, jpg) if os.environ.get("GITHUB_ACTIONS") else ("", "")
-    return {"status": "Uploaded" if not test else p["status"], "youtube_id": vid, "publish_at": publish_at,
-            "video_url": url, "image_url": img, "review_score": score, "duration_s": round(total, 1)}
+    log(f"  rendered and stored: {url}")
+    return {"status": "Rendered", "video_url": url, "image_url": img, "review_score": score,
+            "duration_s": round(total, 1), "audio_script": "\n".join(t for t, _ in lines.values())}
 
 
 def main():
@@ -188,12 +195,21 @@ def main():
     bank = load_bank()
     report = []
     log = lambda s: (print(s), report.append(s))  # noqa: E731
+    max_runs = cfg.get("schedule", {}).get("max_renders_per_run", 10)
+    done = 0
     for n, p in enumerate(bank["puzzles"]):
+        if not a.only and done >= max_runs:
+            break
         if a.only and p["id"] != a.only:
             continue
         if not a.only and p["status"] != "Ready to build":
             continue
+        ahead = cfg.get("schedule", {}).get("render_ahead_days", 14)
+        horizon = (dt.datetime.now(DUBAI).date() + dt.timedelta(days=ahead)).isoformat()
+        if not a.only and p.get("publish_date", "9999") > horizon:
+            continue                              # only build what is due soon (YouTube's daily upload limit)
         log(f"{p['id']} (level {p['level']})")
+        done += 1
         try:
             result = build_one(p, n, cfg, test=a.test or a.preview, log=log, preview=a.preview)
         except Exception as e:
@@ -204,6 +220,7 @@ def main():
             p.setdefault("test_runs", []).append({k: v for k, v in result.items() if k != "status"})
         else:
             p.update(result)
+            save_bank(bank)                       # save after each video so a timeout loses nothing
         p["last_built"] = dt.datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M")
     save_bank(bank)
     text = "\n".join(report) or "Nothing marked Ready to build."

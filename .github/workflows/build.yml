@@ -2,7 +2,8 @@ name: Build puzzles
 
 on:
   schedule:
-    - cron: "0 2 * * *"   # 06:00 Dubai, daily
+    - cron: "0 2 * * *"    # 06:00 Dubai: render ahead (up to 14 days, 10 videos a run)
+    - cron: "0 14 * * *"   # 18:00 Dubai: second render-ahead pass
   workflow_dispatch:
     inputs:
       only:
@@ -49,7 +50,7 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg librsvg2-bin
-          pip install -q "pillow>=11" "numpy>=2"
+          pip install -q "pillow>=11" "numpy>=2" openpyxl
 
       - name: Setup check
         run: python pipeline/check_setup.py
@@ -79,6 +80,8 @@ jobs:
         run: |
           git config user.name "curiousminds-bot"
           git config user.email "curiousmindpuzzle@gmail.com"
-          git add puzzles/bank.json assets/voice assets/emoji samples/last_build.txt || true
+          python pipeline/tracker_xlsx.py || true
+          git add puzzles/bank.json assets/voice assets/emoji samples/last_build.txt tracker || true
+          git add puzzles/bank.json || true
           git commit -m "Build results [skip ci]" || echo "No change"
           for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done

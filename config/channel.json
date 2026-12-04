@@ -1,116 +1,123 @@
 {
-  "channel": {
-    "display_name": "Curious Minds Puzzles",
-    "email": "curiousmindpuzzle@gmail.com",
-    "tagline": "Pause. Think. Comment.",
-    "handles": {
-      "youtube": "@CuriousMindsPuzzle",
-      "facebook": "curiousmindspuzzles",
-      "instagram": "curiousmindspuzzle",
-      "tiktok": "@curiousmindspuzzle",
-      "x": "@CMindsPuzzle"
-    },
-    "youtube_made_for_kids": false
+ "channel": {
+  "display_name": "Curious Minds Puzzles",
+  "email": "curiousmindpuzzle@gmail.com",
+  "tagline": "Pause. Think. Comment.",
+  "handles": {
+   "youtube": "@CuriousMindsPuzzle",
+   "facebook": "curiousmindspuzzles",
+   "instagram": "curiousmindspuzzle",
+   "tiktok": "@curiousmindspuzzle",
+   "x": "@CMindsPuzzle"
   },
-  "brand": {
-    "background": [
-      "#1B2A5C",
-      "#0B1330"
-    ],
-    "navy": "#0F1B45",
-    "amber": "#FFB627",
-    "font": "Poppins"
-  },
-  "levels": {
-    "1": {
-      "name": "Quick Thinkers",
-      "accent": "#1FD1C1",
-      "timer_s": 5,
-      "short_len_s": [
-        15,
-        25
-      ],
-      "hook": "Quick one..."
-    },
-    "2": {
-      "name": "Brain Teasers",
-      "accent": "#FFB627",
-      "timer_s": 10,
-      "short_len_s": [
-        25,
-        40
-      ],
-      "hook": "Only 1% solve this..."
-    },
-    "3": {
-      "name": "Business Case",
-      "accent": "#9B6BFF",
-      "timer_s": 15,
-      "short_len_s": [
-        30,
-        60
-      ],
-      "hook": "Your CFO missed this. Will you?"
-    }
-  },
-  "template_beats": [
-    "hook",
-    "puzzle",
-    "timer",
-    "reveal",
-    "close"
+  "youtube_made_for_kids": false
+ },
+ "brand": {
+  "background": [
+   "#1B2A5C",
+   "#0B1330"
   ],
-  "formats": {
-    "short": {
-      "width": 2160,
-      "height": 3840,
-      "fps": 30
-    },
-    "long": {
-      "width": 3840,
-      "height": 2160,
-      "fps": 30
-    }
+  "navy": "#0F1B45",
+  "amber": "#FFB627",
+  "font": "Poppins"
+ },
+ "levels": {
+  "1": {
+   "name": "Quick Thinkers",
+   "accent": "#1FD1C1",
+   "timer_s": 5,
+   "short_len_s": [
+    15,
+    25
+   ],
+   "hook": "Quick one..."
   },
-  "voice": {
-    "provider": "elevenlabs",
-    "elevenlabs_voice_id": "tVrM8QsFiHlHZf0ly1sA",
-    "elevenlabs_model": "eleven_multilingual_v2",
-    "elevenlabs_settings": {
-      "stability": 0.5,
-      "similarity_boost": 0.8,
-      "style": 0.15,
-      "use_speaker_boost": true
-    },
-    "azure_voice": "en-US-AndrewMultilingualNeural",
-    "note": "ElevenLabs Starter plan (commercial licence). Falls back to Azure Andrew if the ElevenLabs key is missing.",
-    "elevenlabs_voice_name": "Puzzle voice"
+  "2": {
+   "name": "Brain Teasers",
+   "accent": "#FFB627",
+   "timer_s": 10,
+   "short_len_s": [
+    25,
+    40
+   ],
+   "hook": "Only 1% solve this..."
   },
-  "currency": {
-    "code": "USD",
-    "rule": "Use US dollars in every puzzle; never AED/dirham"
-  },
-  "review": {
-    "provider": "gemini",
-    "model": "gemini-3.1-flash-lite",
-    "min_score": 8,
-    "note": "free tier; thinking off for answer checks"
-  },
-  "upload": {
-    "youtube_privacy": "scheduled",
-    "post_time_dubai": "19:00"
-  },
-  "cross_post": {
-    "via": "make.com webhook",
-    "platforms": {
-      "instagram": "all",
-      "facebook": "all"
-    },
-    "later": [
-      "tiktok",
-      "x",
-      "linkedin"
-    ],
-    "method": "Make passes the video URL from the GitHub release; no file passes through Make, so the free plan is enough"
+  "3": {
+   "name": "Business Case",
+   "accent": "#9B6BFF",
+   "timer_s": 15,
+   "short_len_s": [
+    30,
+    60
+   ],
+   "hook": "Your CFO missed this. Will you?"
   }
+ },
+ "template_beats": [
+  "hook",
+  "puzzle",
+  "timer",
+  "reveal",
+  "close"
+ ],
+ "formats": {
+  "short": {
+   "width": 2160,
+   "height": 3840,
+   "fps": 30
+  },
+  "long": {
+   "width": 3840,
+   "height": 2160,
+   "fps": 30
+  }
+ },
+ "voice": {
+  "provider": "elevenlabs",
+  "elevenlabs_voice_id": "tVrM8QsFiHlHZf0ly1sA",
+  "elevenlabs_model": "eleven_multilingual_v2",
+  "elevenlabs_settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.8,
+   "style": 0.15,
+   "use_speaker_boost": true
+  },
+  "azure_voice": "en-US-AndrewMultilingualNeural",
+  "note": "ElevenLabs Starter plan (commercial licence). Falls back to Azure Andrew if the ElevenLabs key is missing.",
+  "elevenlabs_voice_name": "Puzzle voice"
+ },
+ "currency": {
+  "code": "USD",
+  "rule": "Use US dollars in every puzzle; never AED/dirham"
+ },
+ "review": {
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "min_score": 8,
+  "note": "free tier; thinking off for answer checks"
+ },
+ "upload": {
+  "youtube_privacy": "scheduled",
+  "post_time_dubai": "19:00",
+  "build_ahead_days": 1
+ },
+ "cross_post": {
+  "via": "make.com webhook",
+  "platforms": {
+   "instagram": "all",
+   "facebook": "all"
+  },
+  "later": [
+   "tiktok",
+   "x",
+   "linkedin"
+  ],
+  "method": "Make passes the video URL from the GitHub release; no file passes through Make, so the free plan is enough"
+ },
+ "schedule": {
+  "_about": "Days 1-21: 3 Reels a day (09:00, 14:00, 19:00 Dubai) - after that 1 a day at 19:00. One image post a day at 12:00 teasing the 19:00 puzzle.",
+  "image_post_time": "12:00",
+  "render_ahead_days": 14,
+  "max_renders_per_run": 10
+ }
 }
