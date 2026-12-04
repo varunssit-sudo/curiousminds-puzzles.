@@ -9,6 +9,7 @@ Outputs (assets/templates, assets/sfx):
   sfx/tick.wav          countdown tick
   sfx/chime.wav         reveal chime
   sfx/sparkle.wav       intro sting: rising mallet arpeggio with shimmer
+  sfx/tick.wav, tock.wav  countdown tick-tock with echo
   sfx/blip.wav          scene change: playful two-note bloop
   sfx/pop.wav           intro pop
   sfx/bed.wav           60 s soft music bed (loops under the voice)
@@ -133,7 +134,17 @@ def write_wav(path, x):
 
 def sfx():
     t = np.arange(int(SR * 0.09)) / SR
-    write_wav(SFX / "tick.wav", 0.5 * np.sin(2 * np.pi * 1500 * t) * np.exp(-t * 60))
+    def clock(f):                                  # woody click + two soft echoes (120 ms, 240 ms)
+        tt = np.arange(int(SR * 0.6)) / SR
+        hit = (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 2.3 * tt)) * np.exp(-tt * 55)
+        hit += 0.25 * np.random.default_rng(int(f)).standard_normal(len(tt)) * np.exp(-tt * 300)
+        out = hit.copy()
+        for delay, gain in ((0.12, 0.45), (0.24, 0.22)):
+            d = int(SR * delay)
+            out[d:] += hit[: len(out) - d] * gain
+        return out / np.max(np.abs(out)) * 0.9
+    write_wav(SFX / "tick.wav", clock(1600))
+    write_wav(SFX / "tock.wav", clock(1050))
     t = np.arange(int(SR * 1.6)) / SR
     chime = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((880, .35), (1318.5, .25), (1760, .15)))
     chime += 0.25 * np.sin(2 * np.pi * 1108.7 * t) * (t > 0.12)

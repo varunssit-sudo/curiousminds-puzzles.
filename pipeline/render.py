@@ -423,7 +423,8 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
     beat("intro", 1.5)
     beat("hook", voices["hook"][1] + 0.35)
     beat("puzzle", voices["puzzle"][1] + 0.5)
-    beat("timer", max(timer_s, voices["prompt"][1] + 0.6) + 0.3)
+    cd_delay = voices["prompt"][1] + 0.5               # countdown starts after the "pause and comment" line
+    beat("timer", cd_delay + timer_s + 0.4)
     beat("reveal", voices["reveal_intro"][1] + 0.5 + voices["reveal"][1] + 0.9)
     beat("outro", max(3.0, voices["outro"][1] + 1.0))
     total = t
@@ -670,7 +671,7 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
             fade = 1 - ease_out((tt - b) / 0.2)
             pp = back_out((tt - a) / 0.4)
             paste(frame, prompt_layer, W / 2, 1230, min(1, max(0, pp)) * fade, max(0.01, pp))
-            ring, shake = countdown(tt, a, timer_s, accent)
+            ring, shake = countdown(max(tt, a + cd_delay), a + cd_delay, timer_s, accent)
             paste(frame, ring, W / 2 + shake, 1610, p * fade, 1.0 * (0.6 + 0.4 * back_out((tt - a) / 0.5)))
 
         a, b = span["reveal"]
@@ -777,9 +778,9 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
               (span["reveal"][0] + 0.35 + voices["reveal_intro"][1] + 0.15, read_audio(voices["reveal"][0]), 1.0, True),
               (span["outro"][0] + 0.3, read_audio(voices["outro"][0]), 1.0, True),
               (span["reveal"][0] + 0.35 + voices["reveal_intro"][1] + 0.15, read_audio(SFX / "tada.wav"), 0.6, False)]
-    tick = read_audio(SFX / "tick.wav")
+    tick, tock = read_audio(SFX / "tick.wav"), read_audio(SFX / "tock.wav")
     for s in range(timer_s):
-        events.append((span["timer"][0] + s, tick, 0.45, False))
+        events.append((span["timer"][0] + cd_delay + s, tick if s % 2 == 0 else tock, 0.9, False))
     audio = mix(total, events)
     wav = OUT / f"{puzzle['id']}.wav"
     write_wav(wav, audio)
