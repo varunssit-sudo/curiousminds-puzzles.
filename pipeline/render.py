@@ -15,10 +15,10 @@ import subprocess
 import wave
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 from common import FPS, H, OUT, SFX, TEMPLATES, W, font, hex_rgb
-from visuals import emoji_png, inline_emoji, pick_emojis, sequence, strip_sequence
+from visuals import emoji_png, inline_emoji, pick_emojis, sequence, strip_sequence, visual_plan
 
 SR = 48000
 WHITE = (255, 255, 255)
@@ -88,11 +88,11 @@ def paste(base, layer, x, y, alpha=1.0, scale=1.0):
 PALETTE = [(46, 196, 182), (255, 183, 3), (155, 93, 229), (255, 92, 138), (90, 200, 250), (255, 255, 255)]
 
 
-def make_confetti(seed, n=90, origin=(540, 760)):
+def make_confetti(seed, n=90, origin=(540, 760), fan=(-math.pi, 0)):
     rng = np.random.default_rng(seed)
     out = []
     for _ in range(n):
-        ang = rng.uniform(-math.pi, 0)          # upward fan
+        ang = rng.uniform(*fan)                 # upward fan
         spd = rng.uniform(900, 2100)
         out.append({"x": origin[0], "y": origin[1], "vx": math.cos(ang) * spd * rng.uniform(0.5, 1.0),
                     "vy": math.sin(ang) * spd, "rot": rng.uniform(0, 360), "vr": rng.uniform(-600, 600),
@@ -143,6 +143,98 @@ def rays(frame, cx, cy, tt, color, alpha):
         d.polygon([(700, 700), (700 + 900 * math.cos(a0), 700 + 900 * math.sin(a0)),
                    (700 + 900 * math.cos(a1), 700 + 900 * math.sin(a1))], fill=(*color, int(38 * alpha)))
     frame.alpha_composite(layer, (int(cx - 700), int(cy - 700)))
+
+
+def make_rain(seed, n=110):
+    rng = np.random.default_rng(seed)
+    return [{"x": rng.uniform(0, W), "y": rng.uniform(-900, -40), "v": rng.uniform(380, 700), "ph": rng.uniform(0, 6.3),
+             "w": int(rng.integers(14, 24)), "h": int(rng.integers(8, 13)), "rot": rng.uniform(0, 360),
+             "vr": rng.uniform(-400, 400), "c": PALETTE[int(rng.integers(0, len(PALETTE)))]} for _ in range(n)]
+
+
+def draw_rain(frame, rain, age, life=3.2):
+    if age < 0 or age > life:
+        return
+    layer = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    alpha = int(255 * max(0.0, min(1.0, (life - age) / 0.7)))
+    for q in rain:
+        y = q["y"] + q["v"] * age
+        if not -40 < y < H + 40:
+            continue
+        x = q["x"] + 40 * math.sin(age * 3 + q["ph"])
+        piece = Image.new("RGBA", (q["w"], q["h"]), (*q["c"], alpha))
+        piece = piece.rotate(q["rot"] + q["vr"] * age, expand=True, resample=Image.BICUBIC)
+        layer.alpha_composite(piece, (int(x), int(y)))
+    frame.alpha_composite(layer)
+
+
+def radial_glow(frame, cx, cy, r, color, alpha):
+    if alpha <= 0:
+        return
+    g = Image.new("RGBA", (int(r * 2), int(r * 2)), (0, 0, 0, 0))
+    ImageDraw.Draw(g).ellipse((r * 0.3, r * 0.3, r * 1.7, r * 1.7), fill=(*color, int(255 * alpha)))
+    g = g.filter(ImageFilter.GaussianBlur(r * 0.25))
+    frame.alpha_composite(g, (int(cx - r), int(cy - r)))
+
+
+class JigsawGlow:
+    """Lights up the jigsaw lines of the background: a diagonal light sweep plus three roaming glows."""
+
+    def __init__(self, bg, accent, scale=0.5):
+        g = np.asarray(bg.convert("L"), dtype=np.float32)
+        blur = np.asarray(bg.convert("L").filter(ImageFilter.GaussianBlur(10)), dtype=np.float32)
+        m = np.clip((g - blur - 1.5) / 6.0, 0, 1)
+        self.scale = scale
+        small = Image.fromarray((m * 255).astype(np.uint8)).resize(
+            (int(bg.width * scale), int(bg.height * scale)), Image.BILINEAR)
+        self.mask = np.asarray(small, dtype=np.float32) / 255
+        self.accent = accent
+        h, w = int(H * scale), int(W * scale)
+        self.yy, self.xx = np.mgrid[0:h, 0:w].astype(np.float32) / scale
+
+    def overlay(self, tt, ox, oy):
+        sc = self.scale
+        x0, y0 = int(ox * sc), int(oy * sc)
+        h, w = self.xx.shape
+        m = self.mask[y0:y0 + h, x0:x0 + w]
+        diag = self.xx * 0.55 + self.yy * 0.85
+        pos = -400 + ((tt * 420) % 2900)
+        light = 0.8 * np.exp(-((diag - pos) ** 2) / (2 * 110 ** 2))
+        for k in range(3):
+            cx = W / 2 + 380 * math.sin(tt * 0.45 + k * 2.1)
+            cy = H / 2 + 700 * math.sin(tt * 0.31 + k * 1.3)
+            light += 0.45 * np.exp(-((self.xx - cx) ** 2 + (self.yy - cy) ** 2) / (2 * 170 ** 2))
+        a = np.clip(m * light * 255 * 0.75, 0, 150).astype(np.uint8)
+        rgba = np.zeros((h, w, 4), dtype=np.uint8)
+        rgba[..., 0], rgba[..., 1], rgba[..., 2] = self.accent
+        rgba[..., 3] = a
+        return Image.fromarray(rgba, "RGBA").resize((W, H), Image.BILINEAR)
+
+
+def make_dust(seed, n=38):
+    rng = np.random.default_rng(seed)
+    return [(rng.uniform(0, W), rng.uniform(0, H), rng.uniform(2, 6), rng.uniform(15, 45), rng.uniform(0, 6.3))
+            for _ in range(n)]
+
+
+def draw_dust(frame, dust, tt):
+    layer = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    for x, y, r, spd, ph in dust:
+        yy = (y - spd * tt) % H
+        xx = x + 18 * math.sin(tt * 0.6 + ph)
+        a = int(90 + 80 * math.sin(tt * 2 + ph))
+        d.ellipse((xx - r, yy - r, xx + r, yy + r), fill=(255, 255, 255, max(0, a)))
+    frame.alpha_composite(layer.filter(ImageFilter.GaussianBlur(1.2)))
+
+
+def star(size, color=(255, 230, 120)):
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c, r, k = size / 2, size / 2, size / 9
+    d.polygon([(c, 0), (c + k, c - k), (size, c), (c + k, c + k), (c, size), (c - k, c + k), (0, c), (c - k, c - k)],
+              fill=(*color, 255))
+    return im
 
 
 def pill(text, fnt, fill, fg=(255, 255, 255), pad=(46, 22)):
@@ -309,7 +401,7 @@ def write_wav(path, x):
 
 
 # ---------- render ----------
-def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
+def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None):
     """voices: dict hook/puzzle/prompt/reveal/outro -> (mp3 path, duration)."""
     accent = hex_rgb(level_cfg["accent"])
     bg = Image.open(TEMPLATES / "background.png").convert("RGBA")
@@ -341,6 +433,37 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
     title = text_layer(["CURIOUS MINDS", "PUZZLES"], font("Bold", 64), 64, WHITE, 900, 1.15)
     hook_f, hook_lines, hook_size = fit_text(level_cfg["hook"].replace("...", "…"), "Display", 880, 420, 130, 80)
     hook_layer = text_layer(hook_lines, hook_f, hook_size, accent, 960)
+    plan = plan or {"emojis": emojis, "answer_emoji": None, "title": None}
+    if plan.get("emojis") is None:
+        plan = visual_plan(puzzle)
+    emojis = plan["emojis"]
+    dust = make_dust(sum(ord(c) for c in puzzle["id"]))
+    jig = JigsawGlow(bg, tuple(min(255, int(c * 0.6 + 255 * 0.4)) for c in accent))
+    # typewriter title for the hook (falls back to the level hook line)
+    title = (plan.get("title") or level_cfg["hook"].replace("...", "")).upper()
+    tsz = 150
+    while True:
+        tfnt = font("Display", tsz)
+        tlines = wrap(title, tfnt, 900)
+        if len(tlines) <= 3 or tsz <= 90:
+            break
+        tsz -= 10
+    title_chars = []                              # (char, x, y, colour), first word in accent
+    tlh = tsz * 1.02
+    for li, ln in enumerate(tlines):
+        x = W / 2 - tfnt.getlength(ln) / 2
+        y = 900 + (li - (len(tlines) - 1) / 2) * tlh
+        for ci, ch in enumerate(ln):
+            colr = accent if (li == 0 and ci < len(ln.split(" ")[0])) else WHITE
+            cw = tfnt.getlength(ch)
+            title_chars.append((ch, x + cw / 2, y, colr))
+            x += cw
+    tchar_cache = {}
+    hook_small = text_layer([level_cfg["hook"].replace("...", "…")], font("Round", 52), 52, SOFT, 1000)
+    ans_em = emoji_png(plan.get("answer_emoji") or "💡", 260)
+    gold = (255, 196, 40)
+    ans_pill = pill("ANSWER", font("Display", 60), gold, (20, 24, 48), (54, 16))
+    sparkle_img = star(54)
     seq = sequence(puzzle["puzzle"])
     emojis = [] if seq else (emojis if emojis is not None else pick_emojis(puzzle))
     em_imgs = [im for im in (emoji_png(e, 190) for e in emojis) if im is not None][:3]
@@ -370,6 +493,13 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
         if w not in word_cache:
             col = accent if is_key(w) else WHITE
             layer = text_layer([w], pf, psize, col, int(pf.getlength(w)) + 40, 1.3)
+            shadow = Image.new("RGBA", layer.size, (6, 8, 24, 0))
+            shadow.putalpha(layer.getchannel("A").filter(ImageFilter.GaussianBlur(7)).point(lambda v: int(v * 0.95)))
+            sl = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+            sl.alpha_composite(shadow, (0, 0))
+            sl.alpha_composite(shadow, (3, 5))
+            sl.alpha_composite(layer)
+            layer = sl
             em = inline_emoji(w)
             ic = emoji_png(em, int(psize * 1.0)) if em else None
             if ic is not None:
@@ -392,9 +522,9 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
             tiles.append(t)
     prompt_layer = pill("PAUSE  &  COMMENT", font("Display", 56), (255, 255, 255), (20, 24, 48), (50, 22))
     ans_label = text_layer(["ANSWER"], font("Display", 64), 64, accent, 600)
-    af, alines, asize = fit_text(puzzle["answer"], "Display", 840, 300, 130, 60, 1.15)
+    af, alines, asize = fit_text(puzzle["answer"], "Display", 840, 230, 130, 60, 1.1)
     ans_layer = text_layer(alines, af, asize, WHITE, 900, 1.2)
-    rf, rlines, rsize = fit_text(puzzle["reason"], "Round", 820, 420, 50, 34, 1.35)
+    rf, rlines, rsize = fit_text(puzzle["reason"], "Round", 820, 280, 46, 30, 1.3)
     reason_layer = text_layer(rlines, rf, rsize, SOFT, 900, 1.35)
     handle = text_layer(["@CuriousMindsPuzzle"], font("Medium", 34), 34, (170, 180, 220), 700)
     small_logo = logo.resize((92, 92), Image.LANCZOS)
@@ -415,7 +545,11 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
     daily_layer = text_layer(["A new puzzle every day", "7 PM Dubai"], font("Medium", 46), 46, SOFT, 1000, 1.3)
     comment_layer = pill("Comment your answer below", font("Medium", 38), (255, 255, 255), (30, 34, 70), (40, 18))
     seed = sum(ord(c) for c in puzzle["id"])
-    confetti_reveal = make_confetti(seed, 80, (540, 760))
+    cannon = lambda sd, ox, fan: [dict(q, vx=q["vx"] * 1.25, vy=q["vy"] * 1.5) for q in make_confetti(sd, 110, (ox, H + 20), fan)]
+    confetti_reveal = (cannon(seed, 40, (-math.pi / 2 - 0.05, -math.pi / 2 + 0.55)) +
+                       cannon(seed + 3, W - 40, (-math.pi / 2 - 0.55, -math.pi / 2 + 0.05)))
+    rain_reveal = make_rain(seed + 11)
+    gold_rays = (255, 196, 40)
     confetti_outro = make_confetti(seed + 7, 120, (540, 1000))
 
     card_cy = 860
@@ -435,6 +569,10 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
         ox = 60 + 40 * math.sin(tt * 0.35)
         oy = 120 - 100 * (tt / total)
         frame = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).copy()
+        frame.alpha_composite(jig.overlay(tt, int(ox), int(oy)))
+        if tt >= span["intro"][1]:
+            rays(frame, W / 2, 900, tt * 0.6, accent, 0.45)
+        draw_dust(frame, dust, tt)
 
         a, b = span["intro"]
         if tt < b + 0.25:
@@ -469,9 +607,19 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
 
         a, b = span["hook"]
         if a <= tt < b + 0.3:
-            p = ease_out((tt - a) / 0.4)
             fade = 1 - ease_out((tt - b + 0.1) / 0.35)
-            paste(frame, hook_layer, W / 2, 900 + (1 - p) * 80, p * fade)
+            hp = ease_out((tt - a) / 0.35)
+            paste(frame, hook_small, W / 2, 900 - len(tlines) * tlh / 2 - 90, hp * fade)
+            per = min(0.06, max(0.025, (b - a - 0.5) * 0.6 / max(1, len(title_chars))))
+            for k, (ch, cx, cyy, colr) in enumerate(title_chars):
+                cp = back_out((tt - a - 0.15 - k * per) / 0.25)
+                if cp <= 0 or ch == " ":
+                    continue
+                key = (ch, colr)
+                if key not in tchar_cache:
+                    tchar_cache[key] = text_layer([ch], tfnt, tsz, colr, int(tfnt.getlength(ch)) + 60, 1.0)
+                paste(frame, tchar_cache[key], cx, cyy - 40 * (1 - min(1, cp)), min(1, cp) * fade,
+                      max(0.01, 0.5 + 0.5 * min(1.15, cp)))
 
         a, _ = span["puzzle"]
         _, rend = span["timer"]
@@ -481,7 +629,6 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
             in_timer = tt >= span["timer"][0]
             lift = 220 * ease_out((tt - span["timer"][0]) / 0.5) if in_timer else 0
             cy = card_cy - lift
-            paste(frame, card, W / 2, cy, p * fade, 0.94 + 0.06 * p)
             art_y = cy - 330
             text_cy = cy + (-120 if seq else (110 if has_art else 0))
             if tiles:
@@ -529,20 +676,59 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
         a, b = span["reveal"]
         if a <= tt < b + 0.3:
             ans_t = a + 0.35 + voices["reveal_intro"][1] + 0.15
-            c = ease_out((tt - a) / 0.4)
-            q = ease_out((tt - a - 0.1) / 0.4)
-            p = back_out((tt - ans_t) / 0.5)
-            r = ease_out((tt - ans_t - 0.8) / 0.5)
             fade = 1 - ease_out((tt - b) / 0.3)
-            paste(frame, card, W / 2, 900, c * fade)
-            paste(frame, ans_label, W / 2, 560, q * fade)
+            ce = tt - ans_t                                       # celebration clock (0 = answer appears)
+            if ce >= 0:
+                rays(frame, W / 2, 760, tt * 2.2 + ce * 6 * max(0, 1 - ce), gold_rays,
+                     fade * (1.6 - 0.9 * ease_out(ce / 1.2)))
+                burst(frame, W / 2, 760, ce / 0.6, gold_rays, 1100)
+                burst(frame, W / 2, 760, (ce - 0.15) / 0.7, (255, 255, 255), 900)
+            sw = (tt - a) / 0.55                                  # card swoops in, tilted, then settles
+            if sw < 1:
+                k = back_out(sw)
+                rot = -28 * (1 - ease_out(sw))
+                cx_ = -260 + (W / 2 + 260) * ease_out(sw)
+                cy_ = 1500 - 600 * k
+                cimg = card.rotate(rot, resample=Image.BICUBIC, expand=True)
+                paste(frame, cimg, cx_, cy_, min(1, sw * 2) * fade, 0.55 + 0.45 * min(1, k))
+            else:
+                paste(frame, card, W / 2, 900, fade)
+            q = back_out((tt - a - 0.45) / 0.4)
+            if q > 0:
+                paste(frame, ans_pill, W / 2, 520, min(1, q) * fade, max(0.01, min(1.1, q)))
+            p = back_out((tt - ans_t) / 0.5)
             if tt >= ans_t:
-                paste(frame, ans_layer, W / 2, 760, min(1, p) * fade, 0.7 + 0.3 * min(1, p))
+                radial_glow(frame, W / 2, 700, 330, gold_rays, (0.55 + 0.15 * math.sin(ce * 5)) * min(1, p) * fade)
+                punch = 1 + 0.35 * max(0.0, 1 - ce / 0.18) if ce < 0.18 else 1
+                paste(frame, ans_layer, W / 2, 700, min(1, p) * fade, (0.6 + 0.4 * min(1.1, p)) * punch)
+                if ce < 1.0:                                       # sparkle stars burst out of the answer
+                    for j in range(14):
+                        ang = j * (2 * math.pi / 14) + 0.2
+                        dist = 120 + 520 * ease_out(ce / 0.9)
+                        paste(frame, sparkle_img, W / 2 + dist * math.cos(ang), 700 + dist * 0.8 * math.sin(ang),
+                              (1 - ce) * fade, 0.6 + 0.8 * (1 - ce))
+                ep = back_out((tt - ans_t - 0.2) / 0.5)
+                if ans_em is not None and ep > 0:
+                    bob = 10 * math.sin((tt - ans_t) * 3)
+                    paste(frame, ans_em, W / 2, 935 + bob, min(1, ep) * fade, max(0.01, min(1.15, ep)))
+                    for j in range(5):                          # twinkling sparkles around the answer picture
+                        ang = j * 1.256 + (tt - ans_t) * 0.8
+                        tw = 0.5 + 0.5 * math.sin((tt - ans_t) * 6 + j * 2)
+                        paste(frame, sparkle_img, W / 2 + 190 * math.cos(ang), 935 + 150 * math.sin(ang),
+                              tw * min(1, ep) * fade, 0.4 + 0.6 * tw)
             else:
                 dots = "." * (1 + int((tt - a) * 3) % 3)
-                paste(frame, text_layer([dots], font("Bold", 110), 110, WHITE, 400), W / 2, 760, q * fade)
-            paste(frame, reason_layer, W / 2, 1080, r * fade)
+                paste(frame, text_layer([dots], font("Display", 120), 120, WHITE, 400), W / 2, 700,
+                      min(1, max(0, q)) * fade)
+            r = ease_out((tt - ans_t - 0.8) / 0.5)
+            paste(frame, reason_layer, W / 2, 1185, r * fade)
             draw_confetti(frame, confetti_reveal, tt - ans_t)
+            draw_rain(frame, rain_reveal, tt - ans_t - 0.35)
+            if 0 <= tt - ans_t < 0.3:                             # flash + camera shake on the reveal
+                ce = tt - ans_t
+                frame.alpha_composite(Image.new("RGBA", frame.size, (255, 255, 255, int(170 * (1 - ce / 0.3)))))
+                amp = 14 * (1 - ce / 0.3)
+                frame = ImageChops.offset(frame, int(amp * math.sin(ce * 90)), int(amp * math.cos(ce * 75)))
 
         a, b = span["outro"]
         if tt >= a:
@@ -589,7 +775,7 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
               (span["reveal"][0] + 0.35, read_audio(voices["reveal_intro"][0]), 1.0, True),
               (span["reveal"][0] + 0.35 + voices["reveal_intro"][1] + 0.15, read_audio(voices["reveal"][0]), 1.0, True),
               (span["outro"][0] + 0.3, read_audio(voices["outro"][0]), 1.0, True),
-              (span["reveal"][0] + 0.35 + voices["reveal_intro"][1] + 0.15, read_audio(SFX / "pop.wav"), 0.55, False)]
+              (span["reveal"][0] + 0.35 + voices["reveal_intro"][1] + 0.15, read_audio(SFX / "tada.wav"), 0.6, False)]
     tick = read_audio(SFX / "tick.wav")
     for s in range(timer_s):
         events.append((span["timer"][0] + s, tick, 0.45, False))

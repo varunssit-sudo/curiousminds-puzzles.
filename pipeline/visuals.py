@@ -124,3 +124,27 @@ def strip_sequence(text):
     out = (text[:m.start()] + text[m.end():]).strip()
     out = re.sub(r"\s*,?\s*\?\s*$", "?", out) if out else out
     return out or "What comes next?"
+
+
+def visual_plan(p, use_gemini=True):
+    """emojis for the puzzle, one emoji for the answer, and a 2-4 word title for the hook.
+    Bank overrides: visual_emojis, answer_emoji, title."""
+    plan = {"emojis": pick_emojis(p, use_gemini), "answer_emoji": p.get("answer_emoji"), "title": p.get("title")}
+    if use_gemini and not (plan["answer_emoji"] and plan["title"]):
+        try:
+            import gemini
+            raw = gemini._call([{"text": (
+                "For this puzzle video give: a catchy 2-4 word title that teases the puzzle without giving away "
+                "the answer (like 'KEYS BUT NO LOCKS'), and one common emoji that pictures the ANSWER. "
+                'Reply as JSON: {"title": "...", "answer_emoji": ".."}\n\n'
+                f"Puzzle: {p['puzzle']}\nAnswer: {p['answer']}")}], max_tokens=80, json_mode=True)
+            data = json.loads(raw)
+            plan["title"] = plan["title"] or str(data.get("title", "")).strip()[:40] or None
+            ae = data.get("answer_emoji")
+            plan["answer_emoji"] = plan["answer_emoji"] or (ae if isinstance(ae, str) and 0 < len(ae) <= 8 else None)
+        except Exception:
+            pass
+    if not plan["answer_emoji"]:
+        a = p["answer"].lower()
+        plan["answer_emoji"] = "💵" if "$" in a or "cent" in a else ("🔢" if re.search(r"\d", a) else "💡")
+    return plan

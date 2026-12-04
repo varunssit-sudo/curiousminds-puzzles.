@@ -125,10 +125,11 @@ def build_one(p, n, cfg, test=False, log=print):
 
     OUT.mkdir(exist_ok=True)
     mp4 = OUT / f"{p['id']}.mp4"
-    from visuals import pick_emojis
-    emojis = pick_emojis(p)
-    log(f"  visuals: {' '.join(emojis)}")
-    total, frames = render(p, level_cfg, p["level"], voices, mp4, emojis=emojis)
+    from visuals import visual_plan
+    plan = visual_plan(p)
+    emojis = plan["emojis"]
+    log(f"  visuals: {' '.join(emojis)} | answer {plan['answer_emoji']} | title {plan['title']}")
+    total, frames = render(p, level_cfg, p["level"], voices, mp4, plan=plan)
     log(f"  render: {total:.1f}s -> {mp4.name}")
     jpg = render_post(p, level_cfg, p["level"], OUT / f"{p['id']}.jpg", emojis=emojis)
     log(f"  image post: {jpg.name}")

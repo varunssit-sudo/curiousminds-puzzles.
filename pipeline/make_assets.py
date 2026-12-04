@@ -155,6 +155,31 @@ def sfx():
     shimmer = sum(np.sin(2 * np.pi * f * tt) for f in (3136.0, 3520.0, 4186.0)) * 0.04
     out += shimmer * np.minimum(1, tt / 0.2) * np.exp(-tt * 4)
     write_wav(SFX / "sparkle.wav", out / np.max(np.abs(out)) * 0.8)
+    # celebration "ta-da": quick pickup C5-E5 then a bright held C major chord with sparkle and a cymbal-ish shimmer
+    def brass(f, dur, decay=2.2):
+        tt = np.arange(int(SR * dur)) / SR
+        tone = sum(np.sin(2 * np.pi * f * h * tt) / h ** 1.2 for h in range(1, 7))
+        vib = 1 + 0.004 * np.sin(2 * np.pi * 5.5 * tt)
+        tone = sum(np.sin(2 * np.pi * f * h * tt * vib) / h ** 1.2 for h in range(1, 7))
+        return tone * np.minimum(1, tt / 0.015) * np.exp(-tt * decay)
+    tada = np.zeros(int(SR * 1.8))
+    for st, f, dur in ((0.0, 523.25, 0.12), (0.09, 659.25, 0.12)):
+        n = brass(f, dur, 10) * 0.5
+        i = int(SR * st)
+        tada[i:i + len(n)] += n
+    i = int(SR * 0.2)
+    for f in (523.25, 659.25, 783.99, 1046.5):
+        n = brass(f, 1.6, 2.0) * 0.32
+        tada[i:i + len(n)] += n[: len(tada) - i]
+    tt = np.arange(len(tada)) / SR
+    noise = np.random.default_rng(5).standard_normal(len(tada))
+    hiss = np.diff(np.concatenate([[0], noise])) * 0.08 * np.exp(-np.maximum(0, tt - 0.2) * 3) * (tt > 0.2)
+    tada += hiss
+    for k, f in enumerate((2093.0, 2637.0, 3136.0, 4186.0)):
+        n = mallet(f, 0.5, 9) * 0.25
+        j = int(SR * (0.25 + 0.06 * k))
+        tada[j:j + len(n)] += n[: len(tada) - j]
+    write_wav(SFX / "tada.wav", tada / np.max(np.abs(tada)) * 0.85)
     # scene change: G5 -> D6 bloop with a tiny pitch bend up
     tt = np.arange(int(SR * 0.32)) / SR
     a = mallet(784.0, 0.32, 14.0)
