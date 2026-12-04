@@ -236,7 +236,16 @@
       "answer": "40",
       "reason": "Apple = 10, each banana = 1. The last bunch has 3 bananas, and multiply first: 10 + 3 × 10 = 40.",
       "title": "COUNT THE BANANAS",
-      "publish_date": "2026-12-22"
+      "publish_date": "2026-12-22",
+      "test_runs": [
+        {
+          "preview_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-005-preview/CM-L2-005.mp4",
+          "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-005-preview/CM-L2-005.jpg",
+          "review_score": 9.0,
+          "duration_s": 42.2
+        }
+      ],
+      "last_built": "2026-12-04 21:12"
     },
     {
       "id": "CM-L3-003",
