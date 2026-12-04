@@ -64,3 +64,8 @@ They are created with the placeholder value `REPLACE_ME`. The setup check (`pipe
 - One puzzle per video, exactly one correct answer, checked twice.
 - Level 3 uses invented companies and numbers. Never client data.
 - No ages mentioned anywhere: the channel is "for curious minds".
+
+## Credits
+
+- Emoji art: [Twemoji](https://github.com/jdecked/twemoji) by Twitter/X and contributors, CC-BY 4.0.
+- Fonts: Poppins, Lilita One and Fredoka (SIL Open Font License).
