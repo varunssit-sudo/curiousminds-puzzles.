@@ -30,8 +30,9 @@
   },
   "voice": {
     "provider": "azure",
-    "name": "TO_BE_CHOSEN",
-    "note": "Adult voice; samples to be generated on GitHub and chosen before the first build"
+    "name": "en-US-AndrewMultilingualNeural",
+    "locale": "en-US",
+    "note": "Chosen 4 Dec 2026: one voice across all three levels"
   },
   "review": {"provider": "gemini", "min_score": 8},
   "upload": {"youtube_privacy": "scheduled", "post_time_dubai": "19:00"},
