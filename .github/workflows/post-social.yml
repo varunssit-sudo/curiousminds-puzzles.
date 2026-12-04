@@ -3,7 +3,16 @@ name: Post to Instagram and Facebook
 on:
   schedule:
     - cron: "0 15 * * *"   # 19:00 Dubai, daily
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Post just this puzzle now (test), e.g. CM-L2-002"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - "samples/social.trigger"
 
 permissions:
   contents: write
@@ -24,7 +33,12 @@ jobs:
       - name: Send today's videos to Make
         env:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
-        run: python pipeline/post_social.py
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          ARGS=""
+          if [ -n "$ONLY" ]; then ARGS="--only $ONLY"; fi
+          if [ "${{ github.event_name }}" = "push" ]; then ARGS="$(head -n1 samples/social.trigger)"; fi
+          python pipeline/post_social.py $ARGS
       - name: Save tracker
         run: |
           git config user.name "curiousminds-bot"
