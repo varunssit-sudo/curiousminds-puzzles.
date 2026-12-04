@@ -1,0 +1,32 @@
+name: ElevenLabs voices
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "pipeline/eleven_voices.py"
+
+permissions:
+  contents: write
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: List custom voices
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python pipeline/eleven_voices.py
+      - name: Save
+        run: |
+          git config user.name "curiousminds-bot"
+          git config user.email "curiousmindpuzzle@gmail.com"
+          git add samples/eleven_voices.txt
+          git commit -m "ElevenLabs voices [skip ci]" || echo "No change"
+          git pull --rebase -q && git push
