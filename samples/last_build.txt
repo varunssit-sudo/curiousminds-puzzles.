@@ -2,4 +2,5 @@ CM-L2-002 (level 2)
   answer check: OK (Gemini: $0.50)
   voice: hook 1.9s, puzzle 8.1s, prompt 3.3s, reveal_intro 1.8s, reveal 8.5s, outro 2.6s
   render: 37.6s -> CM-L2-002.mp4
-  FAILED: RuntimeError: Gemini HTTP 503: b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",\
+  review: 10.0/10 []
+  upload: https://youtu.be/JGB8TgfdB6o (private)
