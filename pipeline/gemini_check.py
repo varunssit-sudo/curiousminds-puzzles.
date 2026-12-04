@@ -14,13 +14,15 @@ def call(url, body=None):
     req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
                                  headers={"Content-Type": "application/json", "x-goog-api-key": KEY})
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with urllib.request.urlopen(req, timeout=180) as r:
             return r.status, json.load(r)
     except urllib.error.HTTPError as e:
         try:
             return e.code, json.load(e)
         except Exception:
             return e.code, {}
+    except Exception as e:  # timeout, network
+        return 0, {"error": {"status": type(e).__name__, "message": str(e)}}
 
 
 def main():
