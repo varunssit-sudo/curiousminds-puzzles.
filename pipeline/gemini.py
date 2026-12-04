@@ -11,20 +11,36 @@ from common import config
 BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
 
+FALLBACKS = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite"]
+
+
 def _call(parts, max_tokens=300, json_mode=False):
-    model = config()["review"]["model"]
+    import time
+    models = [config()["review"]["model"]] + FALLBACKS
     gen = {"maxOutputTokens": max_tokens, "temperature": 0.2, "thinkingConfig": {"thinkingBudget": 0}}
     if json_mode:
         gen["responseMimeType"] = "application/json"
     body = json.dumps({"contents": [{"parts": parts}], "generationConfig": gen}).encode()
-    req = urllib.request.Request(f"{BASE}/{model}:generateContent", data=body,
-                                 headers={"Content-Type": "application/json",
-                                          "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
-    try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            data = json.load(r)
-    except urllib.error.HTTPError as e:
-        raise RuntimeError(f"Gemini HTTP {e.code}: {e.read()[:200]!r}") from None
+    last = ""
+    data = None
+    for attempt in range(6):
+        model = models[min(attempt // 2, len(models) - 1)]
+        req = urllib.request.Request(f"{BASE}/{model}:generateContent", data=body,
+                                     headers={"Content-Type": "application/json",
+                                              "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                data = json.load(r)
+            break
+        except urllib.error.HTTPError as e:
+            last = f"Gemini HTTP {e.code} ({model}): {e.read()[:150]!r}"
+            if e.code not in (429, 500, 502, 503, 504):
+                raise RuntimeError(last) from None
+        except Exception as e:  # timeouts
+            last = f"Gemini {type(e).__name__} ({model})"
+        time.sleep(10 + 10 * attempt)
+    if data is None:
+        raise RuntimeError(last)
     cand = (data.get("candidates") or [{}])[0]
     return " ".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []) if not p.get("thought")).strip()
 
