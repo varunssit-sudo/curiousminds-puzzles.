@@ -46,7 +46,13 @@
       "puzzle": "A notebook and a pen cost $11 together. The notebook costs $10 more than the pen. How much is the pen?",
       "answer": "$0.50",
       "reason": "The notebook is $10.50; together they make $11. Most people say $1.",
-      "publish_date": "2026-12-10"
+      "publish_date": "2026-12-10",
+      "test_runs": [
+        {
+          "note": "RuntimeError: Gemini HTTP 503: b'{\\n  \"error\": {\\n    \"code\": 503,\\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\\"
+        }
+      ],
+      "last_built": "2026-12-04 18:44"
     },
     {
       "id": "CM-L3-001",
