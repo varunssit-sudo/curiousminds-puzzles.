@@ -8,7 +8,8 @@ Outputs (assets/templates, assets/sfx):
   end_card.png          outro: logo, "Follow for tomorrow's puzzle", handle
   sfx/tick.wav          countdown tick
   sfx/chime.wav         reveal chime
-  sfx/whoosh.wav        transition whoosh
+  sfx/sparkle.wav       intro sting: rising mallet arpeggio with shimmer
+  sfx/blip.wav          scene change: playful two-note bloop
   sfx/pop.wav           intro pop
   sfx/bed.wav           60 s soft music bed (loops under the voice)
 Run: python pipeline/make_assets.py
@@ -137,11 +138,32 @@ def sfx():
     chime = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((880, .35), (1318.5, .25), (1760, .15)))
     chime += 0.25 * np.sin(2 * np.pi * 1108.7 * t) * (t > 0.12)
     write_wav(SFX / "chime.wav", chime * np.exp(-t * 3.2) * 0.8)
-    t = np.arange(int(SR * 0.45)) / SR
-    noise = np.random.default_rng(1).standard_normal(len(t))
-    env = np.sin(np.pi * t / t[-1]) ** 2
-    sweep = np.convolve(noise, np.ones(30) / 30, mode="same")
-    write_wav(SFX / "whoosh.wav", sweep * env * 0.9)
+    def mallet(f, dur=0.5, decay=9.0):
+        tt = np.arange(int(SR * dur)) / SR
+        tone = (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(2 * np.pi * f * 4 * tt) * np.exp(-tt * 40)
+                + 0.15 * np.sin(2 * np.pi * f * 2.76 * tt) * np.exp(-tt * 25))
+        attack = np.minimum(1, tt / 0.003)
+        return tone * attack * np.exp(-tt * decay)
+
+    # intro sparkle: C6 E6 G6 C7 E7, 55 ms apart, plus a soft shimmer tail
+    out = np.zeros(int(SR * 1.0))
+    for k, f in enumerate((1046.5, 1318.5, 1568.0, 2093.0, 2637.0)):
+        n = mallet(f, 0.6, 7.0) * (0.5 + 0.1 * k)
+        st = int(SR * 0.055 * k)
+        out[st:st + len(n)] += n[: len(out) - st]
+    tt = np.arange(len(out)) / SR
+    shimmer = sum(np.sin(2 * np.pi * f * tt) for f in (3136.0, 3520.0, 4186.0)) * 0.04
+    out += shimmer * np.minimum(1, tt / 0.2) * np.exp(-tt * 4)
+    write_wav(SFX / "sparkle.wav", out / np.max(np.abs(out)) * 0.8)
+    # scene change: G5 -> D6 bloop with a tiny pitch bend up
+    tt = np.arange(int(SR * 0.32)) / SR
+    a = mallet(784.0, 0.32, 14.0)
+    bend = np.sin(2 * np.pi * (1174.7 * tt + 120 * tt ** 2)) * np.exp(-tt * 12) * np.minimum(1, tt / 0.003)
+    b = np.zeros_like(a)
+    st = int(SR * 0.07)
+    b[st:] = bend[: len(b) - st]
+    blip = a * 0.6 + b * 0.7
+    write_wav(SFX / "blip.wav", blip / np.max(np.abs(blip)) * 0.7)
     t = np.arange(int(SR * 0.18)) / SR
     write_wav(SFX / "pop.wav", 0.6 * np.sin(2 * np.pi * (300 + 900 * t / t[-1]) * t) * np.exp(-t * 25))
     # music bed: soft pad chord progression, 60 s, gentle pulse

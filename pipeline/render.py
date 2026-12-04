@@ -565,13 +565,13 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None):
         raise RuntimeError("ffmpeg video encode failed")
 
     # audio
-    events = [(0.0, read_audio(SFX / "whoosh.wav"), 0.6, False),
+    events = [(0.0, read_audio(SFX / "sparkle.wav"), 0.55, False),
               (0.12, read_audio(SFX / "pop.wav"), 0.8, False),
               (span["outro"][0], read_audio(SFX / "chime.wav"), 0.45, False),
               (span["outro"][0] + 0.45, read_audio(SFX / "pop.wav"), 0.6, False),
-              (span["hook"][0] - 0.2, read_audio(SFX / "whoosh.wav"), 0.5, False),
+              (span["hook"][0] - 0.05, read_audio(SFX / "blip.wav"), 0.45, False),
               (span["hook"][0] + 0.15, read_audio(voices["hook"][0]), 1.0, True),
-              (span["puzzle"][0] - 0.15, read_audio(SFX / "whoosh.wav"), 0.4, False),
+              (span["puzzle"][0] - 0.05, read_audio(SFX / "blip.wav"), 0.35, False),
               (span["puzzle"][0] + 0.2, read_audio(voices["puzzle"][0]), 1.0, True),
               (span["timer"][0] + 0.1, read_audio(voices["prompt"][0]), 1.0, True),
               (span["reveal"][0], read_audio(SFX / "chime.wav"), 0.6, False),
