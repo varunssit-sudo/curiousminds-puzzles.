@@ -1,8 +1,8 @@
-# Curious Minds Puzzles Publisher: privacy policy
+# Curious Minds Puzzles Uploader: privacy policy
 
 **Last updated:** 4 December 2026 · **Contact:** curiousmindpuzzle@gmail.com
 
-The Curious Minds Puzzles Publisher ("the API Client") is a private automation used only by the owner of the Curious Minds Puzzles YouTube channel to upload the channel's own videos. It has no other users.
+The Curious Minds Puzzles Uploader ("the API Client") is a private automation used only by the owner of the Curious Minds Puzzles YouTube channel to upload the channel's own videos. It has no other users.
 
 ## YouTube API Services
 
