@@ -95,15 +95,36 @@ def duration(path):
     return float(out.stdout.strip())
 
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def words(n):
+    """Integer to English words (up to billions): 1250 -> one thousand two hundred fifty."""
+    n = int(n)
+    if n < 20:
+        return ONES[n]
+    if n < 100:
+        return TENS[n // 10] + ("" if n % 10 == 0 else "-" + ONES[n % 10])
+    if n < 1000:
+        return ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + words(n % 100))
+    for size, name in ((10 ** 9, "billion"), (10 ** 6, "million"), (1000, "thousand")):
+        if n >= size:
+            return words(n // size) + " " + name + ("" if n % size == 0 else " " + words(n % size))
+    return str(n)
+
+
 def spoken_money(text):
-    """Make dollar amounts read naturally: $0.50 -> 50 cents, $10.50 -> 10 dollars 50."""
+    """Make dollar amounts read naturally: $0.50 -> fifty cents, $10.50 -> ten dollars and fifty cents,
+    $1,200,000 -> one million two hundred thousand dollars."""
     import re
 
     def rep(m):
         whole, cents = m.group(1).replace(",", ""), m.group(2)
-        if whole in ("", "0") and cents:
-            return f"{int(cents)} cents"
-        w = f"{int(whole):,} dollar{'s' if whole != '1' else ''}"
-        return f"{w} {int(cents)}" if cents and int(cents) else w
+        c = int(cents) if cents else 0
+        if whole in ("", "0"):
+            return f"{words(c)} cent{'s' if c != 1 else ''}" if c else "zero dollars"
+        w = f"{words(whole)} dollar{'s' if int(whole) != 1 else ''}"
+        return f"{w} and {words(c)} cent{'s' if c != 1 else ''}" if c else w
 
     return re.sub(r"\$(\d[\d,]*|)(?:\.(\d{2}))?", rep, text)

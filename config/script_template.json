@@ -33,7 +33,7 @@
  },
  "per_puzzle": {
   "puzzle": "{puzzle}",
-  "reveal": "{answer}. <break time='300ms'/> {reason}"
+  "reveal": "{answer}! <break time='400ms'/> {reason}"
  },
  "beat_order": [
   "intro",
