@@ -1,0 +1,34 @@
+name: Post to Instagram and Facebook
+
+on:
+  schedule:
+    - cron: "0 15 * * *"   # 19:00 Dubai, daily
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-puzzles
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Send today's videos to Make
+        env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+        run: python pipeline/post_social.py
+      - name: Save tracker
+        run: |
+          git config user.name "curiousminds-bot"
+          git config user.email "curiousmindpuzzle@gmail.com"
+          git add puzzles/bank.json samples/last_social.txt || true
+          git commit -m "Social posting results [skip ci]" || echo "No change"
+          git pull --rebase -q && git push

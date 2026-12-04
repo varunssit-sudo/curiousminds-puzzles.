@@ -1,65 +1,112 @@
 {
-  "statuses": ["Draft", "Ready to build", "Built", "Uploaded", "Published", "Failed"],
+  "statuses": [
+    "Draft",
+    "Ready to build",
+    "Built",
+    "Uploaded",
+    "Published",
+    "Failed"
+  ],
   "puzzles": [
     {
-      "id": "CM-L1-001", "level": 1, "slot": "Week 1 Mon", "status": "Draft",
+      "id": "CM-L1-001",
+      "level": 1,
+      "slot": "Week 1 Mon",
+      "status": "Draft",
       "puzzle": "What comes next? 2, 6, 12, 20, 30, ?",
       "answer": "42",
-      "reason": "The gaps grow by 2 each time: 4, 6, 8, 10, 12."
+      "reason": "The gaps grow by 2 each time: 4, 6, 8, 10, 12.",
+      "publish_date": "2026-12-07"
     },
     {
-      "id": "CM-L2-001", "level": 2, "slot": "Week 1 Tue", "status": "Draft",
+      "id": "CM-L2-001",
+      "level": 2,
+      "slot": "Week 1 Tue",
+      "status": "Draft",
       "puzzle": "Three friends; one ate the last samosa. Asha: \"Bilal ate it.\" Bilal: \"I didn't.\" Chen: \"I didn't.\" Only one of them is telling the truth. Who ate it?",
       "answer": "Chen",
-      "reason": "If Chen ate it, only Bilal's statement is true. Any other culprit makes two statements true."
+      "reason": "If Chen ate it, only Bilal's statement is true. Any other culprit makes two statements true.",
+      "publish_date": "2026-12-08"
     },
     {
-      "id": "CM-L1-002", "level": 1, "slot": "Week 1 Wed", "status": "Draft",
+      "id": "CM-L1-002",
+      "level": 1,
+      "slot": "Week 1 Wed",
+      "status": "Draft",
       "puzzle": "Which is the odd one out? 16, 25, 36, 45, 49",
       "answer": "45",
-      "reason": "All the others are perfect squares: 4², 5², 6², 7²."
+      "reason": "All the others are perfect squares: 4², 5², 6², 7².",
+      "publish_date": "2026-12-09"
     },
     {
-      "id": "CM-L2-002", "level": 2, "slot": "Week 1 Thu", "status": "Draft",
+      "id": "CM-L2-002",
+      "level": 2,
+      "slot": "Week 1 Thu",
+      "status": "Draft",
       "puzzle": "A notebook and a pen cost $11 together. The notebook costs $10 more than the pen. How much is the pen?",
       "answer": "$0.50",
-      "reason": "The notebook is $10.50; together they make $11. Most people say $1."
+      "reason": "The notebook is $10.50; together they make $11. Most people say $1.",
+      "publish_date": "2026-12-10"
     },
     {
-      "id": "CM-L3-001", "level": 3, "slot": "Week 1 Fri", "status": "Draft",
+      "id": "CM-L3-001",
+      "level": 3,
+      "slot": "Week 1 Fri",
+      "status": "Draft",
       "puzzle": "Spend report: Supplier A $420,000 (35%), B $300,000 (25%), C $240,000 (20%), D $180,000 (15%). Total spend: $1,200,000. What's wrong with this report?",
       "answer": "$60,000 is missing",
-      "reason": "The rows add up to $1,140,000 and the shares to 95%. Five per cent of spend sits outside the report, often unclassified or off-contract spend."
+      "reason": "The rows add up to $1,140,000 and the shares to 95%. Five per cent of spend sits outside the report, often unclassified or off-contract spend.",
+      "publish_date": "2026-12-11"
     },
     {
-      "id": "CM-L1-003", "level": 1, "slot": "Week 2 Mon", "status": "Draft",
+      "id": "CM-L1-003",
+      "level": 1,
+      "slot": "Week 2 Mon",
+      "status": "Draft",
       "puzzle": "Which word goes before all three? BALL · FIGHTER · WORKS",
       "answer": "FIRE",
-      "reason": "Fireball, firefighter, fireworks."
+      "reason": "Fireball, firefighter, fireworks.",
+      "publish_date": "2026-12-14"
     },
     {
-      "id": "CM-L2-003", "level": 2, "slot": "Week 2 Tue", "status": "Draft",
+      "id": "CM-L2-003",
+      "level": 2,
+      "slot": "Week 2 Tue",
+      "status": "Draft",
       "puzzle": "A climber on a 10 m wall gains 3 m each hour, then slides back 2 m while resting. How many hours to reach the top?",
       "answer": "8 hours",
-      "reason": "After 7 hours the climber is at 7 m; in hour 8 they climb 3 m and reach the top before sliding back. Most people say 10."
+      "reason": "After 7 hours the climber is at 7 m; in hour 8 they climb 3 m and reach the top before sliding back. Most people say 10.",
+      "publish_date": "2026-12-15"
     },
     {
-      "id": "CM-L1-004", "level": 1, "slot": "Week 2 Wed", "status": "Draft",
+      "id": "CM-L1-004",
+      "level": 1,
+      "slot": "Week 2 Wed",
+      "status": "Draft",
       "puzzle": "What letter comes next? A, C, F, J, O, ?",
       "answer": "U",
-      "reason": "The gaps grow by one each time: +2, +3, +4, +5, +6."
+      "reason": "The gaps grow by one each time: +2, +3, +4, +5, +6.",
+      "publish_date": "2026-12-16"
     },
     {
-      "id": "CM-L2-004", "level": 2, "slot": "Week 2 Thu", "status": "Draft",
+      "id": "CM-L2-004",
+      "level": 2,
+      "slot": "Week 2 Thu",
+      "status": "Draft",
       "puzzle": "In 12 hours, how many times do a clock's hour and minute hands overlap?",
       "answer": "11",
-      "reason": "They overlap about every 65.5 minutes, not every hour, so there is no overlap between 11:00 and 1:00 except at 12:00."
+      "reason": "They overlap about every 65.5 minutes, not every hour, so there is no overlap between 11:00 and 1:00 except at 12:00.",
+      "publish_date": "2026-12-17"
     },
     {
-      "id": "CM-L3-002", "level": 3, "slot": "Week 2 Fri", "status": "Draft",
+      "id": "CM-L3-002",
+      "level": 3,
+      "slot": "Week 2 Fri",
+      "status": "Draft",
       "puzzle": "You need 10,000 units. Supplier X: $100/unit, 5% defects, pays in 60 days. Supplier Y: $104/unit, 0.5% defects, pays in 30 days. Each defect costs the unit price again plus $20 handling. Your cost of money is 6% a year. Which supplier is cheaper?",
       "answer": "Supplier Y, by about $8,900",
-      "reason": "X: 1,000,000 + 500 defects × 120 = 1,060,000, less about 4,900 for the 30 extra days = about 1,055,100. Y: 1,040,000 + 50 × 124 = 1,046,200."
+      "reason": "X: 1,000,000 + 500 defects × 120 = 1,060,000, less about 4,900 for the 30 extra days = about 1,055,100. Y: 1,040,000 + 50 × 124 = 1,046,200.",
+      "publish_date": "2026-12-18"
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "_about": "Voice script used for every video. 'shared' lines are recorded once and reused in every video (saves voice credits). Only the 'per_puzzle' lines are generated for each new puzzle. Variants rotate by puzzle number so videos don't sound identical.",
+  "shared": {
+    "hook": {
+      "1": ["Quick one.", "Can you get this in five seconds?", "Warm-up time."],
+      "2": ["Only one percent solve this.", "This one tricks most people.", "Think carefully on this one."],
+      "3": ["Your CFO missed this. Will you?", "Here's a business case. Spot the catch.", "Let's see your business brain."]
+    },
+    "prompt": ["Pause the video, and drop your answer in the comments."],
+    "reveal_intro": ["The answer is...", "And the answer...", "Here's the answer."],
+    "outro": ["Follow for tomorrow's puzzle.", "Got it right? Follow for tomorrow's puzzle."]
+  },
+  "per_puzzle": {
+    "puzzle": "{puzzle}",
+    "reveal": "{answer}. <break time='300ms'/> {reason}"
+  },
+  "beat_order": ["intro", "hook", "puzzle", "prompt + timer", "reveal_intro + reveal", "outro"],
+  "notes": [
+    "Money is always US dollars; the voice step turns $0.50 into 'fifty cents'.",
+    "Keep each puzzle under about 220 characters so the Short stays under 40 seconds.",
+    "No ages anywhere; the channel is for curious minds."
+  ]
+}

@@ -1,0 +1,183 @@
+"""Daily build: every puzzle with status "Ready to build" becomes a finished, uploaded Short.
+
+Steps per puzzle:
+  1. Answer check  - Gemini solves it independently; a mismatch stops that puzzle (status Failed).
+  2. Voice         - script template: shared lines reused, only puzzle + answer are new.
+  3. Render        - 1080x1920 Short from the asset templates.
+  4. Review        - Gemini scores key frames + script; below min_score stops the upload.
+  5. Upload        - YouTube, scheduled for the puzzle's publish date at the posting time
+                     (private if --test), added to its level playlist.
+  6. Release       - the MP4 is attached to a GitHub release so Make.com can post it to
+                     Instagram and Facebook (see post_social.py).
+
+Usage:
+  python pipeline/build.py                 # all "Ready to build"
+  python pipeline/build.py --only CM-L2-002 --test   # one puzzle, private, status unchanged
+"""
+import argparse
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+import traceback
+import urllib.request
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, os.path.dirname(__file__))
+from common import OUT, ROOT, config, load_bank, playlists, save_bank  # noqa: E402
+import gemini  # noqa: E402
+from render import render  # noqa: E402
+from voice import duration, spoken_money, synth  # noqa: E402
+from youtube_upload import access_token, upload  # noqa: E402
+
+DUBAI = ZoneInfo("Asia/Dubai")
+
+
+def pick(variants, idx):
+    return variants[idx % len(variants)]
+
+
+def script_for(p, n):
+    tpl = json.loads((ROOT / "config" / "script_template.json").read_text(encoding="utf-8"))
+    sh = tpl["shared"]
+    lines = {
+        "hook": (pick(sh["hook"][str(p["level"])], n), True),
+        "puzzle": (spoken_money(tpl["per_puzzle"]["puzzle"].format(**p)), False),
+        "prompt": (pick(sh["prompt"], n), True),
+        "reveal_intro": (pick(sh["reveal_intro"], n), True),
+        "reveal": (spoken_money(tpl["per_puzzle"]["reveal"].format(**p)), False),
+        "outro": (pick(sh["outro"], n), True),
+    }
+    return lines
+
+
+def title_for(p, cfg):
+    q = p["puzzle"].split("?")[0].split(". ")[-1].strip()
+    q = (q[:62] + "…") if len(q) > 63 else q
+    level = cfg["levels"][str(p["level"])]["name"]
+    return f"{q}? \U0001F9E9 {level} #shorts"
+
+
+def description_for(p, cfg):
+    level = cfg["levels"][str(p["level"])]["name"]
+    return (f"{p['puzzle']}\n\nPause and comment your answer before the reveal!\n\n"
+            f"Level {p['level']} · {level} | Curious Minds Puzzles\n"
+            "New puzzle every day. Follow for more.\n\n"
+            "Instagram: https://www.instagram.com/curiousmindspuzzle/\n"
+            "Facebook: https://www.facebook.com/curiousmindspuzzles\n\n"
+            "#puzzle #brainteaser #riddle #curiousminds #shorts")
+
+
+def tags_for(p):
+    base = ["puzzle", "brain teaser", "riddle", "curious minds", "logic puzzle", "can you solve this"]
+    if p["level"] == 3:
+        base += ["business puzzle", "procurement", "data puzzle"]
+    return base
+
+
+def publish_time(p, cfg):
+    if not p.get("publish_date"):
+        return None
+    hh, mm = map(int, cfg["upload"]["post_time_dubai"].split(":"))
+    local = dt.datetime.fromisoformat(p["publish_date"]).replace(hour=hh, minute=mm, tzinfo=DUBAI)
+    if local <= dt.datetime.now(DUBAI) + dt.timedelta(minutes=30):
+        return None
+    return local.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def add_to_playlist(video_id, level):
+    pl = playlists().get(str(level))
+    if not pl:
+        return
+    token = access_token()
+    body = json.dumps({"snippet": {"playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+    req = urllib.request.Request("https://www.googleapis.com/youtube/v3/playlistItems?part=snippet",
+                                 data=body.encode(), method="POST",
+                                 headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    urllib.request.urlopen(req, timeout=60).read()
+
+
+def release(p, path):
+    tag = p["id"]
+    subprocess.run(["gh", "release", "delete", tag, "-y", "--cleanup-tag"], capture_output=True)
+    subprocess.run(["gh", "release", "create", tag, str(path), "--title", f"{tag}", "--notes",
+                    p["puzzle"][:500]], check=True, capture_output=True)
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    return f"https://github.com/{repo}/releases/download/{tag}/{path.name}"
+
+
+def build_one(p, n, cfg, test=False, log=print):
+    level_cfg = cfg["levels"][str(p["level"])]
+    ok, model_answer = gemini.check_answer(p["puzzle"], p["answer"])
+    log(f"  answer check: {'OK' if ok else 'MISMATCH'} (Gemini: {model_answer[:80]})")
+    if not ok:
+        return {"status": "Failed", "note": f"Answer check mismatch; Gemini said: {model_answer[:150]}"}
+
+    lines = script_for(p, n)
+    voices = {}
+    for k, (text, shared) in lines.items():
+        path = synth(text, shared=shared)
+        voices[k] = (path, duration(path))
+    log("  voice: " + ", ".join(f"{k} {v[1]:.1f}s" for k, v in voices.items()))
+
+    OUT.mkdir(exist_ok=True)
+    mp4 = OUT / f"{p['id']}.mp4"
+    total, frames = render(p, level_cfg, p["level"], voices, mp4)
+    log(f"  render: {total:.1f}s -> {mp4.name}")
+
+    script = "\n".join(t for t, _ in lines.values())
+    score, issues = gemini.review(frames, script, level_cfg["name"])
+    log(f"  review: {score}/10 {issues}")
+    if score < cfg["review"]["min_score"]:
+        return {"status": "Failed", "note": f"Review score {score}: {'; '.join(issues)[:200]}", "video": str(mp4)}
+
+    publish_at = None if test else publish_time(p, cfg)
+    vid = upload(str(mp4), title_for(p, cfg), description_for(p, cfg), "private", publish_at, tags_for(p))
+    log(f"  upload: https://youtu.be/{vid} ({'scheduled ' + publish_at if publish_at else 'private'})")
+    if not test:
+        try:
+            add_to_playlist(vid, p["level"])
+        except Exception as e:  # playlist is nice-to-have
+            log(f"  playlist: skipped ({e})")
+    url = release(p, mp4) if os.environ.get("GITHUB_ACTIONS") else ""
+    return {"status": "Uploaded" if not test else p["status"], "youtube_id": vid, "publish_at": publish_at,
+            "video_url": url, "review_score": score, "duration_s": round(total, 1)}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only")
+    ap.add_argument("--test", action="store_true")
+    a = ap.parse_args()
+    cfg = config()
+    bank = load_bank()
+    report = []
+    log = lambda s: (print(s), report.append(s))  # noqa: E731
+    for n, p in enumerate(bank["puzzles"]):
+        if a.only and p["id"] != a.only:
+            continue
+        if not a.only and p["status"] != "Ready to build":
+            continue
+        log(f"{p['id']} (level {p['level']})")
+        try:
+            result = build_one(p, n, cfg, test=a.test, log=log)
+        except Exception as e:
+            traceback.print_exc()
+            result = {"status": "Failed", "note": f"{type(e).__name__}: {e}"[:200]}
+            log(f"  FAILED: {result['note']}")
+        if a.test:
+            p.setdefault("test_runs", []).append({k: v for k, v in result.items() if k != "status"})
+        else:
+            p.update(result)
+        p["last_built"] = dt.datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M")
+    save_bank(bank)
+    text = "\n".join(report) or "Nothing marked Ready to build."
+    (ROOT / "samples").mkdir(exist_ok=True)
+    (ROOT / "samples" / "last_build.txt").write_text(text + "\n")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("```\n" + text + "\n```\n")
+
+
+if __name__ == "__main__":
+    main()

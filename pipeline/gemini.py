@@ -1,0 +1,60 @@
+"""Gemini helpers: independent answer check and video review. Free tier, thinking off."""
+import base64
+import json
+import os
+import re
+import urllib.error
+import urllib.request
+
+from common import config
+
+BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+
+
+def _call(parts, max_tokens=300, json_mode=False):
+    model = config()["review"]["model"]
+    gen = {"maxOutputTokens": max_tokens, "temperature": 0.2, "thinkingConfig": {"thinkingBudget": 0}}
+    if json_mode:
+        gen["responseMimeType"] = "application/json"
+    body = json.dumps({"contents": [{"parts": parts}], "generationConfig": gen}).encode()
+    req = urllib.request.Request(f"{BASE}/{model}:generateContent", data=body,
+                                 headers={"Content-Type": "application/json",
+                                          "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            data = json.load(r)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Gemini HTTP {e.code}: {e.read()[:200]!r}") from None
+    cand = (data.get("candidates") or [{}])[0]
+    return " ".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []) if not p.get("thought")).strip()
+
+
+def check_answer(puzzle, answer):
+    """Solve independently, then judge equivalence. Returns (ok, model_answer)."""
+    solved = _call([{"text": "Solve this puzzle. Reason briefly, then give the final answer on the last line "
+                             f"starting with 'ANSWER:'.\n\n{puzzle}"}], max_tokens=600)
+    m = re.search(r"ANSWER:\s*(.+)", solved)
+    mine = m.group(1).strip() if m else solved[-200:]
+    verdict = _call([{"text": "Do these two answers to the same puzzle mean the same thing? "
+                              "Reply with only YES or NO.\n"
+                              f"Puzzle: {puzzle}\nAnswer A: {answer}\nAnswer B: {mine}"}], max_tokens=5)
+    return verdict.upper().startswith("YES"), mine
+
+
+def review(frames, script, level_name):
+    """Score the rendered video from key frames + script. Returns (score, notes)."""
+    parts = [{"text": (
+        "You are reviewing a vertical YouTube Short for a puzzle channel called Curious Minds Puzzles "
+        f"(series: {level_name}). Below are key frames (hook, puzzle, timer, reveal, outro) and the voice script. "
+        "Score 1-10 for: puzzle text fully readable and not cut off, correct and clear answer, clean layout, "
+        "nothing confusing or misleading, suitable for a general audience. "
+        'Reply as JSON: {"score": number, "issues": [short strings]}.\n\nScript:\n' + script)}]
+    for f in frames:
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(f).decode()}})
+    raw = _call(parts, max_tokens=400, json_mode=True)
+    try:
+        data = json.loads(raw)
+        return float(data.get("score", 0)), data.get("issues", [])
+    except Exception:
+        m = re.search(r"(\d+(?:\.\d+)?)", raw)
+        return (float(m.group(1)) if m else 0.0), [raw[:200]]

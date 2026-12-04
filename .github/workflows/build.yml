@@ -3,7 +3,20 @@ name: Build puzzles
 on:
   schedule:
     - cron: "0 2 * * *"   # 06:00 Dubai, daily
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Build just this puzzle id (e.g. CM-L2-002). Leave empty for all 'Ready to build'."
+        required: false
+        default: ""
+      test:
+        description: "Test mode: upload as private, don't change the puzzle's status"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "samples/build.trigger"
 
 permissions:
   contents: write
@@ -19,11 +32,13 @@ jobs:
     env:
       AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
       AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
 
@@ -31,8 +46,39 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q "pillow>=11" "numpy>=2"
+
       - name: Setup check
         run: python pipeline/check_setup.py
 
-      # Build stages (answer check, voice, render, review, upload, cross-post) are added
-      # here as each one is built and tested.
+      - name: Build
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.only }}" ]; then ARGS="$ARGS --only ${{ inputs.only }}"; fi
+          if [ "${{ inputs.test }}" = "true" ]; then ARGS="$ARGS --test"; fi
+          if [ "${{ github.event_name }}" = "push" ] && [ -f samples/build.trigger ]; then
+            ARGS="$(head -1 samples/build.trigger)"
+          fi
+          echo "args: $ARGS"
+          python pipeline/build.py $ARGS
+
+      - name: Keep the finished videos for 14 days
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: out/*.mp4
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Save tracker and shared voice lines
+        if: always()
+        run: |
+          git config user.name "curiousminds-bot"
+          git config user.email "curiousmindpuzzle@gmail.com"
+          git add puzzles/bank.json assets/voice samples/last_build.txt || true
+          git commit -m "Build results [skip ci]" || echo "No change"
+          git pull --rebase -q && git push

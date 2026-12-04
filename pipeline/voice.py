@@ -1,0 +1,109 @@
+"""Azure text-to-speech with a cache: each distinct line is synthesised once and reused.
+
+Shared lines (hooks, prompt, outro) live in assets/voice and are committed, so they are
+generated only once for the whole channel. Per-puzzle lines go to out/voice.
+"""
+import hashlib
+import json
+import os
+import subprocess
+import urllib.error
+import urllib.request
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+from common import OUT, VOICE_CACHE, config
+
+
+def _ssml(text, voice, rate):
+    # text may contain <break time='..'/> tags; everything else is escaped
+    parts = text.split("<break")
+    body = escape(parts[0])
+    for p in parts[1:]:
+        tag, rest = p.split("/>", 1)
+        body += f"<break{tag}/>" + escape(rest)
+    return (f"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'>"
+            f"<voice name='{voice}'><prosody rate='{rate}'>{body}</prosody></voice></speak>")
+
+
+def _provider():
+    cfg = config()["voice"]
+    if cfg.get("provider") == "elevenlabs" and os.environ.get("ELEVENLABS_API_KEY", "REPLACE_ME") != "REPLACE_ME":
+        return "elevenlabs", cfg["elevenlabs_voice_id"]
+    return "azure", cfg["azure_voice"]
+
+
+def _eleven(text, voice_id, cfg):
+    import re
+    # ElevenLabs understands <break time="1.0s" />; convert our ms breaks
+    text = re.sub(r"<break time='(\d+)ms'/>", lambda m: f'<break time="{int(m.group(1)) / 1000:.1f}s" />', text)
+    body = json.dumps({"text": text, "model_id": cfg.get("elevenlabs_model", "eleven_multilingual_v2"),
+                       "voice_settings": cfg.get("elevenlabs_settings", {"stability": 0.5, "similarity_boost": 0.8})})
+    req = urllib.request.Request(
+        f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_192",
+        data=body.encode(), method="POST",
+        headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json",
+                 "Accept": "audio/mpeg"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"ElevenLabs TTS failed: HTTP {e.code} {e.read()[:200]!r}") from None
+
+
+def synth(text, shared=False, rate="-3%"):
+    """Return path to an mp3 of `text` spoken by the channel voice (cached)."""
+    cfg = config()["voice"]
+    provider, voice = _provider()
+    key = hashlib.sha1(f"{provider}|{voice}|{rate}|{text}".encode()).hexdigest()[:16]
+    folder = VOICE_CACHE if shared else OUT / "voice"
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{key}.mp3"
+    if path.exists() and path.stat().st_size > 2000:
+        return path
+    if provider == "elevenlabs":
+        path.write_bytes(_eleven(text, voice, cfg))
+        _index(path, text, shared)
+        return path
+    region, keyv = os.environ["AZURE_SPEECH_REGION"], os.environ["AZURE_SPEECH_KEY"]
+    req = urllib.request.Request(
+        f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1",
+        data=_ssml(text, voice, rate).encode("utf-8"), method="POST",
+        headers={"Ocp-Apim-Subscription-Key": keyv, "Content-Type": "application/ssml+xml",
+                 "X-Microsoft-OutputFormat": "audio-48khz-192kbitrate-mono-mp3",
+                 "User-Agent": "curiousminds-puzzles"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            path.write_bytes(r.read())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Azure TTS failed: HTTP {e.code}") from None
+    _index(path, text, shared)
+    return path
+
+
+def _index(path, text, shared):
+    if shared:
+        index = VOICE_CACHE / "index.json"
+        data = json.loads(index.read_text()) if index.exists() else {}
+        data[path.name] = text
+        index.write_text(json.dumps(data, indent=2) + "\n")
+
+
+def duration(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         capture_output=True, text=True, check=True)
+    return float(out.stdout.strip())
+
+
+def spoken_money(text):
+    """Make dollar amounts read naturally: $0.50 -> 50 cents, $10.50 -> 10 dollars 50."""
+    import re
+
+    def rep(m):
+        whole, cents = m.group(1).replace(",", ""), m.group(2)
+        if whole in ("", "0") and cents:
+            return f"{int(cents)} cents"
+        w = f"{int(whole):,} dollar{'s' if whole != '1' else ''}"
+        return f"{w} {int(cents)}" if cents and int(cents) else w
+
+    return re.sub(r"\$(\d[\d,]*|)(?:\.(\d{2}))?", rep, text)

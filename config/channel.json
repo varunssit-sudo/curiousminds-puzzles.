@@ -13,34 +13,103 @@
     "youtube_made_for_kids": false
   },
   "brand": {
-    "background": ["#1B2A5C", "#0B1330"],
+    "background": [
+      "#1B2A5C",
+      "#0B1330"
+    ],
     "navy": "#0F1B45",
     "amber": "#FFB627",
     "font": "Poppins"
   },
   "levels": {
-    "1": {"name": "Quick Thinkers", "accent": "#1FD1C1", "timer_s": 5,  "short_len_s": [15, 25], "hook": "Quick one..."},
-    "2": {"name": "Brain Teasers",  "accent": "#FFB627", "timer_s": 10, "short_len_s": [25, 40], "hook": "Only 1% solve this..."},
-    "3": {"name": "Business Case",  "accent": "#9B6BFF", "timer_s": 15, "short_len_s": [30, 60], "hook": "Your CFO missed this. Will you?"}
+    "1": {
+      "name": "Quick Thinkers",
+      "accent": "#1FD1C1",
+      "timer_s": 5,
+      "short_len_s": [
+        15,
+        25
+      ],
+      "hook": "Quick one..."
+    },
+    "2": {
+      "name": "Brain Teasers",
+      "accent": "#FFB627",
+      "timer_s": 10,
+      "short_len_s": [
+        25,
+        40
+      ],
+      "hook": "Only 1% solve this..."
+    },
+    "3": {
+      "name": "Business Case",
+      "accent": "#9B6BFF",
+      "timer_s": 15,
+      "short_len_s": [
+        30,
+        60
+      ],
+      "hook": "Your CFO missed this. Will you?"
+    }
   },
-  "template_beats": ["hook", "puzzle", "timer", "reveal", "close"],
+  "template_beats": [
+    "hook",
+    "puzzle",
+    "timer",
+    "reveal",
+    "close"
+  ],
   "formats": {
-    "short": {"width": 2160, "height": 3840, "fps": 30},
-    "long":  {"width": 3840, "height": 2160, "fps": 30}
+    "short": {
+      "width": 2160,
+      "height": 3840,
+      "fps": 30
+    },
+    "long": {
+      "width": 3840,
+      "height": 2160,
+      "fps": 30
+    }
   },
   "voice": {
-    "provider": "azure",
-    "name": "en-US-AndrewMultilingualNeural",
-    "locale": "en-US",
-    "note": "Chosen 4 Dec 2026: one voice across all three levels"
+    "provider": "elevenlabs",
+    "elevenlabs_voice_id": "REPLACE_WITH_VOICE_ID",
+    "elevenlabs_model": "eleven_multilingual_v2",
+    "elevenlabs_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "style": 0.15,
+      "use_speaker_boost": true
+    },
+    "azure_voice": "en-US-AndrewMultilingualNeural",
+    "note": "ElevenLabs Starter plan (commercial licence). Falls back to Azure Andrew if the ElevenLabs key is missing."
   },
-  "currency": {"code": "USD", "rule": "Use US dollars in every puzzle; never AED/dirham"},
-  "review": {"provider": "gemini", "model": "gemini-3.1-flash-lite", "min_score": 8, "note": "free tier; thinking off for answer checks"},
-  "upload": {"youtube_privacy": "scheduled", "post_time_dubai": "19:00"},
+  "currency": {
+    "code": "USD",
+    "rule": "Use US dollars in every puzzle; never AED/dirham"
+  },
+  "review": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "min_score": 8,
+    "note": "free tier; thinking off for answer checks"
+  },
+  "upload": {
+    "youtube_privacy": "scheduled",
+    "post_time_dubai": "19:00"
+  },
   "cross_post": {
     "via": "make.com webhook",
-    "platforms": {"instagram": "all", "facebook": "all"},
-    "later": ["tiktok", "x", "linkedin"],
+    "platforms": {
+      "instagram": "all",
+      "facebook": "all"
+    },
+    "later": [
+      "tiktok",
+      "x",
+      "linkedin"
+    ],
     "method": "Make passes the video URL from the GitHub release; no file passes through Make, so the free plan is enough"
   }
 }

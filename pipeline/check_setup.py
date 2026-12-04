@@ -20,6 +20,7 @@ SECRETS = {
     "YT_CLIENT_SECRET": "upload",
     "YT_REFRESH_TOKEN": "upload",
     "MAKE_WEBHOOK_URL": "cross-posting",
+    "ELEVENLABS_API_KEY": "voice (ElevenLabs)",
 }
 
 
