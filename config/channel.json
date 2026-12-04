@@ -37,6 +37,8 @@
   "upload": {"youtube_privacy": "scheduled", "post_time_dubai": "19:00"},
   "cross_post": {
     "via": "make.com webhook",
-    "platforms": {"instagram": "all", "facebook": "all", "tiktok": "all", "x": "all", "linkedin": "level 3 + weekly best of"}
+    "platforms": {"instagram": "all", "facebook": "all"},
+    "later": ["tiktok", "x", "linkedin"],
+    "method": "Make passes the video URL from the GitHub release; no file passes through Make, so the free plan is enough"
   }
 }

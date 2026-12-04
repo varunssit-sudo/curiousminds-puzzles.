@@ -9,9 +9,8 @@ Everything for the Curious Minds Puzzles channel runs here on GitHub Actions. No
 
 ```
 puzzles/bank.json ─► check ─► voice ─► render ─► review ─► YouTube upload ─► Make.com webhook
- (status "Ready      answer    Azure     3 level    Gemini     (Private, then      posts to Instagram,
-  to build")         verified  TTS       templates  score ≥ 8  Public on schedule) Facebook, TikTok,
-                                                                                    LinkedIn and X
+ (status "Ready      answer    Azure     3 level    Gemini     (Private, then      posts to Instagram
+  to build")         verified  TTS       templates  score ≥ 8  Public on schedule) and Facebook
 ```
 
 1. **Puzzle bank:** every puzzle is a row in `puzzles/bank.json` with its level, text, answer and status.
@@ -20,7 +19,7 @@ puzzles/bank.json ─► check ─► voice ─► render ─► review ─► Y
 4. **Render:** the shared engine renders each puzzle in its level template: a 9:16 Short and a 16:9 version.
 5. **Review:** Gemini watches the render and scores it. Below 8 means it isn't uploaded.
 6. **Upload:** passing videos go to YouTube, scheduled to go public at the slot's posting time.
-7. **Cross-post:** the same run publishes the video and per-platform captions as a GitHub release, then calls the Make.com webhook. A Make scenario posts it to Instagram (Reel), the Facebook Page (Reel), TikTok, LinkedIn (Level 3 and selected others) and X at the scheduled time.
+7. **Cross-post:** the same run publishes the video and per-platform captions as a GitHub release, then calls the Make.com webhook. A Make scenario posts it to Instagram (Reel) and the Facebook Page (Reel) at the scheduled time. Make only passes the video's web link, so the free Make plan is enough. TikTok, X and LinkedIn come later; they need Make Core because Make has to handle the file itself.
 
 A Sunday job joins the week's puzzles into one long-form compilation.
 
@@ -38,7 +37,7 @@ A Sunday job joins the week's puzzles into one long-form compilation.
 | `YT_CLIENT_ID` | YouTube upload | Google Cloud project owned by curiousmindpuzzle@gmail.com, OAuth client (Desktop) |
 | `YT_CLIENT_SECRET` | YouTube upload | Same OAuth client |
 | `YT_REFRESH_TOKEN` | YouTube upload | Generated once for the Curious Minds channel |
-| `MAKE_WEBHOOK_URL` | Posting to Instagram, Facebook, TikTok, LinkedIn, X | The Custom webhook URL of the Curious Minds Make.com scenario |
+| `MAKE_WEBHOOK_URL` | Posting to Instagram and Facebook | The Custom webhook URL of the Curious Minds Make.com scenario |
 
 They are created with the placeholder value `REPLACE_ME`. The setup check (`pipeline/check_setup.py`) reports any secret still set to the placeholder, so a run never fails silently.
 
