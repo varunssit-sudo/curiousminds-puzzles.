@@ -1097,7 +1097,7 @@
     {
       "id": "CM-L2-021",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "Two ropes each burn in 60 minutes, unevenly. Measure 45 minutes.",
       "answer": "Light rope A at both ends and rope B at one end. When A is gone (30 min), light B's other end (15 min more).",
       "reason": "Both ends burning halves the time.",
@@ -1111,18 +1111,45 @@
       "gemini_answer": "Light both ends of the first rope and one end of the second rope. When the first rope burns out (30 minutes), light the other end of the second rope. It will burn out 15 minutes later, totaling 45 min",
       "answer_check_hash": "f112a45ab431",
       "answer_checked_at": "2026-12-05 14:09",
-      "audio_review": 6.0,
-      "review_score": 9.0,
-      "fix": {
-        "kind": "audio",
-        "score": 6.0,
-        "issues": [
-          "The audio says '30 min' and '15 min' while the script says '30 men' and '15 men'"
-        ]
-      },
+      "audio_review": 10.0,
+      "review_score": 10.0,
+      "fix": null,
       "fix_attempts": 1,
-      "note": "Audio review 6.0: The audio says '30 min' and '15 min' while the script says '30 men' and '15 men' -> auto-fix #1 queued",
-      "last_built": "2026-12-05 13:53"
+      "note": "",
+      "last_built": "2026-12-05 15:06",
+      "plain_reveal": true,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.858
+        ],
+        "puzzle": [
+          2.858,
+          8.687
+        ],
+        "timer": [
+          8.687,
+          22.643
+        ],
+        "reveal": [
+          22.643,
+          39.037
+        ],
+        "outro": [
+          39.037,
+          42.637
+        ],
+        "total": 42.637,
+        "cd_delay": 3.556,
+        "ans_t": 24.632,
+        "puzzle_voice": 5.329,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-021/CM-L2-021.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-021/CM-L2-021.jpg",
+      "duration_s": 42.6,
+      "audio_script": "Only 46 percent solve this.\nTwo ropes each burn in 60 minutes, unevenly. Measure 45 minutes.\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: Light rope A at both ends and rope B at one end. When A is gone (30 minutes), light B's other end (15 minutes more). <break time='800ms'/> Both ends burning halves the time.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L3-019",
@@ -1237,7 +1264,7 @@
     {
       "id": "CM-L2-022",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "How many months have 28 days?",
       "answer": "All 12",
       "reason": "Every month has at least 28 days.",
@@ -1247,24 +1274,106 @@
       "publish_date": "2026-12-15",
       "slot": "2026-12-15 · 14:00",
       "publish_time": "14:00",
-      "trap": "Just February"
+      "trap": "Just February",
+      "answer_check": "OK",
+      "gemini_answer": "12",
+      "answer_check_hash": "e6b845e81579",
+      "answer_checked_at": "2026-12-05 15:11",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          5.03
+        ],
+        "timer": [
+          5.03,
+          18.986
+        ],
+        "reveal": [
+          18.986,
+          26.081
+        ],
+        "outro": [
+          26.081,
+          29.681
+        ],
+        "total": 29.681,
+        "cd_delay": 3.556,
+        "ans_t": 20.975,
+        "puzzle_voice": 1.907,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.jpg",
+      "review_score": 10.0,
+      "duration_s": 29.7,
+      "audio_script": "Only 31 percent solve this.\nHow many months have 28 days?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nAll 12! <break time='400ms'/> Every month has at least 28 days.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L3-001",
       "level": 3,
       "slot": "2026-12-15 · 19:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "Spend report: Supplier A $420,000 (35%), B $300,000 (25%), C $240,000 (20%), D $180,000 (15%). Total spend: $1,200,000. What's wrong with this report?",
       "answer": "$60,000 is missing",
       "reason": "The rows add up to $1,140,000 and the shares to 95%. Five per cent of spend sits outside the report, often unclassified or off-contract spend.",
       "source": "Original",
       "publish_date": "2026-12-15",
-      "publish_time": "19:00"
+      "publish_time": "19:00",
+      "answer_check": "OK",
+      "gemini_answer": "The percentages sum to only 95% and the individual dollar amounts sum to $1,140,000, failing to account for the full $1,200,000 total.",
+      "answer_check_hash": "4c59a882e061",
+      "answer_checked_at": "2026-12-05 15:15",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.701
+        ],
+        "puzzle": [
+          2.701,
+          27.626
+        ],
+        "timer": [
+          27.626,
+          46.582
+        ],
+        "reveal": [
+          46.582,
+          66.79
+        ],
+        "outro": [
+          66.79,
+          70.39
+        ],
+        "total": 70.39,
+        "cd_delay": 3.556,
+        "ans_t": 48.571,
+        "puzzle_voice": 24.424,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-001/CM-L3-001.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-001/CM-L3-001.jpg",
+      "review_score": 9.0,
+      "duration_s": 70.4,
+      "audio_script": "Only 2 percent can crack this.\nSpend report: Supplier A four hundred twenty thousand dollars (35 percent), B three hundred thousand dollars (25 percent), C two hundred forty thousand dollars (20 percent), D one hundred eighty thousand dollars (15 percent). Total spend: one million two hundred thousand dollars. What's wrong with this report?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nsixty thousand dollars is missing! <break time='400ms'/> The rows add up to one million one hundred forty thousand dollars and the shares to 95 percent. Five per cent of spend sits outside the report, often unclassified or off-contract spend.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L1-023",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What can you catch but never throw?",
       "answer": "A cold",
       "reason": "You catch a cold, you can't throw it.",
@@ -1273,7 +1382,48 @@
       "source": "Classic (tracker #12)",
       "publish_date": "2026-12-16",
       "slot": "2026-12-16 · 09:00",
-      "publish_time": "09:00"
+      "publish_time": "09:00",
+      "answer_check": "OK",
+      "gemini_answer": "A cold",
+      "answer_check_hash": "ac1be0eed98e",
+      "answer_checked_at": "2026-12-05 15:23",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.041
+        ],
+        "puzzle": [
+          3.041,
+          5.866
+        ],
+        "timer": [
+          5.866,
+          14.822
+        ],
+        "reveal": [
+          14.822,
+          21.681
+        ],
+        "outro": [
+          21.681,
+          25.281
+        ],
+        "total": 25.281,
+        "cd_delay": 3.556,
+        "ans_t": 16.837,
+        "puzzle_voice": 2.325,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.jpg",
+      "review_score": 10.0,
+      "duration_s": 25.3,
+      "audio_script": "Only 58 percent get this right.\nWhat can you catch but never throw?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA cold! <break time='400ms'/> You catch a cold, you can't throw it.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L2-023",
@@ -1287,12 +1437,29 @@
       "source": "Classic (tracker #27)",
       "publish_date": "2026-12-16",
       "slot": "2026-12-16 · 14:00",
-      "publish_time": "14:00"
+      "publish_time": "14:00",
+      "answer_check": "OK",
+      "gemini_answer": "7.5°",
+      "answer_check_hash": "6447c8ecc322",
+      "answer_checked_at": "2026-12-05 15:27",
+      "audio_review": 6.0,
+      "review_score": 9.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "7.5 degrees",
+          "30 divided by 4"
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Audio review 6.0: 7.5 degrees; 30 divided by 4 -> auto-fix #1 queued",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L1-024",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What is full of holes but still holds water?",
       "answer": "A sponge",
       "reason": "Water sits in its holes.",
@@ -1301,12 +1468,53 @@
       "source": "Classic (tracker #13)",
       "publish_date": "2026-12-17",
       "slot": "2026-12-17 · 09:00",
-      "publish_time": "09:00"
+      "publish_time": "09:00",
+      "answer_check": "OK",
+      "gemini_answer": "A sponge",
+      "answer_check_hash": "8af169af9d4b",
+      "answer_checked_at": "2026-12-05 15:33",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.119
+        ],
+        "puzzle": [
+          3.119,
+          6.31
+        ],
+        "timer": [
+          6.31,
+          15.266
+        ],
+        "reveal": [
+          15.266,
+          21.629
+        ],
+        "outro": [
+          21.629,
+          25.229
+        ],
+        "total": 25.229,
+        "cd_delay": 3.556,
+        "ans_t": 17.255,
+        "puzzle_voice": 2.691,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-024/CM-L1-024.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-024/CM-L1-024.jpg",
+      "review_score": 10.0,
+      "duration_s": 25.2,
+      "audio_script": "Only 62 percent get this right.\nWhat is full of holes but still holds water?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nA sponge! <break time='400ms'/> Water sits in its holes.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L2-024",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "Sally has 3 brothers. Each brother has 2 sisters. How many sisters does Sally have?",
       "answer": "1",
       "reason": "The brothers' 2 sisters are Sally and one more.",
@@ -1316,7 +1524,48 @@
       "publish_date": "2026-12-17",
       "slot": "2026-12-17 · 14:00",
       "publish_time": "14:00",
-      "trap": "2"
+      "trap": "2",
+      "answer_check": "OK",
+      "gemini_answer": "1",
+      "answer_check_hash": "52daa4ed4130",
+      "answer_checked_at": "2026-12-05 15:36",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.335
+        ],
+        "puzzle": [
+          2.335,
+          8.713
+        ],
+        "timer": [
+          8.713,
+          22.669
+        ],
+        "reveal": [
+          22.669,
+          29.999
+        ],
+        "outro": [
+          29.999,
+          33.599
+        ],
+        "total": 33.599,
+        "cd_delay": 3.556,
+        "ans_t": 24.684,
+        "puzzle_voice": 5.878,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-024/CM-L2-024.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-024/CM-L2-024.jpg",
+      "review_score": 10.0,
+      "duration_s": 33.6,
+      "audio_script": "Only 38 percent solve this.\nSally has 3 brothers. Each brother has 2 sisters. How many sisters does Sally have?\nPause the video, and drop your answer in the comments.\nThe answer is...\n1! <break time='400ms'/> The brothers' 2 sisters are Sally and one more.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L3-003",
@@ -1336,12 +1585,29 @@
       "source": "Original",
       "publish_date": "2026-12-16",
       "publish_time": "19:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "OK",
+      "gemini_answer": "500",
+      "answer_check_hash": "19c5ac314bf0",
+      "answer_checked_at": "2026-12-05 15:31",
+      "review_score": 7.0,
+      "fix": {
+        "kind": "video",
+        "score": 7.0,
+        "issues": [
+          "The puzzle is mathematically ambiguous due to the visual representation of the boxes",
+          "The order of operations in the explanation is confusingly phrased",
+          "The visual representation of the boxes in the final equation does not clearly distinguish between individual boxes and the packs mentioned in the prompt"
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Review 7.0: The puzzle is mathematically ambiguous due to the visual representation of the boxes; The order of operations in the explanation is confusingly phrased; The visual representation o -> auto-fix #1 queued",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L1-025",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What has a head and a tail but no body?",
       "answer": "A coin",
       "reason": "Heads on one side, tails on the other.",
@@ -1350,12 +1616,53 @@
       "source": "Classic (tracker #14)",
       "publish_date": "2026-12-18",
       "slot": "2026-12-18 · 09:00",
-      "publish_time": "09:00"
+      "publish_time": "09:00",
+      "answer_check": "OK",
+      "gemini_answer": "A coin",
+      "answer_check_hash": "f875c15de545",
+      "answer_checked_at": "2026-12-05 15:43",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.936
+        ],
+        "puzzle": [
+          2.936,
+          5.709
+        ],
+        "timer": [
+          5.709,
+          14.665
+        ],
+        "reveal": [
+          14.665,
+          21.629
+        ],
+        "outro": [
+          21.629,
+          25.229
+        ],
+        "total": 25.229,
+        "cd_delay": 3.556,
+        "ans_t": 16.654,
+        "puzzle_voice": 2.273,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-025/CM-L1-025.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-025/CM-L1-025.jpg",
+      "review_score": 10.0,
+      "duration_s": 25.2,
+      "audio_script": "Only 67 percent get this right.\nWhat has a head and a tail but no body?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nA coin! <break time='400ms'/> Heads on one side, tails on the other.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L2-025",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "In a race you overtake the person in second place. What place are you in?",
       "answer": "Second",
       "reason": "You take their place, not first.",
@@ -1365,7 +1672,48 @@
       "publish_date": "2026-12-18",
       "slot": "2026-12-18 · 14:00",
       "publish_time": "14:00",
-      "trap": "First"
+      "trap": "First",
+      "answer_check": "OK",
+      "gemini_answer": "Second place",
+      "answer_check_hash": "975c5086ddbb",
+      "answer_checked_at": "2026-12-05 15:46",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          7.616
+        ],
+        "timer": [
+          7.616,
+          21.572
+        ],
+        "reveal": [
+          21.572,
+          27.543
+        ],
+        "outro": [
+          27.543,
+          31.143
+        ],
+        "total": 31.143,
+        "cd_delay": 3.556,
+        "ans_t": 23.587,
+        "puzzle_voice": 4.493,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-025/CM-L2-025.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-025/CM-L2-025.jpg",
+      "review_score": 10.0,
+      "duration_s": 31.1,
+      "audio_script": "Only 42 percent solve this.\nIn a race you overtake the person in second place. What place are you in?\nPause the video, and drop your answer in the comments.\nThe answer is...\nSecond! <break time='400ms'/> You take their place, not first.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L3-004",
@@ -1385,12 +1733,29 @@
       "source": "Original",
       "publish_date": "2026-12-17",
       "publish_time": "19:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "OK",
+      "gemini_answer": "400",
+      "answer_check_hash": "88687d541cc4",
+      "answer_checked_at": "2026-12-05 15:40",
+      "review_score": 6.0,
+      "fix": {
+        "kind": "video",
+        "score": 6.0,
+        "issues": [
+          "The puzzle is ambiguous: the tag's value is not defined, making the '20% off' assumption arbitrary.",
+          "The visual representation of the final equation is confusing because it implies multiplying 5 boxes by a tag, rather than applying a discount to the total.",
+          "The logic relies on an unstated premise that the tag represents a specific percentage, which is not a standard puzzle convention."
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Review 6.0: The puzzle is ambiguous: the tag's value is not defined, making the '20% off' assumption arbitrary.; The visual representation of the final equation is confusing because it implies -> auto-fix #1 queued",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L1-026",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "Forward I am heavy, backward I am not. What am I?",
       "answer": "TON",
       "reason": "Spelled backward it reads NOT.",
@@ -1399,12 +1764,53 @@
       "source": "Classic (tracker #15)",
       "publish_date": "2026-12-19",
       "slot": "2026-12-19 · 09:00",
-      "publish_time": "09:00"
+      "publish_time": "09:00",
+      "answer_check": "OK",
+      "gemini_answer": "Ton",
+      "answer_check_hash": "c22c06ded1d2",
+      "answer_checked_at": "2026-12-05 15:53",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.171
+        ],
+        "puzzle": [
+          3.171,
+          7.616
+        ],
+        "timer": [
+          7.616,
+          16.572
+        ],
+        "reveal": [
+          16.572,
+          23.353
+        ],
+        "outro": [
+          23.353,
+          26.953
+        ],
+        "total": 26.953,
+        "cd_delay": 3.556,
+        "ans_t": 18.561,
+        "puzzle_voice": 3.944,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-026/CM-L1-026.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-026/CM-L1-026.jpg",
+      "review_score": 10.0,
+      "duration_s": 27.0,
+      "audio_script": "Only 71 percent get this right.\nForward I am heavy, backward I am not. What am I?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nTON! <break time='400ms'/> Spelled backward it reads NOT.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L2-026",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "Divide 30 by half and add 10. What do you get?",
       "answer": "70",
       "reason": "Dividing by half doubles it: 60 + 10.",
@@ -1414,7 +1820,48 @@
       "publish_date": "2026-12-19",
       "slot": "2026-12-19 · 14:00",
       "publish_time": "14:00",
-      "trap": "25"
+      "trap": "25",
+      "answer_check": "OK",
+      "gemini_answer": "70",
+      "answer_check_hash": "d145ec56abc0",
+      "answer_checked_at": "2026-12-05 15:56",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.858
+        ],
+        "puzzle": [
+          2.858,
+          6.937
+        ],
+        "timer": [
+          6.937,
+          20.893
+        ],
+        "reveal": [
+          20.893,
+          28.641
+        ],
+        "outro": [
+          28.641,
+          32.241
+        ],
+        "total": 32.241,
+        "cd_delay": 3.556,
+        "ans_t": 22.908,
+        "puzzle_voice": 3.579,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-026/CM-L2-026.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-026/CM-L2-026.jpg",
+      "review_score": 9.0,
+      "duration_s": 32.2,
+      "audio_script": "Only 46 percent solve this.\nDivide 30 by half and add 10. What do you get?\nPause the video, and drop your answer in the comments.\nThe answer is...\n70! <break time='400ms'/> Dividing by half doubles it: 60 plus 10.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L3-005",
@@ -1434,7 +1881,25 @@
       "source": "Original",
       "publish_date": "2026-12-18",
       "publish_time": "19:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "OK",
+      "gemini_answer": "360",
+      "answer_check_hash": "f7a023a0a415",
+      "answer_checked_at": "2026-12-05 15:50",
+      "review_score": 6.0,
+      "fix": {
+        "kind": "video",
+        "score": 6.0,
+        "issues": [
+          "The puzzle logic is ambiguous: the visual shows 3 trucks, but the math assumes 3 trucks without explicitly defining the truck value in the second equation.",
+          "The second equation (Truck x Pump = 120) is mathematically unsolvable without knowing the value of the truck, making the puzzle confusing for the viewer.",
+          "The jump from '3 fill-ups = 90' to 'one truck uses 4 a week' is a massive leap in logic not supported by the provided visual information.",
+          "The puzzle relies on assumptions not present in the visual, which can frustrate the audience."
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Review 6.0: The puzzle logic is ambiguous: the visual shows 3 trucks, but the math assumes 3 trucks without explicitly defining the truck value in the second equation.; The second equation (Tr -> auto-fix #1 queued",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L1-001",
@@ -1481,7 +1946,24 @@
       "source": "Original",
       "publish_date": "2026-12-19",
       "publish_time": "19:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "OK",
+      "gemini_answer": "330",
+      "answer_check_hash": "1e4e3d61550a",
+      "answer_checked_at": "2026-12-05 16:00",
+      "review_score": 6.0,
+      "fix": {
+        "kind": "video",
+        "score": 6.0,
+        "issues": [
+          "The puzzle is ambiguous: the alarm clock icon in the final line has a different time (3 o'clock) than the one in the third equation (which is not explicitly defined as a number), leading to potential confusion.",
+          "The visual representation of the alarm clock in the third equation is unclear; it is not immediately obvious that it represents the number 3.",
+          "The logic relies on visual counting of elements (like clock hands) which is a common but often frustrating trope for general audiences if not clearly indicated."
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Review 6.0: The puzzle is ambiguous: the alarm clock icon in the final line has a different time (3 o'clock) than the one in the third equation (which is not explicitly defined as a number), l -> auto-fix #1 queued",
+      "last_built": "2026-12-05 15:06"
     },
     {
       "id": "CM-L1-002",
