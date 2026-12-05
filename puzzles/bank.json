@@ -1508,11 +1508,20 @@
       "answer_check_hash": "927a27851283",
       "answer_checked_at": "2026-12-05 15:27",
       "audio_review": 6.0,
-      "review_score": 4.0,
-      "fix_attempts": 0,
-      "note": "",
-      "last_built": "2026-12-05 20:45",
-      "plain_reveal": true
+      "review_score": 6.0,
+      "fix_attempts": 1,
+      "note": "Review 6.0: The answer is mathematically incorrect; at 3:15, the angle is 7.5 degrees, but the explanation is confusingly phrased and the visual representation of the clock is missing.; The ti -> auto-fix #1 queued",
+      "last_built": "2026-12-05 23:07",
+      "plain_reveal": true,
+      "fix": {
+        "kind": "video",
+        "score": 6.0,
+        "issues": [
+          "The answer is mathematically incorrect; at 3:15, the angle is 7.5 degrees, but the explanation is confusingly phrased and the visual representation of the clock is missing.",
+          "The timer frame shows a large '7' which is misleading as it does not represent the answer (7.5 degrees) and lacks units.",
+          "The puzzle relies on a visual concept (clock hands) but fails to provide a visual aid, making it difficult for viewers to visualize the geometry."
+        ]
+      }
     },
     {
       "id": "CM-L1-024",
@@ -1979,7 +1988,7 @@
       "id": "CM-L1-002",
       "level": 1,
       "slot": "2026-12-21 · 09:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "Which is the odd one out? 16, 25, 36, 45, 49",
       "answer": "45",
       "reason": "All the others are perfect squares: 4², 5², 6², 7².",
@@ -1996,7 +2005,44 @@
         "🔍"
       ],
       "trap": "16",
-      "answer_emoji": "🚫"
+      "answer_emoji": "🚫",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.041
+        ],
+        "puzzle": [
+          3.041,
+          10.071
+        ],
+        "timer": [
+          10.071,
+          19.028
+        ],
+        "reveal": [
+          19.028,
+          30.302
+        ],
+        "outro": [
+          30.302,
+          33.902
+        ],
+        "total": 33.902,
+        "cd_delay": 3.556,
+        "ans_t": 21.017,
+        "puzzle_voice": 6.531,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-002/CM-L1-002.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-002/CM-L1-002.jpg",
+      "review_score": 10.0,
+      "duration_s": 33.9,
+      "audio_script": "Only 58 percent get this right.\nWhich is the odd one out? 16, 25, 36, 45, 49\nPause the video, and drop your answer in the comments.\nAnd the answer...\n45! <break time='400ms'/> All the others are perfect squares: 4 squared, 5 squared, 6 squared, 7 squared.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 23:07"
     },
     {
       "id": "CM-L2-028",
@@ -2084,14 +2130,25 @@
       "gemini_answer": "60.5",
       "answer_check_hash": "535e18e98397",
       "answer_checked_at": "2026-12-05 20:32",
-      "note": "",
-      "answer_check_note": "Gemini batch said 60.5; answer verified by Claude 5 Dec"
+      "note": "Audio review 6.0: 'a 110' instead of '110' -> auto-fix #1 queued",
+      "answer_check_note": "Gemini batch said 60.5; answer verified by Claude 5 Dec",
+      "audio_review": 6.0,
+      "review_score": 9.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "'a 110' instead of '110'"
+        ]
+      },
+      "fix_attempts": 1,
+      "last_built": "2026-12-05 23:07"
     },
     {
       "id": "CM-L1-003",
       "level": 1,
       "slot": "2026-12-22 · 09:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "Which word goes before all three? BALL · FIGHTER · WORKS",
       "answer": "FIRE",
       "reason": "Fireball, firefighter, fireworks.",
@@ -2109,7 +2166,44 @@
         "🏗️"
       ],
       "trap": "WATER",
-      "answer_emoji": "🔥"
+      "answer_emoji": "🔥",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.119
+        ],
+        "puzzle": [
+          3.119,
+          9.967
+        ],
+        "timer": [
+          9.967,
+          18.923
+        ],
+        "reveal": [
+          18.923,
+          26.227
+        ],
+        "outro": [
+          26.227,
+          29.827
+        ],
+        "total": 29.827,
+        "cd_delay": 3.556,
+        "ans_t": 20.912,
+        "puzzle_voice": 6.348,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-003/CM-L1-003.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-003/CM-L1-003.jpg",
+      "review_score": 9.0,
+      "duration_s": 29.8,
+      "audio_script": "Only 62 percent get this right.\nWhich word goes before all three? BALL · FIGHTER · WORKS\nPause the video, and drop your answer in the comments.\nAnd the answer...\nFIRE! <break time='400ms'/> Fireball, firefighter, fireworks.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 23:07"
     },
     {
       "id": "CM-L2-029",
@@ -2197,8 +2291,20 @@
       "gemini_answer": "202.5",
       "answer_check_hash": "9a783aa74d6f",
       "answer_checked_at": "2026-12-05 20:32",
-      "note": "",
-      "answer_check_note": "Gemini batch said 202.5; answer verified by Claude 5 Dec"
+      "note": "Review 7.0: The puzzle logic is ambiguous; the 'drop' value is not explicitly defined, forcing the viewer to reverse-engineer the math.; The visual representation of the 'drop' icon is inconsi -> auto-fix #1 queued",
+      "answer_check_note": "Gemini batch said 202.5; answer verified by Claude 5 Dec",
+      "review_score": 7.0,
+      "fix": {
+        "kind": "video",
+        "score": 7.0,
+        "issues": [
+          "The puzzle logic is ambiguous; the 'drop' value is not explicitly defined, forcing the viewer to reverse-engineer the math.",
+          "The visual representation of the 'drop' icon is inconsistent with the mathematical operation (multiplication by 0.9).",
+          "The explanation in the reveal is slightly rushed and could be clearer for a general audience."
+        ]
+      },
+      "fix_attempts": 1,
+      "last_built": "2026-12-05 23:07"
     },
     {
       "id": "CM-L1-004",
@@ -2246,7 +2352,19 @@
         "🎭"
       ],
       "trap": "Both are knaves",
-      "answer_emoji": "🤥"
+      "answer_emoji": "🤥",
+      "audio_review": 6.0,
+      "review_score": 8.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "The script says 'knaves' but the audio says 'naves'"
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Audio review 6.0: The script says 'knaves' but the audio says 'naves' -> auto-fix #1 queued",
+      "last_built": "2026-12-05 23:07"
     },
     {
       "id": "CM-L3-009",
@@ -2272,8 +2390,19 @@
       "answer_check_hash": "b2a2d17b2068",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "2120",
-      "note": "",
-      "answer_check_note": "Gemini batch said 1120; answer verified by Claude 5 Dec"
+      "note": "Audio review 6.0: The speaker says 'totals way 500 dollars' instead of 'totals 1,500 dollars'. -> auto-fix #1 queued",
+      "answer_check_note": "Gemini batch said 1120; answer verified by Claude 5 Dec",
+      "audio_review": 6.0,
+      "review_score": 8.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "The speaker says 'totals way 500 dollars' instead of 'totals 1,500 dollars'."
+        ]
+      },
+      "fix_attempts": 1,
+      "last_built": "2026-12-05 23:07"
     },
     {
       "id": "CM-L1-005",
@@ -2322,13 +2451,27 @@
         "⚖️"
       ],
       "trap": "3 weighings",
-      "answer_emoji": "⚖️"
+      "answer_emoji": "⚖️",
+      "review_score": 6.0,
+      "fix": {
+        "kind": "video",
+        "score": 6.0,
+        "issues": [
+          "The solution provided is mathematically incorrect for 8 balls; 2 weighings can only identify the heavy ball among 3 balls (3^2=9, but you need to isolate one from the group).",
+          "The logic 'weigh 3 versus 3. If not, take the heavy 3 and weigh 1 versus 1' fails to account for the case where the heavy ball is in the remaining 2 balls if the first weighing is uneven.",
+          "The explanation is confusing and does not clearly guide the viewer through the logic of the puzzle.",
+          "The text layout is clean and readable, but the core puzzle content is misleading."
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Review 6.0: The solution provided is mathematically incorrect for 8 balls; 2 weighings can only identify the heavy ball among 3 balls (3^2=9, but you need to isolate one from the group).; The  -> auto-fix #1 queued",
+      "last_built": "2026-12-05 23:07"
     },
     {
       "id": "CM-L2-001",
       "level": 2,
       "slot": "2026-12-22 · 14:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "Three friends; one ate the last samosa. Asha: \"Bilal ate it.\" Bilal: \"I didn't.\" Chen: \"I didn't.\" Only one of them is telling the truth. Who ate it?",
       "answer": "Chen",
       "reason": "If Chen ate it, only Bilal's statement is true. Any other culprit makes two statements true.",
@@ -2347,7 +2490,43 @@
       "trap": "Asha",
       "answer_emoji": "👦",
       "note": "",
-      "answer_check_note": "Gemini batch said Bilal; answer verified by Claude 5 Dec"
+      "answer_check_note": "Gemini batch said Bilal; answer verified by Claude 5 Dec",
+      "fix": null,
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          16.341
+        ],
+        "timer": [
+          16.341,
+          30.297
+        ],
+        "reveal": [
+          30.297,
+          40.552
+        ],
+        "outro": [
+          40.552,
+          44.152
+        ],
+        "total": 44.152,
+        "cd_delay": 3.556,
+        "ans_t": 32.312,
+        "puzzle_voice": 13.218,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-001/CM-L2-001.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-001/CM-L2-001.jpg",
+      "review_score": 9.0,
+      "duration_s": 44.2,
+      "audio_script": "Only 31 percent solve this.\nThree friends; one ate the last samosa. Asha: \"Bilal ate it.\" Bilal: \"I didn't.\" Chen: \"I didn't.\" Only one of them is telling the truth. Who ate it?\nPause the video, and drop your answer in the comments.\nThe answer is...\nChen! <break time='400ms'/> If Chen ate it, only Bilal's statement is true. Any other culprit makes two statements true.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 23:07"
     },
     {
       "id": "CM-L1-006",
@@ -2395,7 +2574,19 @@
         "🕛"
       ],
       "trap": "12",
-      "answer_emoji": "🕚"
+      "answer_emoji": "🕚",
+      "audio_review": 6.0,
+      "review_score": 10.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "The speaker says '11-deen' instead of '11:00', '1-ar' instead of '1:00', and '12-yar' instead of '12:00'."
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Audio review 6.0: The speaker says '11-deen' instead of '11:00', '1-ar' instead of '1:00', and '12-yar' instead of '12:00'. -> auto-fix #1 queued",
+      "last_built": "2026-12-05 23:07"
     },
     {
       "id": "CM-L2-005",
