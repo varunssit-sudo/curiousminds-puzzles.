@@ -85,7 +85,7 @@ def update(bank, today):
                   "Say \"review the new puzzles\" in a Claude chat (or let the scheduled review do it).", ""]
     if social:
         lines += ["", "### Instagram / Facebook posts that failed", "",
-                  "Skipped and tried again at the next posting run (hourly) (a reel that missed its day is retried from 09:00 "
+                  "Skipped and tried again at the next posting run (every 30 minutes) (a reel that missed its day is retried from 09:00 "
                   "the next day). After 5 failed tries it stops and needs a look, e.g. at the Make scenario.", ""]
         for p in social:
             for key, what in (("social_error", "Reel"), ("image_error", "Poster")):

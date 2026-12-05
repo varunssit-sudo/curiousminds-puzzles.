@@ -2,10 +2,10 @@ name: Post to Instagram and Facebook
 
 on:
   schedule:
-    # Hourly at :07 (off the hour; hourly keeps a private repo inside its 2,000 free minutes): posts reels
-    # whose slot has come and the noon poster, retries failed posts, and runs the watchdog that starts any
-    # build, upload or archive run that was missed.
-    - cron: "7 * * * *"
+    # Every 30 minutes, off the hour (the repo is public, so Actions minutes are free): posts reels whose
+    # slot has come and the noon poster, retries failed posts, and runs the watchdog that starts any build,
+    # upload or archive run that was missed.
+    - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
       only:
