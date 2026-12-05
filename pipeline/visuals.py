@@ -166,6 +166,13 @@ def visual_plan(p, use_gemini=True):
             plan["answer_emoji"] = plan["answer_emoji"] or (ae if isinstance(ae, str) and 0 < len(ae) <= 8 else None)
         except Exception:
             pass
+    # a keycap digit only for single-digit answers: "5" on the card for an answer of 500 misleads
+    keycaps = set("0123456789#*")
+    ae = plan.get("answer_emoji") or ""
+    if ae and ae[0] in keycaps:
+        nums = re.findall(r"\d[\d,.]*", p["answer"])
+        if not (len(nums) == 1 and nums[0].isdigit() and len(nums[0]) == 1 and len(ae.replace("\ufe0f", "").replace("\u20e3", "")) == 1):
+            plan["answer_emoji"] = "🎯"
     if not plan["answer_emoji"]:
         a = p["answer"].lower()
         plan["answer_emoji"] = "💵" if "$" in a or "cent" in a else ("🔢" if re.search(r"\d", a) else "💡")

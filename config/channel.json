@@ -58,9 +58,22 @@
   "post_time_dubai": "19:00"
  },
  "schedule": {
-  "_about": "Days 1-21: 3 Reels a day (09:00, 14:00, 19:00 Dubai), then 1 a day at 19:00. One image post a day from 12:00 teasing the 19:00 puzzle. Builds render up to max_renders_per_run reels due within render_ahead_days.",
+  "_about": "Days 1-21: 3 Reels a day (09:00, 14:00, 19:00 Dubai), then 1 a day at 19:00. One image post a day from 12:00 teasing the 19:00 puzzle. Builds render up to max_renders_per_run reels due within render_ahead_days. build_plan decides how many reels each scheduled build makes.",
   "image_post_time": "12:00",
   "render_ahead_days": 14,
-  "max_renders_per_run": 10
+  "max_renders_per_run": 10,
+  "build_plan": [
+   {
+    "until": "2026-12-12",
+    "per_run": 10,
+    "ahead_days": 400,
+    "_about": "Stock-up week (Varun, 5 Dec): every scheduled build makes 10 reels + posters, however far ahead"
+   },
+   {
+    "per_day": 1,
+    "ahead_days": 400,
+    "_about": "From 13 Dec: 1 reel + poster a day (the first scheduled build of the day)"
+   }
+  ]
  }
 }

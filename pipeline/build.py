@@ -268,6 +268,24 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
             "duration_s": round(total, 1), "audio_script": "\n".join(t for t, _ in lines.values())}
 
 
+def build_allowance(cfg, bank):
+    """How many reels this scheduled run may build, and how far ahead (config: schedule.build_plan).
+    Phase 1 (until a date): a fixed number per run, any distance ahead (stock up the repository).
+    Phase 2: a number per DAY; runs on the same day share it (so 1 a day = the first run of the day)."""
+    sch = cfg.get("schedule", {})
+    today = dt.datetime.now(DUBAI).date().isoformat()
+    for phase in sch.get("build_plan", []):
+        if phase.get("until") and today > phase["until"]:
+            continue
+        ahead = phase.get("ahead_days", sch.get("render_ahead_days", 14))
+        if "per_run" in phase:
+            return phase["per_run"], ahead
+        built_today = sum(1 for p in bank["puzzles"] if str(p.get("last_built", "")).startswith(today)
+                          and p.get("status") in ("Rendered", "Uploaded"))
+        return max(0, phase.get("per_day", 1) - built_today), ahead
+    return sch.get("max_renders_per_run", 10), sch.get("render_ahead_days", 14)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only")
@@ -278,7 +296,7 @@ def main():
     bank = load_bank()
     report = []
     log = lambda s: (print(s), report.append(s))  # noqa: E731
-    max_runs = cfg.get("schedule", {}).get("max_renders_per_run", 10)
+    max_runs, ahead_days = build_allowance(cfg, bank)
     done = 0
     # first due, first built: the queue follows the publish schedule (date, then time), so the reels that go out
     # soonest are always rendered first and nothing later in the calendar jumps ahead of them
@@ -291,7 +309,7 @@ def main():
             continue
         if not a.only and p["status"] != "Ready to build":
             continue
-        ahead = cfg.get("schedule", {}).get("render_ahead_days", 14)
+        ahead = ahead_days
         horizon = (dt.datetime.now(DUBAI).date() + dt.timedelta(days=ahead)).isoformat()
         if not a.only and p.get("publish_date", "9999") > horizon:
             continue                              # only build what is due soon (YouTube's daily upload limit)
@@ -301,6 +319,10 @@ def main():
             result = build_one(p, n, cfg, test=a.test or a.preview, log=log, preview=a.preview)
         except Exception as e:
             traceback.print_exc()
+            if "quota" in str(e).lower() or "credits" in str(e).lower():
+                log(f"  STOPPED: the voice service is out of credits ({str(e)[:120]}); the rest wait for the next run")
+                p["note"] = "Waiting: ElevenLabs credits used up"
+                break
             result = {"status": "Failed", "note": f"{type(e).__name__}: {e}"[:200]}
             log(f"  FAILED: {result['note']}")
         if a.test or a.preview:

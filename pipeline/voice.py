@@ -127,6 +127,18 @@ def spoken_money(text):
         w = f"{words(whole)} dollar{'s' if int(whole) != 1 else ''}"
         return f"{w} and {words(c)} cent{'s' if c != 1 else ''}" if c else w
 
+    scale = {"k": "thousand", "m": "million", "b": "billion", "bn": "billion"}
+
+    def rep_scaled(m):                            # $1M -> one million dollars, $2.5K -> two point five thousand dollars
+        num, unit = m.group(1).replace(",", ""), scale[m.group(2).lower()]
+        if "." in num:
+            a, b = num.split(".", 1)
+            spoken = f"{words(a or '0')} point {' '.join(words(d) for d in b)}"
+        else:
+            spoken = words(num)
+        return f"{spoken} {unit} dollars"
+
+    text = re.sub(r"\$(\d[\d,]*(?:\.\d+)?)\s*(bn|[kKmMbB])\b", rep_scaled, text)
     return re.sub(r"\$(\d[\d,]*|)(?:\.(\d{2}))?", rep, text)
 
 
