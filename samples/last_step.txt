@@ -1,44 +1,19 @@
-step: build | puzzles: CM-L3-017, CM-L1-020, CM-L2-020, CM-L3-018, CM-L1-021
-CM-L3-017 (level 3)
-  answer check: OK (Gemini: $16,666.67)
-  visuals: 📊 💰 📉 | answer 💰 | title THE REMAINING SLICE
-  picture review (silent draft, before voicing): 9.0/10 ["The math logic is sound, but the phrasing 'What does each of the other 12 get on average?' implies an equal distribution which is a mathematical assumption rather than a business certainty.", "The voiceover says 'one dollarM' instead of 'one million dollars', which is a minor audio error."]
-  voice: hook 2.1s, puzzle 7.8s, prompt 3.1s, reveal_intro 1.5s, reveal 7.5s, outro 2.4s
-  render: 43.7s -> CM-L3-017.mp4
-  image post: CM-L3-017.jpg
-  audio review: 6.0/10 ['one dollarM spend']
-CM-L1-020 (level 1)
-  answer check: OK (Gemini: A comb)
-  visuals: 💇 🧴 | answer 🪮 | title MANY TEETH, NO BITE
-  picture review (silent draft, before voicing): 9.0/10 ['The emoji choice (person with scissors and lotion bottle) is confusing and does not relate to the riddle answer.', 'The timer is slightly small compared to the text, but still readable.']
-  voice: hook 2.6s, puzzle 2.5s, prompt 3.1s, reveal_intro 1.5s, reveal 2.9s, outro 1.7s
-  render: 24.3s -> CM-L1-020.mp4
-  image post: CM-L1-020.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-020/CM-L1-020.mp4
-CM-L2-020 (level 2)
-  answer check: OK (Gemini: 4 litres)
-  visuals: 🫙 💧 | answer 💧 | title THE PERFECT MEASURE
-  picture review (silent draft, before voicing): 9.0/10 ['The explanation text is slightly dense and could be broken into smaller steps for better readability.', "The '4 left' phrasing in the reveal is slightly informal compared to the rest of the professional layout."]
-  voice: hook 2.3s, puzzle 4.8s, prompt 3.1s, reveal_intro 1.5s, reveal 14.3s, outro 2.4s
-  render: 42.7s -> CM-L2-020.mp4
-  image post: CM-L2-020.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-020/CM-L2-020.mp4
-CM-L3-018 (level 3)
-  answer check: OK (Gemini: 500)
-  visuals: 📈 💰 ⚖️ | answer 5️⃣ | title THE BREAKEVEN POINT
-  picture review (silent draft, before voicing): 8.0/10 ["The reveal frame contains a confusing '5' graphic that is not explained and contradicts the correct answer of 500.", "The audio script says '500!' but the visual shows '500' and a separate '5' box, which is visually distracting and potentially misleading."]
-  voice: hook 2.3s, puzzle 9.2s, prompt 3.1s, reveal_intro 1.5s, reveal 6.7s, outro 1.7s
-  render: 44.5s -> CM-L3-018.mp4
-  image post: CM-L3-018.jpg
-  audio review: 6.0/10 ["The speaker says '500' instead of '500!'"]
-CM-L1-021 (level 1)
-  answer check: OK (Gemini: Age)
-  visuals: 🎈 ☁️ | answer 🎂 | title ALWAYS CLIMBING HIGHER
-  picture review (silent draft, before voicing): 9.0/10 ["The hook text 'Always climbing higher' is slightly disconnected from the riddle 'What goes up but never comes down?'", 'The visual of the balloon and cloud in the riddle frame might distract or lead viewers toward incorrect physical answers.']
-  voice: hook 2.8s, puzzle 2.3s, prompt 3.1s, reveal_intro 1.5s, reveal 3.5s, outro 2.4s
-  render: 24.9s -> CM-L1-021.mp4
-  image post: CM-L1-021.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-021/CM-L1-021.mp4
+step: polish | puzzles: CM-L1-012, CM-L2-012, CM-L3-010, CM-L1-013, CM-L2-013, CM-L3-011, CM-L3-012, CM-L1-015, CM-L2-015, CM-L3-013, CM-L1-016, CM-L2-016, CM-L3-014, CM-L2-017, CM-L3-015, CM-L2-018, CM-L3-016, CM-L2-019
+CM-L1-012: added the loop ending, 27.0s, first vs last frame 0.34/255
+CM-L2-012: added the loop ending, 42.7s, first vs last frame 0.32/255
+CM-L3-010: added the loop ending, 41.6s, first vs last frame 0.33/255
+CM-L1-013: added the loop ending, 26.4s, first vs last frame 0.33/255
+CM-L2-013: replaced the overlapping blend, 41.1s, first vs last frame 0.68/255
+CM-L3-011: added the loop ending, 42.2s, first vs last frame 0.29/255
+CM-L3-012: added the loop ending, 51.3s, first vs last frame 0.29/255
+CM-L1-015: added the loop ending, 29.6s, first vs last frame 0.34/255
+CM-L2-015: replaced the overlapping blend, 45.2s, first vs last frame 0.7/255
+CM-L3-013: added the loop ending, 55.4s, first vs last frame 0.31/255
+CM-L1-016: added the loop ending, 30.0s, first vs last frame 0.34/255
+CM-L2-016: added the loop ending, 45.3s, first vs last frame 0.34/255
+CM-L3-014: added the loop ending, 50.9s, first vs last frame 0.33/255
+CM-L2-017: replaced the overlapping blend, 34.6s, first vs last frame 0.82/255
+CM-L3-015: added the loop ending, 41.8s, first vs last frame 0.3/255
+CM-L2-018: added the loop ending, 37.1s, first vs last frame 0.3/255
+CM-L3-016: added the loop ending, 44.4s, first vs last frame 0.29/255
+CM-L2-019: replaced the overlapping blend, 33.9s, first vs last frame 0.72/255

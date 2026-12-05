@@ -28,7 +28,8 @@
       "duration_s": 26.5,
       "audio_script": "Only 54 percent get this right.\nWhat has keys but can't open a single lock?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA piano! <break time='400ms'/> Its keys make music, not open doors.\nFollow for tomorrow's puzzle.",
       "last_built": "2026-12-04 23:41",
-      "social_posted": "2026-12-05 10:00 (09:00 slot, posted late)"
+      "social_posted": "2026-12-05 10:00 (09:00 slot, posted late)",
+      "loop_polished": true
     },
     {
       "id": "CM-L2-012",
@@ -50,7 +51,8 @@
       "audio_script": "Only 31 percent solve this.\nA bat and a ball cost one dollar and ten cents. The bat costs one dollar more than the ball. How much is the ball?\nPause the video, and drop your answer in the comments.\nAnd the answer...\n5 cents! <break time='400ms'/> Ball 5 cents plus bat one dollar and five cents equals one dollar and ten cents. Not 10 cents!\nGot it right? Follow for tomorrow's puzzle.",
       "last_built": "2026-12-05 00:08",
       "audio_review": 6.0,
-      "trap": "10 cents"
+      "trap": "10 cents",
+      "loop_polished": true
     },
     {
       "id": "CM-L3-010",
@@ -71,7 +73,8 @@
       "duration_s": 41.1,
       "audio_script": "Only 2 percent can crack this.\nA price goes up 20 percent, then down 20 percent. Net change?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nDown 4 percent! <break time='400ms'/> one hundred dollars to one hundred twenty dollars to ninety-six dollars.\nFollow for tomorrow's puzzle.",
       "last_built": "2026-12-04 23:46",
-      "trap": "No change"
+      "trap": "No change",
+      "loop_polished": true
     },
     {
       "id": "CM-L1-013",
@@ -91,7 +94,8 @@
       "review_score": 9.0,
       "duration_s": 25.9,
       "audio_script": "Only 58 percent get this right.\nWhat gets wetter the more it dries?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA towel! <break time='400ms'/> It dries you and soaks up the water.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-04 23:47"
+      "last_built": "2026-12-04 23:47",
+      "loop_polished": true
     },
     {
       "id": "CM-L2-013",
@@ -151,7 +155,8 @@
         "template": 2
       },
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-013/CM-L2-013.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-013/CM-L2-013.jpg"
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-013/CM-L2-013.jpg",
+      "loop_polished": true
     },
     {
       "id": "CM-L3-011",
@@ -173,7 +178,8 @@
       "audio_script": "Only 3 percent can crack this.\nYou buy a horse for seventy dollars sell for eighty dollars buy back for ninety dollars sell for one hundred dollars. Profit?\nPause the video, and drop your answer in the comments.\nHere's the answer.\ntwenty dollars! <break time='400ms'/> +ten dollars on each trade.\nGot it right? Follow for tomorrow's puzzle.",
       "last_built": "2026-12-05 00:13",
       "audio_review": 6.0,
-      "trap": "$10"
+      "trap": "$10",
+      "loop_polished": true
     },
     {
       "id": "CM-L1-014",
@@ -277,7 +283,8 @@
       "duration_s": 50.8,
       "audio_script": "Only 4 percent can crack this.\nA customer buys seventy dollars shoes with a fake one hundred dollars. The owner breaks it at a neighbour's shop and gives thirty dollars change. The neighbour returns the fake and is repaid one hundred dollars. Shop's loss?\nPause the video, and drop your answer in the comments.\nHere's the answer.\none hundred dollars! <break time='400ms'/> seventy dollars of shoes plus thirty dollars change; the neighbour is even.\nFollow for tomorrow's puzzle.",
       "last_built": "2026-12-04 23:57",
-      "trap": "$170"
+      "trap": "$170",
+      "loop_polished": true
     },
     {
       "id": "CM-L1-015",
@@ -298,7 +305,8 @@
       "duration_s": 29.1,
       "audio_script": "Only 67 percent get this right.\nI speak without a mouth and hear without ears. I come alive with the wind. What am I?\nPause the video, and drop your answer in the comments.\nThe answer is...\nAn echo! <break time='400ms'/> A sound bouncing back to you.\nGot it right? Follow for tomorrow's puzzle.",
       "last_built": "2026-12-05 00:16",
-      "audio_review": 6.0
+      "audio_review": 6.0,
+      "loop_polished": true
     },
     {
       "id": "CM-L2-015",
@@ -355,7 +363,8 @@
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-015/CM-L2-015.jpg",
       "review_score": 9.0,
       "duration_s": 45.2,
-      "audio_script": "Only 42 percent solve this.\nTwo doors, two guards. One always lies, one always tells the truth. One question to find the safe door?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: Ask: Which door would the other guard say is safe? Then take the other door. <break time='800ms'/> The liar and the truth-teller both end up pointing to the unsafe door, so the opposite door is safe.\nFollow for tomorrow's puzzle."
+      "audio_script": "Only 42 percent solve this.\nTwo doors, two guards. One always lies, one always tells the truth. One question to find the safe door?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: Ask: Which door would the other guard say is safe? Then take the other door. <break time='800ms'/> The liar and the truth-teller both end up pointing to the unsafe door, so the opposite door is safe.\nFollow for tomorrow's puzzle.",
+      "loop_polished": true
     },
     {
       "id": "CM-L3-013",
@@ -375,7 +384,8 @@
       "review_score": 9.0,
       "duration_s": 54.9,
       "audio_script": "Only 6 percent can crack this.\n3 guests pay thirty dollars for a room. It's really twenty-five dollars so the bellboy returns three dollars and keeps two dollars. They paid twenty-seven dollars plus his two dollars equals twenty-nine dollars. Where's the missing dollar?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nThere is none! <break time='400ms'/> The twenty-seven dollars already includes the bellboy's two dollars. 25 plus 2 plus 3 equals 30.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 00:21"
+      "last_built": "2026-12-05 00:21",
+      "loop_polished": true
     },
     {
       "id": "CM-L1-016",
@@ -395,7 +405,8 @@
       "review_score": 9.0,
       "duration_s": 29.4,
       "audio_script": "Only 71 percent get this right.\nWhat comes once in a minute, twice in a moment, and never in a thousand years?\nPause the video, and drop your answer in the comments.\nThe answer is...\nThe letter M! <break time='400ms'/> Count the M's in each phrase.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 00:24"
+      "last_built": "2026-12-05 00:24",
+      "loop_polished": true
     },
     {
       "id": "CM-L2-016",
@@ -416,7 +427,8 @@
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-016/CM-L2-016.jpg",
       "review_score": 8.0,
       "duration_s": 44.8,
-      "audio_script": "Only 46 percent solve this.\nA farmer must cross a river with a wolf, a goat and a cabbage. The boat holds him plus one. How?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nTake the goat over, come back, take the wolf over, bring the goat back, take the cabbage over, come back, then take the goat.! <break time='400ms'/> The goat is never left alone with the wolf or the cabbage: seven crossings.\nGot it right? Follow for tomorrow's puzzle."
+      "audio_script": "Only 46 percent solve this.\nA farmer must cross a river with a wolf, a goat and a cabbage. The boat holds him plus one. How?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nTake the goat over, come back, take the wolf over, bring the goat back, take the cabbage over, come back, then take the goat.! <break time='400ms'/> The goat is never left alone with the wolf or the cabbage: seven crossings.\nGot it right? Follow for tomorrow's puzzle.",
+      "loop_polished": true
     },
     {
       "id": "CM-L3-014",
@@ -437,7 +449,8 @@
       "duration_s": 50.4,
       "audio_script": "Only 7 percent can crack this.\nSupplier A: ten dollars a unit, free shipping. Supplier B: nine dollars a unit plus one hundred fifty dollars shipping per order. Who wins for 100 units?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nA (one thousand dollars versus one thousand fifty dollars)! <break time='400ms'/> Break-even is 150 units; above that B is cheaper.\nFollow for tomorrow's puzzle.",
       "last_built": "2026-12-05 00:29",
-      "trap": "Supplier B"
+      "trap": "Supplier B",
+      "loop_polished": true
     },
     {
       "id": "CM-L1-017",
@@ -555,7 +568,8 @@
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-017/CM-L2-017.jpg",
       "review_score": 10.0,
       "duration_s": 34.6,
-      "audio_script": "Only 31 percent solve this.\nA farmer has 17 sheep. All but 9 run away. How many are left?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: 9. <break time='800ms'/> All but 9 means 9 stay.\nFollow for tomorrow's puzzle."
+      "audio_script": "Only 31 percent solve this.\nA farmer has 17 sheep. All but 9 run away. How many are left?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: 9. <break time='800ms'/> All but 9 means 9 stay.\nFollow for tomorrow's puzzle.",
+      "loop_polished": true
     },
     {
       "id": "CM-L3-015",
@@ -576,7 +590,8 @@
       "duration_s": 41.3,
       "audio_script": "Only 2 percent can crack this.\nIs 10 percent off then another 10 percent off the same as 20 percent off?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nNo, it's 19 percent! <break time='400ms'/> one hundred dollars to ninety dollars to eighty-one dollars.\nGot it right? Follow for tomorrow's puzzle.",
       "last_built": "2026-12-05 00:52",
-      "trap": "Yes, 20%"
+      "trap": "Yes, 20%",
+      "loop_polished": true
     },
     {
       "id": "CM-L1-018",
@@ -658,7 +673,8 @@
       "duration_s": 36.6,
       "audio_script": "Only 34 percent solve this.\n5 machines make 5 widgets in 5 minutes. How long do 100 machines take to make 100 widgets?\nPause the video, and drop your answer in the comments.\nAnd the answer...\n5 minutes! <break time='400ms'/> Each machine makes one widget in 5 minutes.\nGot it right? Follow for tomorrow's puzzle.",
       "last_built": "2026-12-05 00:56",
-      "trap": "100 minutes"
+      "trap": "100 minutes",
+      "loop_polished": true
     },
     {
       "id": "CM-L3-016",
@@ -678,7 +694,8 @@
       "review_score": 9.0,
       "duration_s": 43.8,
       "audio_script": "Only 3 percent can crack this.\nA supplier offers 2 percent off if you pay in 10 days instead of 30. Your cash earns 10 percent a year. Take it?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nYes! <break time='400ms'/> 2 percent for 20 days is roughly 37 percent a year.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 00:58"
+      "last_built": "2026-12-05 00:58",
+      "loop_polished": true
     },
     {
       "id": "CM-L1-019",
@@ -795,7 +812,8 @@
       "review_score": 10.0,
       "duration_s": 33.9,
       "audio_script": "Only 38 percent solve this.\nA patch of lily pads doubles every day and covers the lake on day 48. When is it half covered?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nDay 47! <break time='400ms'/> It doubles from half to full on the last day.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 12:26"
+      "last_built": "2026-12-05 12:26",
+      "loop_polished": true
     },
     {
       "id": "CM-L3-017",
