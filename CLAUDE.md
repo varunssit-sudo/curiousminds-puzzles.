@@ -23,6 +23,7 @@ Claude, not just Gemini, decides what goes in the bank. Every puzzle in **Needs 
 5. **Not a repeat** of a puzzle already in the bank or posted, even reworded.
 6. **Appropriate:** no ages, no real people, US dollars only, nothing that could offend.
 Keep → set status to Ready to build (fix wording first if needed; a changed puzzle is answer-checked again). Remove → delete it from `puzzles` and log it in the bank's `removed_in_review` list with a one-line reason. Then reschedule the waiting puzzles so no slot is empty (days 1-21: 09:00 L1, 14:00 L2, 19:00 L3).
+A scheduled Claude task, "Curious Minds: Claude review of new puzzles", runs every night at 03:13 Dubai (before the 04:47 build), does this review for any Needs review puzzles and pushes the result; with nothing waiting it stops straight away.
 
 ## Schedule
 - From 5 Dec 2026: days 1-21 three Reels a day (09:00 L1, 14:00 L2, 19:00 L3, Dubai); after that one a day at 19:00. Image post daily 12:00.
