@@ -166,6 +166,9 @@ def spoken_text(text):
         part = re.sub(r"\b(\d{1,2}):00\b", lambda m: f"{words(m.group(1))} o'clock", part)
         part = re.sub(r"\b(\d{1,2}):(\d{2})\b", lambda m: f"{words(m.group(1))} {words(m.group(2).lstrip('0') or '0')}"
                       if not m.group(2).startswith("0") else f"{words(m.group(1))} oh {words(m.group(2)[1])}", part)
+        # signed steps: "+2, +3" was voiced "plus two slash three"
+        part = re.sub(r"(?<![\w)])\+(\d+)", r"plus \1", part)
+        part = re.sub(r"(?<![\w)])[−-](\d+)\b(?=\s*[,.;]|\s*$)", r"minus \1", part)
         # thousands with commas: "1,500" was voiced "way 500"
         part = re.sub(r"\b\d{1,3}(?:,\d{3})+\b", lambda m: words(m.group(0).replace(",", "")), part)
         parts[i] = part

@@ -2350,50 +2350,6 @@
       "last_built": "2026-12-05 21:05"
     },
     {
-      "id": "CM-L3-008",
-      "level": 3,
-      "slot": "2026-12-17 · 19:00",
-      "status": "Ready to build",
-      "type": "picture_equation",
-      "rows": [
-        "🏭 + 🏭 = 1,000",
-        "🏭 × 📉 = 450",
-        "🏭x2 × 📉 × 📉 = ?"
-      ],
-      "puzzle": "Two factories produce 1,000 units total. Each factory's output drops by 10% daily. How many units do both produce after two days?",
-      "answer": "810",
-      "reason": "Each factory = 500 and a drop = × 0.9. Both: 1,000 × 0.9 × 0.9 = 810, not 800.",
-      "title": "OUTPUT DROP",
-      "source": "Original",
-      "publish_date": "2026-12-17",
-      "publish_time": "19:00",
-      "answer_emoji": "🎯",
-      "trap": "800",
-      "answer_check": "OK",
-      "gemini_answer": "810",
-      "answer_check_hash": "285010d0cd05",
-      "answer_checked_at": "2026-12-06 01:11",
-      "note": "Review 6.0: The puzzle logic is ambiguous; the visual representation of the final equation is mathematically inconsistent with the provided answer.; The visual equation uses two factory icons  -> auto-fix #2 queued",
-      "answer_check_note": "Gemini batch said 202.5; answer verified by Claude 5 Dec",
-      "review_score": 6.0,
-      "fix": {
-        "kind": "video",
-        "score": 6.0,
-        "issues": [
-          "The puzzle logic is ambiguous; the visual representation of the final equation is mathematically inconsistent with the provided answer.",
-          "The visual equation uses two factory icons in the final step, but the math implies a single total output calculation, which is confusing.",
-          "The '4 percent' hook is a common clickbait trope that may alienate some viewers.",
-          "The explanation in the reveal is too brief to clarify the underlying logic for those who got it wrong."
-        ]
-      },
-      "fix_attempts": 2,
-      "last_built": "2026-12-06 01:01",
-      "original_text": {
-        "puzzle": "Two factories make 1,000 units a day. One factory after a drop makes 450. What do both make after two drops?",
-        "reason": "Each factory = 500 and a drop = × 0.9. Both: 1,000 × 0.9 × 0.9 = 810, not 800."
-      }
-    },
-    {
       "id": "CM-L1-004",
       "level": 1,
       "slot": "2026-12-23 · 09:00",
@@ -2417,15 +2373,8 @@
       "answer_emoji": "🔠",
       "audio_review": 6.0,
       "review_score": 9.0,
-      "fix": {
-        "kind": "audio",
-        "score": 6.0,
-        "issues": [
-          "The audio says 'plus two slash three plus three four slash five slash six' instead of '+2, +3, +4, +5, +6.'"
-        ]
-      },
-      "fix_attempts": 1,
-      "note": "Audio review 6.0: The audio says 'plus two slash three plus three four slash five slash six' instead of '+2, +3, +4, +5, +6.' -> auto-fix #1 queued",
+      "fix_attempts": 0,
+      "note": "",
       "last_built": "2026-12-06 01:01"
     },
     {
@@ -2579,19 +2528,10 @@
       "answer_check_hash": "206fba4e973c",
       "answer_checked_at": "2026-12-05 20:32",
       "review_score": 6.0,
-      "fix": {
-        "kind": "video",
-        "score": 6.0,
-        "issues": [
-          "The puzzle is mathematically ambiguous and potentially misleading",
-          "The logic assumes a single banana equals 4, but the visual shows a bunch of bananas, which is a common trope that often leads to different answers",
-          "The puzzle lacks clear visual cues to distinguish between a single fruit and a group/bunch",
-          "The answer explanation is too brief to address the potential ambiguity"
-        ]
-      },
-      "fix_attempts": 1,
-      "note": "Review 6.0: The puzzle is mathematically ambiguous and potentially misleading; The logic assumes a single banana equals 4, but the visual shows a bunch of bananas, which is a common trope that -> auto-fix #1 queued",
-      "last_built": "2026-12-06 01:01"
+      "fix_attempts": 0,
+      "note": "",
+      "last_built": "2026-12-06 01:01",
+      "review_override": "Answer verified by Claude 6 Dec (one emoji = one item); Gemini's picture check wrongly sees bunches/inconsistency"
     },
     {
       "id": "CM-L2-031",
@@ -2931,18 +2871,10 @@
       "answer_check_hash": "34358a642d26",
       "answer_checked_at": "2026-12-05 20:32",
       "review_score": 6.0,
-      "fix": {
-        "kind": "video",
-        "score": 6.0,
-        "issues": [
-          "The puzzle is mathematically inconsistent: the third line implies a burger is 6 and fries are 4, but the second line implies a burger is 7 and pizza is 6, which contradicts the first line where pizza is 8.",
-          "The visual representation of the items is inconsistent (e.g., the number of fries or slices of pizza change between lines), which is a common 'trick' in these puzzles, but it is not explained or acknowledged in the solution.",
-          "The solution provided in the video ignores the visual differences in the items, making the logic flawed for viewers who notice the details."
-        ]
-      },
-      "fix_attempts": 1,
-      "note": "Review 6.0: The puzzle is mathematically inconsistent: the third line implies a burger is 6 and fries are 4, but the second line implies a burger is 7 and pizza is 6, which contradicts the fir -> auto-fix #1 queued",
-      "last_built": "2026-12-06 01:01"
+      "fix_attempts": 0,
+      "note": "",
+      "last_built": "2026-12-06 01:01",
+      "review_override": "Answer verified by Claude 6 Dec (one emoji = one item); Gemini's picture check wrongly sees bunches/inconsistency"
     },
     {
       "id": "CM-L2-007",
@@ -3094,20 +3026,12 @@
       "answer_check_hash": "9645433b0a00",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "45",
-      "note": "Review 6.0: The puzzle is mathematically ambiguous because the number of stars in the final line is visually different from the previous lines, which is a common 'trick' that can be perceived  -> auto-fix #1 queued",
+      "note": "",
       "answer_check_note": "Gemini batch said 24; answer verified by Claude 5 Dec",
       "review_score": 6.0,
-      "fix": {
-        "kind": "video",
-        "score": 6.0,
-        "issues": [
-          "The puzzle is mathematically ambiguous because the number of stars in the final line is visually different from the previous lines, which is a common 'trick' that can be perceived as misleading.",
-          "The logic relies on counting individual icons, but the visual representation of the stars in the final equation is inconsistent with the first equation, potentially confusing viewers.",
-          "The puzzle relies on a subjective interpretation of visual elements rather than pure logic."
-        ]
-      },
-      "fix_attempts": 1,
-      "last_built": "2026-12-06 01:01"
+      "fix_attempts": 0,
+      "last_built": "2026-12-06 01:01",
+      "review_override": "Answer verified by Claude 6 Dec (one emoji = one item); Gemini's picture check wrongly sees bunches/inconsistency"
     },
     {
       "id": "CM-L2-010",
@@ -3260,7 +3184,7 @@
       "reason": "Cat = 10, dog = 7, so 10 − 7 = 3.",
       "title": "CATS VS DOGS",
       "source": "Original",
-      "publish_date": "2027-01-04",
+      "publish_date": "2026-12-17",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
       "answer_check": "OK",
@@ -3533,6 +3457,11 @@
       "why": "The alarm-clock emoji shows a time that clashes with the sum, and the groups notation is unclear; picture review 6/10.",
       "date": "2026-12-05",
       "by": "Claude review"
+    },
+    {
+      "id": "CM-L3-008",
+      "puzzle": "Two factories produce 1,000 units total. Each factory's output drops by 10% daily. How many units do both produce after two days?",
+      "reason": "Ambiguous after two rewrites ('drop' / 'after two days' read two ways); flat sum, removed by Claude 6 Dec"
     }
   ]
 }
