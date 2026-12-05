@@ -1,0 +1,86 @@
+name: Run one step
+
+# Run a single step of the pipeline for chosen puzzles, on demand. From the Actions tab (Run workflow),
+# or by pushing samples/step.trigger whose first line is the arguments, e.g. "posters --next 5".
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "Which step"
+        type: choice
+        options: [check, build, preview, posters, review, upload, archive, tracker]
+        default: preview
+      ids:
+        description: "Puzzle IDs, comma-separated (e.g. CM-L1-019,CM-L2-019). Leave empty to use 'next' or 'date'."
+        required: false
+        default: ""
+      next:
+        description: "Or: the next N puzzles this step applies to"
+        required: false
+        default: ""
+      date:
+        description: "Or: every puzzle on this date (YYYY-MM-DD)"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - "samples/step.trigger"
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: build-puzzles
+  cancel-in-progress: false
+
+jobs:
+  step:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg librsvg2-bin
+          pip install -q "pillow>=11" "numpy>=2" openpyxl
+      - name: Run the step
+        env:
+          STEP: ${{ inputs.step }}
+          IDS: ${{ inputs.ids }}
+          NEXT: ${{ inputs.next }}
+          DATE: ${{ inputs.date }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python pipeline/run_step.py $(head -n1 samples/step.trigger)
+          else
+            ARGS="$STEP"
+            [ -n "$IDS" ] && ARGS="$ARGS --ids $IDS"
+            [ -n "$NEXT" ] && ARGS="$ARGS --next $NEXT"
+            [ -n "$DATE" ] && ARGS="$ARGS --date $DATE"
+            python pipeline/run_step.py $ARGS
+          fi
+      - name: Save bank, tracker and voice library
+        if: always()
+        run: |
+          git config user.name "curiousminds-bot"
+          git config user.email "curiousmindpuzzle@gmail.com"
+          python pipeline/tracker_xlsx.py || true
+          git add puzzles/bank.json tracker assets/voice assets/emoji samples/last_step.txt || true
+          git commit -m "Run one step results [skip ci]" || echo "No change"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done

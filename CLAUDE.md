@@ -12,6 +12,8 @@ Faceless puzzle channel **Curious Minds Puzzles** on YouTube (@CuriousMindsPuzzl
 7. **The repo stays PUBLIC** (Varun's decision, 5 Dec 2026): Make and Instagram fetch reels from the release links, and Actions minutes are free. Optional, dormant: with a `MEDIA_TOKEN` secret, releases would go to a public media repo (`channel.media_repo`, via `common.media_gh`; `move-media.yml` moves existing ones), which is what going private would need.
 8. **Tracker** `tracker/Curious Minds Tracker.xlsx` is rebuilt after every run from the bank: schedule, audio script, video script, titles, captions, status per channel, and the Feedback log.
 
+**Run one step on demand** (`run-step.yml`, Actions tab → Run workflow, or push `samples/step.trigger` whose first line is the arguments): `python pipeline/run_step.py <step> [--ids A,B | --next N | --date YYYY-MM-DD]`, steps: `check` (Gemini answer check, batched), `build` (full normal build), `preview` (reel + poster to `<id>-preview`, nothing else changes), `posters` (poster only, no voice/Gemini), `review` (Gemini picture + audio review of reels already built; scores saved as `rereview`), `upload` (these rendered reels to YouTube now), `archive`, `tracker`. When Varun asks for a single step in chat, use this.
+
 Tests: `--preview` renders without YouTube (`samples/build.trigger` first line `--only <ID> --preview`); `post_social.py --dry-run --at "YYYY-MM-DD HH:MM"` shows what would post. Never post a scheduled puzzle early as a test: it is then marked posted and skipped on its day.
 
 ## Claude puzzle review (Varun's rule, 5 Dec 2026)

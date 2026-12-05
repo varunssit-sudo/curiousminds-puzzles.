@@ -27,13 +27,16 @@ DUBAI = ZoneInfo("Asia/Dubai")
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="Dubai date to upload (default today)")
+    ap.add_argument("--ids", help="upload just these rendered puzzles now, comma-separated (ad hoc)")
     a = ap.parse_args()
     cfg = config()
     bank = load_bank()
     day = a.date or dt.datetime.now(DUBAI).date().isoformat()
     done = []
+    ids = {x.strip() for x in (a.ids or "").split(",") if x.strip()}
     queue = [p for p in bank["puzzles"] if p.get("status") == "Rendered" and p.get("video_url")
-             and p.get("publish_date") and (p["publish_date"] == day if a.date else p["publish_date"] <= day)]
+             and (p["id"] in ids if ids else
+                  p.get("publish_date") and (p["publish_date"] == day if a.date else p["publish_date"] <= day))]
     queue.sort(key=lambda p: (p["publish_date"], p.get("publish_time") or "99:99", p.get("last_built") or ""))
     for p in queue:
         try:
