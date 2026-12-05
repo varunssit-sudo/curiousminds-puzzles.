@@ -1,4 +1,8 @@
-"""Uploads today's rendered puzzles to YouTube, scheduled for their slot (Dubai time).
+"""Uploads rendered puzzles to YouTube in build order: first built, first uploaded.
+
+Every Rendered puzzle whose publish date is today or earlier is uploaded, oldest slot first, so a video
+that missed its day (e.g. YouTube's daily limit) goes out at the next run instead of waiting forever.
+Today's are scheduled for their slot (Dubai time); overdue ones go up straight away.
 
 Runs daily before the first slot. Videos were rendered ahead of time by build.py and parked
 on GitHub releases, so this step only downloads and uploads: a few uploads a day, well inside
@@ -28,9 +32,10 @@ def main():
     bank = load_bank()
     day = a.date or dt.datetime.now(DUBAI).date().isoformat()
     done = []
-    for p in bank["puzzles"]:
-        if p.get("status") != "Rendered" or p.get("publish_date") != day or not p.get("video_url"):
-            continue
+    queue = [p for p in bank["puzzles"] if p.get("status") == "Rendered" and p.get("video_url")
+             and p.get("publish_date") and (p["publish_date"] == day if a.date else p["publish_date"] <= day)]
+    queue.sort(key=lambda p: (p["publish_date"], p.get("publish_time") or "99:99", p.get("last_built") or ""))
+    for p in queue:
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 mp4 = os.path.join(tmp, f"{p['id']}.mp4")
@@ -53,7 +58,7 @@ def main():
             p["youtube_error"] = f"{type(e).__name__}: {e}"[:200]
             done.append(f"{p['id']} FAILED: {p['youtube_error']}")
         save_bank(bank)
-    print("\n".join(done) or f"Nothing to upload for {day}.")
+    print("\n".join(done) or f"Nothing to upload up to {day}.")
 
 
 if __name__ == "__main__":

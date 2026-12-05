@@ -206,7 +206,11 @@ def main():
     log = lambda s: (print(s), report.append(s))  # noqa: E731
     max_runs = cfg.get("schedule", {}).get("max_renders_per_run", 10)
     done = 0
-    for n, p in enumerate(bank["puzzles"]):
+    # first due, first built: the queue follows the publish schedule (date, then time), so the reels that go out
+    # soonest are always rendered first and nothing later in the calendar jumps ahead of them
+    order = sorted(enumerate(bank["puzzles"]),
+                   key=lambda np: (np[1].get("publish_date") or "9999", np[1].get("publish_time") or "99:99"))
+    for n, p in order:
         if not a.only and done >= max_runs:
             break
         if a.only and p["id"] != a.only:
