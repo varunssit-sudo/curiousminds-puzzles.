@@ -1,0 +1,66 @@
+name: Weekly compilation
+
+# Every Saturday: the week's reels that went up on YouTube (Saturday to Friday) re-laid out as one
+# 16:9 long-form video with chapters, uploaded to YouTube (Private until the API audit; listed in the
+# needs-your-action issue). No voice credits are used: each puzzle's sound comes from its reel.
+on:
+  schedule:
+    - cron: "47 6 * * 6"   # Saturday 10:47 Dubai
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "First publish date to include (YYYY-MM-DD). Empty = the last 7 days."
+        required: false
+        default: ""
+      until:
+        description: "Last publish date to include (YYYY-MM-DD). Empty = yesterday."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: build-puzzles
+  cancel-in-progress: false
+
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg librsvg2-bin
+          pip install -q "pillow>=11" "numpy>=2" openpyxl
+      - name: Build and upload the compilation
+        env:
+          SINCE: ${{ inputs.since }}
+          UNTIL: ${{ inputs.until }}
+        run: |
+          ARGS=""
+          [ -n "$SINCE" ] && ARGS="$ARGS --since $SINCE"
+          [ -n "$UNTIL" ] && ARGS="$ARGS --until $UNTIL"
+          python pipeline/compilation.py $ARGS
+          python -c "import sys; sys.path.insert(0,'pipeline'); import notify, common, datetime as d; b=common.load_bank(); notify.update(b, d.date.today().isoformat()); common.save_bank(b)" || true
+      - name: Save bank and tracker
+        if: always()
+        run: |
+          git config user.name "curiousminds-bot"
+          git config user.email "curiousmindpuzzle@gmail.com"
+          python pipeline/tracker_xlsx.py || true
+          git add puzzles/bank.json tracker || true
+          git commit -m "Weekly compilation [skip ci]" || echo "No change"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done

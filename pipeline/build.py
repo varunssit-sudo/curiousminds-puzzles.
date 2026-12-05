@@ -238,7 +238,8 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
     log("  voice: " + ", ".join(f"{k} {v[1]:.1f}s" for k, v in voices.items()))
 
     # 3. FINAL render timed to the real voice, then the audio review
-    total, frames = render(p, level_cfg, p["level"], voices, mp4, plan=plan)
+    timeline = {}
+    total, frames = render(p, level_cfg, p["level"], voices, mp4, plan=plan, timeline=timeline)
     log(f"  render: {total:.1f}s -> {mp4.name}")
     jpg = render_post(p, level_cfg, p["level"], OUT / f"{p['id']}.jpg", emojis=emojis)
     log(f"  image post: {jpg.name}")
@@ -261,7 +262,7 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
     # normal run: render ahead and park the files on GitHub; publish_youtube.py uploads on the day
     url, img = release(p, mp4, jpg) if os.environ.get("GITHUB_ACTIONS") else ("", "")
     log(f"  rendered and stored: {url}")
-    return {"status": "Rendered", "fix": None, "note": "", "audio_review": a_score,
+    return {"status": "Rendered", "fix": None, "note": "", "audio_review": a_score, "timeline": timeline,
             "video_url": url, "image_url": img, "review_score": score,
             "duration_s": round(total, 1), "audio_script": "\n".join(t for t, _ in lines.values())}
 

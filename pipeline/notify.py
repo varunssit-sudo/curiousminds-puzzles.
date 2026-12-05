@@ -49,8 +49,8 @@ def slot(p):
 
 def update(bank, today):
     """Refresh made_public stamps and the GitHub issue. Returns the lines it reported."""
-    uploaded = [p for p in bank["puzzles"] if p.get("status") == "Uploaded" and p.get("youtube_id")
-                and not p.get("made_public")]
+    uploaded = [p for p in bank["puzzles"] + bank.get("compilations", []) if p.get("status") == "Uploaded"
+                and p.get("youtube_id") and not p.get("made_public")]
     try:
         live = privacy_of([p["youtube_id"] for p in uploaded])
     except Exception as e:

@@ -410,7 +410,7 @@ def write_wav(path, x):
 
 
 # ---------- render ----------
-def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None):
+def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None, timeline=None):
     from common import screen_puzzle
     puzzle = screen_puzzle(puzzle)
     """voices: dict hook/puzzle/prompt/reveal/outro -> (mp3 path, duration)."""
@@ -796,6 +796,10 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
         clip, g = snd("tick" if s_ % 2 == 0 else "tock")
         events.append((span["timer"][0] + cd_delay + s_, clip, g, False))
     audio = mix(total, events)
+    if timeline is not None:                      # exact scene timings, kept for the weekly compilation
+        timeline.update({k: [round(a, 3), round(b, 3)] for k, (a, b) in span.items()})
+        timeline.update({"total": round(total, 3), "cd_delay": round(cd_delay, 3), "ans_t": round(ans_t, 3),
+                         "puzzle_voice": round(voices["puzzle"][1], 3), "template": 2})
     wav = OUT / f"{puzzle['id']}.wav"
     write_wav(wav, audio)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(wav), "-c:v", "copy", "-c:a", "aac",
