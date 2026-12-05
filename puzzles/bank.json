@@ -12,7 +12,7 @@
     {
       "id": "CM-L1-012",
       "level": 1,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "What has keys but can't open a single lock?",
       "answer": "A piano",
       "reason": "Its keys make music, not open doors.",
@@ -29,12 +29,15 @@
       "audio_script": "Only 54 percent get this right.\nWhat has keys but can't open a single lock?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA piano! <break time='400ms'/> Its keys make music, not open doors.\nFollow for tomorrow's puzzle.",
       "last_built": "2026-12-04 23:41",
       "social_posted": "2026-12-05 10:00 (09:00 slot, posted late)",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "sabw22BBU8o",
+      "publish_at": null,
+      "youtube_uploaded": "2026-12-05 20:27"
     },
     {
       "id": "CM-L2-012",
       "level": 2,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "A bat and a ball cost $1.10. The bat costs $1 more than the ball. How much is the ball?",
       "answer": "5 cents",
       "reason": "Ball 5 cents + bat $1.05 = $1.10. Not 10 cents!",
@@ -52,12 +55,15 @@
       "last_built": "2026-12-05 00:08",
       "audio_review": 6.0,
       "trap": "10 cents",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "JPwuOC4Icis",
+      "publish_at": null,
+      "youtube_uploaded": "2026-12-05 20:27"
     },
     {
       "id": "CM-L3-010",
       "level": 3,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "A price goes up 20%, then down 20%. Net change?",
       "answer": "Down 4%",
       "reason": "$100 → $120 → $96.",
@@ -74,7 +80,10 @@
       "audio_script": "Only 2 percent can crack this.\nA price goes up 20 percent, then down 20 percent. Net change?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nDown 4 percent! <break time='400ms'/> one hundred dollars to one hundred twenty dollars to ninety-six dollars.\nFollow for tomorrow's puzzle.",
       "last_built": "2026-12-04 23:46",
       "trap": "No change",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "TG7C9LTc7Eo",
+      "publish_at": null,
+      "youtube_uploaded": "2026-12-05 20:27"
     },
     {
       "id": "CM-L1-013",
