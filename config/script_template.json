@@ -1,23 +1,6 @@
 {
- "_about": "Voice script used for every video. 'shared' lines are recorded once and reused in every video (saves voice credits). Only the 'per_puzzle' lines are generated for each new puzzle. Variants rotate by puzzle number so videos don't sound identical.",
+ "_about": "Voice script used for every video. The hook comes from hook_percent; prompt, reveal_intro and outro are 'shared' lines, recorded once and reused (assets/voice). Only the 'per_puzzle' lines are voiced for each new puzzle. Variants rotate by puzzle number.",
  "shared": {
-  "hook": {
-   "1": [
-    "Quick one.",
-    "Can you get this in five seconds?",
-    "Warm-up time."
-   ],
-   "2": [
-    "Only one percent solve this.",
-    "This one tricks most people.",
-    "Think carefully on this one."
-   ],
-   "3": [
-    "Your CFO missed this. Will you?",
-    "Here's a business case. Spot the catch.",
-    "Let's see your business brain."
-   ]
-  },
   "prompt": [
    "Pause the video, and drop your answer in the comments."
   ],
@@ -35,19 +18,6 @@
   "puzzle": "{puzzle}",
   "reveal": "{answer}! <break time='400ms'/> {reason}"
  },
- "beat_order": [
-  "intro",
-  "hook",
-  "puzzle",
-  "prompt + timer",
-  "reveal_intro + reveal",
-  "outro"
- ],
- "notes": [
-  "Money is always US dollars; the voice step turns $0.50 into 'fifty cents'.",
-  "Keep each puzzle under about 220 characters so the Short stays under 40 seconds.",
-  "No ages anywhere; the channel is for curious minds."
- ],
  "hook_percent": {
   "_about": "Hook with a rotating percentage. Each level cycles through its 5 values in order, so a number repeats only after 5 videos of that level.",
   "1": {

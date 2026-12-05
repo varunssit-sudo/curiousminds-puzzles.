@@ -28,7 +28,7 @@ from common import load_bank, save_bank  # noqa: E402
 
 DUBAI = ZoneInfo("Asia/Dubai")
 MAX_PER_RUN = 40                      # 2 Gemini calls each; keeps the free tier comfortable
-WAITING = ("Ready to build", "Needs visual template", "Answer mismatch", "Draft")
+WAITING = ("Ready to build", "Needs visual template", "Answer mismatch")
 
 
 def check_hash(p):

@@ -1,14 +1,11 @@
 {
   "statuses": [
-    "Draft",
     "Ready to build",
-    "Built",
-    "Uploaded",
-    "Published",
-    "Failed",
-    "Rendered",
+    "Answer mismatch",
     "Needs visual template",
-    "Answer mismatch"
+    "Rendered",
+    "Uploaded",
+    "Failed"
   ],
   "puzzles": [
     {
@@ -30,7 +27,7 @@
       "duration_s": 26.5,
       "audio_script": "Only 54 percent get this right.\nWhat has keys but can't open a single lock?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA piano! <break time='400ms'/> Its keys make music, not open doors.\nFollow for tomorrow's puzzle.",
       "last_built": "2026-12-04 23:41",
-      "social_posted": "2026-12-05 10:00 (test)"
+      "social_posted": "2026-12-05 10:00 (09:00 slot, posted late)"
     },
     {
       "id": "CM-L2-012",
