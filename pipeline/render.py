@@ -432,7 +432,7 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
         t += dur
 
     T = tpl()
-    beat("intro", T["timings_s"]["intro"])
+    # no logo intro: the reel opens on the hook (first-second retention); branding lives in the outro
     beat("hook", voices["hook"][1] + 0.35)
     beat("puzzle", voices["puzzle"][1] + 0.5)
     cd_delay = voices["prompt"][1] + T["timings_s"]["countdown_after_prompt"]               # countdown starts after the "pause and comment" line
@@ -548,18 +548,12 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
     reason_layer = text_layer(rlines, rf, rsize, SOFT, 900, 1.35)
     handle = text_layer(["@CuriousMindsPuzzle"], font("Medium", 34), 34, (170, 180, 220), 700)
     small_logo = logo.resize((92, 92), Image.LANCZOS)
-    big_logo = logo.resize((440, 440), Image.LANCZOS)
-    title_letters = []
-    tf = font("Display", 96)
-    for word_i, word in enumerate(["CURIOUS", "MINDS"]):
-        wx = W / 2 - tf.getlength(word) / 2
-        for ch in word:
-            lw = tf.getlength(ch)
-            title_letters.append((ch, wx + lw / 2, 1150 + word_i * 104))
-            wx += lw
-    letter_cache = {}
-    sub_layer = text_layer(["P U Z Z L E S"], font("Medium", 40), 40, accent, 900)
-    chip = pill(f"LEVEL {level_no}  ·  {level_cfg['name'].upper()}", font("Bold", 38), accent, (20, 24, 48))
+    brand_logo = logo.resize((190, 190), Image.LANCZOS)            # outro brand lockup: logo + name + handle
+    brand_name = text_layer(["CURIOUS MINDS"], font("Display", 66), 66, WHITE, 640)
+    brand_sub = text_layer(["P U Z Z L E S"], font("Medium", 34), 34, accent, 640)
+    LOOP = T["timings_s"].get("loop_crossfade", 0.6)              # last seconds blend back into the first frame
+    H0 = 1.6                                                      # hook animations start already settled
+    first_frame = None
     did_layer = text_layer(["Did you", "get it?"], font("Display", 150), 150, WHITE, 1000, 1.0)
     follow_btn = pill("+  FOLLOW", font("Display", 76), accent, (20, 24, 48), (70, 28))
     daily_layer = text_layer(["A new puzzle every day", "7 PM Dubai"], font("Medium", 46), 46, SOFT, 1000, 1.3)
@@ -590,49 +584,22 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
         oy = 120 - 100 * (tt / total)
         frame = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).copy()
         frame.alpha_composite(jig.overlay(tt, int(ox), int(oy)))
-        if span["intro"][1] <= tt < span["puzzle"][0] + 0.4:     # rays only behind the title hook
+        if tt < span["puzzle"][0] + 0.4:                       # rays only behind the title hook
             rays(frame, W / 2, 900, tt * 0.6, accent, 0.45 * (1 - ease_out((tt - span["puzzle"][0]) / 0.4)))
         draw_dust(frame, dust, tt)
 
-        a, b = span["intro"]
-        if tt < b + 0.25:
-            out_fade = 1 - ease_out((tt - (b - 0.1)) / 0.3)
-            punch = 1 + 0.12 * ease_out((tt - (b - 0.15)) / 0.3)      # zoom-punch into the hook
-            rays(frame, W / 2, 800, tt, accent, ease_out(tt / 0.4) * out_fade)
-            burst(frame, W / 2, 800, tt / 0.55, accent)
-            burst(frame, W / 2, 800, (tt - 0.18) / 0.6, (255, 255, 255), 700)
-            p = back_out(tt / 0.5)
-            rot = -30 * (1 - ease_out(tt / 0.5))
-            lg = big_logo.rotate(rot, resample=Image.BICUBIC, expand=True)
-            lg = shine(lg, (tt - 0.55) / 0.45)
-            paste(frame, lg, W / 2, 800, out_fade, max(0.01, p) * punch)
-            for k, (ch, lx, ly) in enumerate(title_letters):
-                lp = back_out((tt - 0.3 - k * 0.035) / 0.35)
-                if lp <= 0:
-                    continue
-                if ch not in letter_cache:
-                    letter_cache[ch] = text_layer([ch], tf, 96, WHITE, 140, 1.0)
-                paste(frame, letter_cache[ch], W / 2 + (lx - W / 2) * punch, ly - 70 * (1 - min(1, lp)),
-                      min(1, max(0, lp)) * out_fade, 0.6 + 0.4 * min(1, lp))
-            paste(frame, sub_layer, W / 2, 1370, ease_out((tt - 0.75) / 0.3) * out_fade)
-            cp = ease_out((tt - 0.85) / 0.35)
-            paste(frame, chip, W / 2 + (1 - cp) * -700, 1490, cp * out_fade)
-            if b - 0.12 <= tt < b + 0.1:                        # white flash cut
-                fl = Image.new("RGBA", frame.size, (255, 255, 255, int(120 * (1 - abs(tt - (b - 0.01)) / 0.12))))
-                frame.alpha_composite(fl)
-
         if tt >= span["hook"][0] and tt < span["outro"][0]:
-            bp = ease_out((tt - span["hook"][0]) / 0.45)
+            bp = ease_out((tt - span["hook"][0] + H0) / 0.45)
             paste(frame, badge, W / 2, 150 + (1 - bp) * -120, bp)
 
         a, b = span["hook"]
         if a <= tt < b + 0.3:
             fade = 1 - ease_out((tt - b + 0.1) / 0.35)
-            hp = ease_out((tt - a) / 0.35)
+            hp = ease_out((tt - a + H0) / 0.35)
             paste(frame, hook_small, W / 2, 900 - len(tlines) * tlh / 2 - 90, hp * fade)
             per = min(0.06, max(0.025, (b - a - 0.5) * 0.6 / max(1, len(title_chars))))
             for k, (ch, cx, cyy, colr) in enumerate(title_chars):
-                cp = back_out((tt - a - 0.15 - k * per) / 0.25)
+                cp = back_out((tt - a + H0 - 0.15 - k * per) / 0.25)
                 if cp <= 0 or ch == " ":
                     continue
                 key = (ch, colr)
@@ -788,10 +755,18 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
             paste(frame, daily_layer, W / 2, 1220, ease_out((o - 0.75) / 0.35))
             cp2 = ease_out((o - 1.0) / 0.35)
             paste(frame, comment_layer, W / 2, 1420 + (1 - cp2) * 60, cp2)
-            lp = back_out((o - 0.2) / 0.5)
-            paste(frame, logo.resize((150, 150), Image.LANCZOS).rotate(-20 * (1 - min(1, max(0, lp))), expand=True),
-                  W / 2 - 170, 1660, min(1, max(0, lp)), max(0.01, lp))
-            paste(frame, handle, W / 2 + 90, 1660, ease_out((o - 0.4) / 0.3))
+            lp = back_out((o - 0.2) / 0.5)                     # brand lockup: logo, name, handle
+            paste(frame, shine(brand_logo.rotate(-20 * (1 - min(1, max(0, lp))), expand=True), (o - 0.7) / 0.45),
+                  W / 2 - 300, 1665, min(1, max(0, lp)), max(0.01, lp))
+            np_ = ease_out((o - 0.35) / 0.35)
+            paste(frame, brand_name, W / 2 + 90, 1625 + (1 - np_) * 30, np_)
+            paste(frame, brand_sub, W / 2 + 90, 1690, ease_out((o - 0.5) / 0.3))
+            paste(frame, handle, W / 2 + 90, 1745, ease_out((o - 0.6) / 0.3))
+        if first_frame is None:
+            first_frame = frame.copy()                          # the opening frame, for the seamless loop
+        elif tt > total - LOOP:                                 # blend back into the opening frame
+            w_ = ease_out((tt - (total - LOOP)) / LOOP)
+            frame = Image.blend(frame, first_frame, min(1.0, w_ * 1.02))
 
         rgb = frame.convert("RGB")
         for name, rt in review_times.items():
@@ -809,8 +784,7 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
     snd = lambda k: (read_audio(SFX / S[k]["file"]), S[k]["gain"])  # noqa: E731
     ans_t = span["reveal"][0] + 0.35 + voices["reveal_intro"][1] + 0.15
     events = []
-    for t0, key in ((0.0, "intro_sting"), (0.12, "intro_pop"), (span["hook"][0] - 0.05, "scene_change"),
-                    (span["puzzle"][0] - 0.05, "puzzle_in"), (span["reveal"][0], "reveal_chime"),
+    for t0, key in ((0.0, "intro_sting"), (span["puzzle"][0] - 0.05, "puzzle_in"), (span["reveal"][0], "reveal_chime"),
                     (ans_t, "celebration"), (span["outro"][0], "outro_chime"), (span["outro"][0] + 0.45, "outro_pop")):
         clip, g = snd(key)
         events.append((t0, clip, g, False))

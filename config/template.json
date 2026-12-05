@@ -1,11 +1,9 @@
 {
- "_about": "The reusable video + audio template. Every Short uses these values; change them here, not in code. Sound files live in assets/sfx (made by pipeline/make_assets.py), pictures in assets/templates, fonts in assets/fonts (Lilita One headlines, Fredoka body, Poppins small text).",
- "timings_s": {"intro": 1.5, "outro_min": 3.0, "countdown_after_prompt": 0.5},
+ "_about": "The reusable video + audio template. Every Short uses these values; change them here, not in code. Sound files live in assets/sfx (made by pipeline/make_assets.py), pictures in assets/templates, fonts in assets/fonts (Lilita One headlines, Fredoka body, Poppins small text). Reels open straight on the hook (no logo intro; the sparkle sting marks frame one), the brand lockup sits in the outro, and the last loop_crossfade seconds blend back into the first frame so replays loop seamlessly.",
+ "timings_s": {"outro_min": 3.6, "loop_crossfade": 0.6, "countdown_after_prompt": 0.5},
  "music_bed_gain": 0.10,
  "sounds": {
   "intro_sting":   {"file": "sparkle.wav", "gain": 0.55},
-  "intro_pop":     {"file": "pop.wav",     "gain": 0.8},
-  "scene_change":  {"file": "blip.wav",    "gain": 0.45},
   "puzzle_in":     {"file": "blip.wav",    "gain": 0.35},
   "reveal_chime":  {"file": "chime.wav",   "gain": 0.6},
   "celebration":   {"file": "tada.wav",    "gain": 0.6},
