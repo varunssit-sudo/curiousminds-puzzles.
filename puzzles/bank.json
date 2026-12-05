@@ -91,7 +91,7 @@
     {
       "id": "CM-L1-013",
       "level": 1,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "What gets wetter the more it dries?",
       "answer": "A towel",
       "reason": "It dries you and soaks up the water.",
@@ -107,12 +107,15 @@
       "duration_s": 25.9,
       "audio_script": "Only 58 percent get this right.\nWhat gets wetter the more it dries?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA towel! <break time='400ms'/> It dries you and soaks up the water.\nGot it right? Follow for tomorrow's puzzle.",
       "last_built": "2026-12-04 23:47",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "Q9A2sPlwhFo",
+      "publish_at": "2026-12-06T05:00:00Z",
+      "youtube_uploaded": "2026-12-06 00:41"
     },
     {
       "id": "CM-L2-013",
       "level": 2,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "\"Brothers and sisters I have none, but that man's father is my father's son.\" Who is in the portrait?",
       "answer": "The speaker's son",
       "reason": "\"My father's son\" is the speaker himself, so the man in the portrait is the speaker's son.",
@@ -168,12 +171,15 @@
       },
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-013/CM-L2-013.mp4",
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-013/CM-L2-013.jpg",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "ZAtjuHl7JXg",
+      "publish_at": "2026-12-06T10:00:00Z",
+      "youtube_uploaded": "2026-12-06 00:41"
     },
     {
       "id": "CM-L3-011",
       "level": 3,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "You buy a horse for $70, sell for $80, buy back for $90, sell for $100. Profit?",
       "answer": "$20",
       "reason": "+$10 on each trade.",
@@ -191,7 +197,10 @@
       "last_built": "2026-12-05 00:13",
       "audio_review": 6.0,
       "trap": "$10",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "eddNsVEiu_4",
+      "publish_at": "2026-12-06T15:00:00Z",
+      "youtube_uploaded": "2026-12-06 00:41"
     },
     {
       "id": "CM-L1-014",
