@@ -1264,7 +1264,7 @@
     {
       "id": "CM-L2-022",
       "level": 2,
-      "status": "Rendered",
+      "status": "Ready to build",
       "puzzle": "How many months have 28 days?",
       "answer": "All 12",
       "reason": "Every month has at least 28 days.",
@@ -1280,7 +1280,7 @@
       "answer_check_hash": "e6b845e81579",
       "answer_checked_at": "2026-12-05 15:11",
       "fix": null,
-      "note": "",
+      "note": "Rebuild 5 Dec: the title or picture gave the answer away",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
@@ -1309,13 +1309,13 @@
         "puzzle_voice": 1.907,
         "template": 2
       },
-      "loop_polished": true,
-      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.jpg",
       "review_score": 10.0,
       "duration_s": 29.7,
       "audio_script": "Only 31 percent solve this.\nHow many months have 28 days?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nAll 12! <break time='400ms'/> Every month has at least 28 days.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 15:06"
+      "last_built": "2026-12-05 15:06",
+      "title": "THE MONTH TRAP",
+      "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.mp4",
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.jpg"
     },
     {
       "id": "CM-L3-001",
@@ -1373,7 +1373,7 @@
     {
       "id": "CM-L1-023",
       "level": 1,
-      "status": "Rendered",
+      "status": "Ready to build",
       "puzzle": "What can you catch but never throw?",
       "answer": "A cold",
       "reason": "You catch a cold, you can't throw it.",
@@ -1388,7 +1388,7 @@
       "answer_check_hash": "ac1be0eed98e",
       "answer_checked_at": "2026-12-05 15:23",
       "fix": null,
-      "note": "",
+      "note": "Rebuild 5 Dec: the title or picture gave the answer away",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
@@ -1417,13 +1417,17 @@
         "puzzle_voice": 2.325,
         "template": 2
       },
-      "loop_polished": true,
-      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.jpg",
       "review_score": 10.0,
       "duration_s": 25.3,
       "audio_script": "Only 58 percent get this right.\nWhat can you catch but never throw?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA cold! <break time='400ms'/> You catch a cold, you can't throw it.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 15:06"
+      "last_built": "2026-12-05 15:06",
+      "visual_emojis": [
+        "🎣",
+        "🤔"
+      ],
+      "title": "CATCH IT, CAN'T THROW IT",
+      "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.mp4",
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.jpg"
     },
     {
       "id": "CM-L2-023",
@@ -1568,46 +1572,9 @@
       "last_built": "2026-12-05 15:06"
     },
     {
-      "id": "CM-L3-003",
-      "level": 3,
-      "slot": "2026-12-16 · 19:00",
-      "status": "Ready to build",
-      "type": "picture_equation",
-      "rows": [
-        "🚚 + 🚚 = $800",
-        "📦x3 + 📦x3 = $60",
-        "🚚 + 📦x5 × 2 = ?"
-      ],
-      "puzzle": "Delivery costs. Two trucks cost 800 dollars a day. Two packs of three boxes cost 60. What does the last line cost?",
-      "answer": "$500",
-      "reason": "Truck = $400, each box = $10. Five boxes = $50, times 2 first: 400 + 100 = $500.",
-      "title": "DELIVERY BILL",
-      "source": "Original",
-      "publish_date": "2026-12-16",
-      "publish_time": "19:00",
-      "answer_emoji": "🎯",
-      "answer_check": "OK",
-      "gemini_answer": "500",
-      "answer_check_hash": "19c5ac314bf0",
-      "answer_checked_at": "2026-12-05 15:31",
-      "review_score": 7.0,
-      "fix": {
-        "kind": "video",
-        "score": 7.0,
-        "issues": [
-          "The puzzle is mathematically ambiguous due to the visual representation of the boxes",
-          "The order of operations in the explanation is confusingly phrased",
-          "The visual representation of the boxes in the final equation does not clearly distinguish between individual boxes and the packs mentioned in the prompt"
-        ]
-      },
-      "fix_attempts": 1,
-      "note": "Review 7.0: The puzzle is mathematically ambiguous due to the visual representation of the boxes; The order of operations in the explanation is confusingly phrased; The visual representation o -> auto-fix #1 queued",
-      "last_built": "2026-12-05 15:06"
-    },
-    {
       "id": "CM-L1-025",
       "level": 1,
-      "status": "Rendered",
+      "status": "Ready to build",
       "puzzle": "What has a head and a tail but no body?",
       "answer": "A coin",
       "reason": "Heads on one side, tails on the other.",
@@ -1622,7 +1589,7 @@
       "answer_check_hash": "f875c15de545",
       "answer_checked_at": "2026-12-05 15:43",
       "fix": null,
-      "note": "",
+      "note": "Rebuild 5 Dec: the title or picture gave the answer away",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
@@ -1651,18 +1618,18 @@
         "puzzle_voice": 2.273,
         "template": 2
       },
-      "loop_polished": true,
-      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-025/CM-L1-025.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-025/CM-L1-025.jpg",
       "review_score": 10.0,
       "duration_s": 25.2,
       "audio_script": "Only 67 percent get this right.\nWhat has a head and a tail but no body?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nA coin! <break time='400ms'/> Heads on one side, tails on the other.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 15:06"
+      "last_built": "2026-12-05 15:06",
+      "title": "NO BODY AT ALL",
+      "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-025/CM-L1-025.mp4",
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-025/CM-L1-025.jpg"
     },
     {
       "id": "CM-L2-025",
       "level": 2,
-      "status": "Rendered",
+      "status": "Ready to build",
       "puzzle": "In a race you overtake the person in second place. What place are you in?",
       "answer": "Second",
       "reason": "You take their place, not first.",
@@ -1678,7 +1645,7 @@
       "answer_check_hash": "975c5086ddbb",
       "answer_checked_at": "2026-12-05 15:46",
       "fix": null,
-      "note": "",
+      "note": "Rebuild 5 Dec: the title or picture gave the answer away",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
@@ -1707,50 +1674,13 @@
         "puzzle_voice": 4.493,
         "template": 2
       },
-      "loop_polished": true,
-      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-025/CM-L2-025.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-025/CM-L2-025.jpg",
       "review_score": 10.0,
       "duration_s": 31.1,
       "audio_script": "Only 42 percent solve this.\nIn a race you overtake the person in second place. What place are you in?\nPause the video, and drop your answer in the comments.\nThe answer is...\nSecond! <break time='400ms'/> You take their place, not first.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 15:06"
-    },
-    {
-      "id": "CM-L3-004",
-      "level": 3,
-      "slot": "2026-12-17 · 19:00",
-      "status": "Ready to build",
-      "type": "picture_equation",
-      "rows": [
-        "📦 + 📦 = $200",
-        "📦 × 🏷️ = $80",
-        "📦x5 × 🏷️ = ?"
-      ],
-      "puzzle": "Two boxes cost 200 dollars. One box with the discount tag costs 80. What do five boxes cost with the tag?",
-      "answer": "$400",
-      "reason": "Box = $100. The tag means 20% off (× 0.8). 5 × $100 × 0.8 = $400.",
-      "title": "THE DISCOUNT TAG",
-      "source": "Original",
-      "publish_date": "2026-12-17",
-      "publish_time": "19:00",
-      "answer_emoji": "🎯",
-      "answer_check": "OK",
-      "gemini_answer": "400",
-      "answer_check_hash": "88687d541cc4",
-      "answer_checked_at": "2026-12-05 15:40",
-      "review_score": 6.0,
-      "fix": {
-        "kind": "video",
-        "score": 6.0,
-        "issues": [
-          "The puzzle is ambiguous: the tag's value is not defined, making the '20% off' assumption arbitrary.",
-          "The visual representation of the final equation is confusing because it implies multiplying 5 boxes by a tag, rather than applying a discount to the total.",
-          "The logic relies on an unstated premise that the tag represents a specific percentage, which is not a standard puzzle convention."
-        ]
-      },
-      "fix_attempts": 1,
-      "note": "Review 6.0: The puzzle is ambiguous: the tag's value is not defined, making the '20% off' assumption arbitrary.; The visual representation of the final equation is confusing because it implies -> auto-fix #1 queued",
-      "last_built": "2026-12-05 15:06"
+      "last_built": "2026-12-05 15:06",
+      "title": "THE RACE TRAP",
+      "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-025/CM-L2-025.mp4",
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-025/CM-L2-025.jpg"
     },
     {
       "id": "CM-L1-026",
@@ -1864,44 +1794,6 @@
       "last_built": "2026-12-05 15:06"
     },
     {
-      "id": "CM-L3-005",
-      "level": 3,
-      "slot": "2026-12-18 · 19:00",
-      "status": "Ready to build",
-      "type": "picture_equation",
-      "rows": [
-        "⛽ + ⛽ + ⛽ = $90",
-        "🚚 × ⛽ = $120",
-        "🚚x3 × ⛽ = ?"
-      ],
-      "puzzle": "Fleet fuel. Three fill-ups cost 90 dollars. One truck's weekly fuel is 120. What does the whole fleet cost?",
-      "answer": "$360",
-      "reason": "One fill-up = $30, so each truck uses 4 a week. Three trucks: 3 × 4 × $30 = $360.",
-      "title": "FLEET FUEL BILL",
-      "source": "Original",
-      "publish_date": "2026-12-18",
-      "publish_time": "19:00",
-      "answer_emoji": "🎯",
-      "answer_check": "OK",
-      "gemini_answer": "360",
-      "answer_check_hash": "f7a023a0a415",
-      "answer_checked_at": "2026-12-05 15:50",
-      "review_score": 6.0,
-      "fix": {
-        "kind": "video",
-        "score": 6.0,
-        "issues": [
-          "The puzzle logic is ambiguous: the visual shows 3 trucks, but the math assumes 3 trucks without explicitly defining the truck value in the second equation.",
-          "The second equation (Truck x Pump = 120) is mathematically unsolvable without knowing the value of the truck, making the puzzle confusing for the viewer.",
-          "The jump from '3 fill-ups = 90' to 'one truck uses 4 a week' is a massive leap in logic not supported by the provided visual information.",
-          "The puzzle relies on assumptions not present in the visual, which can frustrate the audience."
-        ]
-      },
-      "fix_attempts": 1,
-      "note": "Review 6.0: The puzzle logic is ambiguous: the visual shows 3 trucks, but the math assumes 3 trucks without explicitly defining the truck value in the second equation.; The second equation (Tr -> auto-fix #1 queued",
-      "last_built": "2026-12-05 15:06"
-    },
-    {
       "id": "CM-L1-001",
       "level": 1,
       "slot": "2026-12-20 · 09:00",
@@ -1923,47 +1815,9 @@
       "type": "Math",
       "title_hint": "Handshakes",
       "source": "Classic (tracker #31)",
-      "publish_date": "2026-12-20",
-      "slot": "2026-12-20 · 14:00",
-      "publish_time": "14:00"
-    },
-    {
-      "id": "CM-L3-006",
-      "level": 3,
-      "slot": "2026-12-19 · 19:00",
-      "status": "Ready to build",
-      "type": "picture_equation",
-      "rows": [
-        "📦x2 + 📦x2 = $40",
-        "🚚 − 📦x2 = $80",
-        "🚚 × ⏰ = $300",
-        "📦x3 + 🚚 × ⏰ = ?"
-      ],
-      "puzzle": "Boxes, a truck and hours of hire. Find each value, then work out the total on the last line.",
-      "answer": "$330",
-      "reason": "Box = $10, truck = $100, hire = 3 hours. 3 boxes = $30, then 30 + 100 × 3 = $330.",
-      "title": "HIRE COST",
-      "source": "Original",
       "publish_date": "2026-12-19",
-      "publish_time": "19:00",
-      "answer_emoji": "🎯",
-      "answer_check": "OK",
-      "gemini_answer": "330",
-      "answer_check_hash": "1e4e3d61550a",
-      "answer_checked_at": "2026-12-05 16:00",
-      "review_score": 6.0,
-      "fix": {
-        "kind": "video",
-        "score": 6.0,
-        "issues": [
-          "The puzzle is ambiguous: the alarm clock icon in the final line has a different time (3 o'clock) than the one in the third equation (which is not explicitly defined as a number), leading to potential confusion.",
-          "The visual representation of the alarm clock in the third equation is unclear; it is not immediately obvious that it represents the number 3.",
-          "The logic relies on visual counting of elements (like clock hands) which is a common but often frustrating trope for general audiences if not clearly indicated."
-        ]
-      },
-      "fix_attempts": 1,
-      "note": "Review 6.0: The puzzle is ambiguous: the alarm clock icon in the final line has a different time (3 o'clock) than the one in the third equation (which is not explicitly defined as a number), l -> auto-fix #1 queued",
-      "last_built": "2026-12-05 15:06"
+      "slot": "2026-12-19 · 19:00",
+      "publish_time": "19:00"
     },
     {
       "id": "CM-L1-002",
@@ -1987,15 +1841,15 @@
       "type": "Math trap",
       "title_hint": "Snail in a well",
       "source": "Classic (tracker #32)",
-      "publish_date": "2026-12-21",
-      "slot": "2026-12-21 · 14:00",
+      "publish_date": "2026-12-20",
+      "slot": "2026-12-20 · 14:00",
       "publish_time": "14:00",
       "trap": "10 days"
     },
     {
       "id": "CM-L3-007",
       "level": 3,
-      "slot": "2026-12-20 · 19:00",
+      "slot": "2026-12-16 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2008,7 +1862,7 @@
       "reason": "Each pile = $100 and growth = × 1.1. Two years: 100 × 1.1 × 1.1 = $121, not $120.",
       "title": "TWO YEARS OF GROWTH",
       "source": "Original",
-      "publish_date": "2026-12-20",
+      "publish_date": "2026-12-16",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
       "trap": "$120"
@@ -2035,15 +1889,15 @@
       "type": "Trick",
       "title_hint": "Feathers or iron",
       "source": "Classic (tracker #33)",
-      "publish_date": "2026-12-22",
-      "slot": "2026-12-22 · 14:00",
-      "publish_time": "14:00",
+      "publish_date": "2026-12-20",
+      "slot": "2026-12-20 · 19:00",
+      "publish_time": "19:00",
       "trap": "The iron"
     },
     {
       "id": "CM-L3-008",
       "level": 3,
-      "slot": "2026-12-21 · 19:00",
+      "slot": "2026-12-17 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2056,7 +1910,7 @@
       "reason": "Each factory = 500 and a drop = × 0.9. Both: 1,000 × 0.9 × 0.9 = 810, not 800.",
       "title": "OUTPUT DROP",
       "source": "Original",
-      "publish_date": "2026-12-21",
+      "publish_date": "2026-12-17",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
       "trap": "800"
@@ -2083,14 +1937,14 @@
       "type": "Logic",
       "title_hint": "Knights and knaves",
       "source": "Classic (tracker #34)",
-      "publish_date": "2026-12-23",
-      "slot": "2026-12-23 · 14:00",
+      "publish_date": "2026-12-21",
+      "slot": "2026-12-21 · 14:00",
       "publish_time": "14:00"
     },
     {
       "id": "CM-L3-009",
       "level": 3,
-      "slot": "2026-12-22 · 19:00",
+      "slot": "2026-12-18 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2103,7 +1957,7 @@
       "reason": "Each invoice = $500, shipping = $120, charged once per order: 1,500 + 120 = $1,620.",
       "title": "THE SHIPPING CHARGE",
       "source": "Original",
-      "publish_date": "2026-12-22",
+      "publish_date": "2026-12-18",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
@@ -2137,20 +1991,20 @@
       "type": "Logic",
       "title_hint": "Heavy ball",
       "source": "Classic (tracker #35)",
-      "publish_date": "2026-12-23",
-      "slot": "2026-12-23 · 19:00",
+      "publish_date": "2026-12-21",
+      "slot": "2026-12-21 · 19:00",
       "publish_time": "19:00"
     },
     {
       "id": "CM-L2-001",
       "level": 2,
-      "slot": "2026-12-24 · 14:00",
+      "slot": "2026-12-22 · 14:00",
       "status": "Ready to build",
       "puzzle": "Three friends; one ate the last samosa. Asha: \"Bilal ate it.\" Bilal: \"I didn't.\" Chen: \"I didn't.\" Only one of them is telling the truth. Who ate it?",
       "answer": "Chen",
       "reason": "If Chen ate it, only Bilal's statement is true. Any other culprit makes two statements true.",
       "source": "Original",
-      "publish_date": "2026-12-24",
+      "publish_date": "2026-12-22",
       "publish_time": "14:00"
     },
     {
@@ -2176,19 +2030,19 @@
     {
       "id": "CM-L2-004",
       "level": 2,
-      "slot": "2026-12-24 · 19:00",
+      "slot": "2026-12-22 · 19:00",
       "status": "Ready to build",
       "puzzle": "In 12 hours, how many times do a clock's hour and minute hands overlap?",
       "answer": "11",
       "reason": "They overlap about every 65.5 minutes, not every hour, so there is no overlap between 11:00 and 1:00 except at 12:00.",
       "source": "Original",
-      "publish_date": "2026-12-24",
+      "publish_date": "2026-12-22",
       "publish_time": "19:00"
     },
     {
       "id": "CM-L2-005",
       "level": 2,
-      "slot": "2026-12-25 · 14:00",
+      "slot": "2026-12-23 · 14:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2202,7 +2056,7 @@
       "reason": "Apple = 10, each banana = 1. The last bunch has 3 bananas, and multiply first: 10 + 3 × 10 = 40.",
       "title": "COUNT THE BANANAS",
       "source": "Original",
-      "publish_date": "2026-12-25",
+      "publish_date": "2026-12-23",
       "publish_time": "14:00",
       "last_built": "2026-12-04 21:12",
       "answer_emoji": "🎯"
@@ -2210,7 +2064,7 @@
     {
       "id": "CM-L2-006",
       "level": 2,
-      "slot": "2026-12-25 · 19:00",
+      "slot": "2026-12-23 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2224,7 +2078,7 @@
       "reason": "Pizza = 8, burger = 6, fries = 4. Multiply first: 8 + 6 × 4 = 32. Most people say 56.",
       "title": "FAST FOOD MATHS",
       "source": "Original",
-      "publish_date": "2026-12-25",
+      "publish_date": "2026-12-23",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
       "trap": "56"
@@ -2232,7 +2086,7 @@
     {
       "id": "CM-L2-007",
       "level": 2,
-      "slot": "2026-12-26 · 19:00",
+      "slot": "2026-12-24 · 14:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2245,14 +2099,14 @@
       "reason": "Each book = 5, each pencil = 2. The last stack has only 2 books: 10 − 2 = 8.",
       "title": "COUNT THE STACK",
       "source": "Original",
-      "publish_date": "2026-12-26",
-      "publish_time": "19:00",
+      "publish_date": "2026-12-24",
+      "publish_time": "14:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-008",
       "level": 2,
-      "slot": "2026-12-27 · 19:00",
+      "slot": "2026-12-24 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2266,7 +2120,7 @@
       "reason": "Cupcake = 6, cookie = 4, donut = 2. Multiply first: 6 + 4 × 2 = 14. Most people say 20.",
       "title": "SWEET ORDER",
       "source": "Original",
-      "publish_date": "2026-12-27",
+      "publish_date": "2026-12-24",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
       "trap": "20"
@@ -2274,7 +2128,7 @@
     {
       "id": "CM-L2-009",
       "level": 2,
-      "slot": "2026-12-28 · 19:00",
+      "slot": "2026-12-25 · 14:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2288,14 +2142,14 @@
       "reason": "Each star = 2, moon = 5, sun = 9. Two stars = 4, then 9 + 4 × 5 = 29.",
       "title": "SKY MATHS",
       "source": "Original",
-      "publish_date": "2026-12-28",
-      "publish_time": "19:00",
+      "publish_date": "2026-12-25",
+      "publish_time": "14:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-010",
       "level": 2,
-      "slot": "2026-12-29 · 19:00",
+      "slot": "2026-12-25 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2309,14 +2163,14 @@
       "reason": "Car = 10, bike = 3, scooter = 2. Divide first: 10 ÷ 2 + 3 = 8.",
       "title": "ON THE ROAD",
       "source": "Original",
-      "publish_date": "2026-12-29",
+      "publish_date": "2026-12-25",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-011",
       "level": 2,
-      "slot": "2026-12-30 · 19:00",
+      "slot": "2026-12-26 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2330,14 +2184,14 @@
       "reason": "Each gift = 5, balloon = 3. Three gifts = 15, then 15 + 3 × 5 = 30.",
       "title": "PARTY MATHS",
       "source": "Original",
-      "publish_date": "2026-12-30",
+      "publish_date": "2026-12-26",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-007",
       "level": 1,
-      "slot": "2026-12-31 · 19:00",
+      "slot": "2027-01-01 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2350,14 +2204,14 @@
       "reason": "Star = 5, moon = 4, so 4 × 5 = 20.",
       "title": "STARS AND MOONS",
       "source": "Original",
-      "publish_date": "2026-12-31",
+      "publish_date": "2027-01-01",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-008",
       "level": 1,
-      "slot": "2027-01-01 · 19:00",
+      "slot": "2027-01-02 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2370,14 +2224,14 @@
       "reason": "Donut = 5, cookie = 3, so 3 + 3 + 5 = 11.",
       "title": "SNACK MATHS",
       "source": "Original",
-      "publish_date": "2027-01-01",
+      "publish_date": "2027-01-02",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-009",
       "level": 1,
-      "slot": "2027-01-02 · 19:00",
+      "slot": "2027-01-03 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2390,14 +2244,14 @@
       "reason": "Football = 8, basketball = 5, so 5 + 8 = 13.",
       "title": "BALL GAME",
       "source": "Original",
-      "publish_date": "2027-01-02",
+      "publish_date": "2027-01-03",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-010",
       "level": 1,
-      "slot": "2027-01-03 · 19:00",
+      "slot": "2027-01-04 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -2410,7 +2264,7 @@
       "reason": "Cat = 10, dog = 7, so 10 − 7 = 3.",
       "title": "CATS VS DOGS",
       "source": "Original",
-      "publish_date": "2027-01-03",
+      "publish_date": "2027-01-04",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
@@ -2432,9 +2286,9 @@
         "type": "matchsticks",
         "text": "0+4=4"
       },
-      "publish_date": "2027-01-04",
+      "publish_date": "2026-12-27",
       "publish_time": "19:00",
-      "slot": "2027-01-04 · 19:00"
+      "slot": "2026-12-27 · 19:00"
     },
     {
       "id": "CM-L2-033",
@@ -2450,9 +2304,9 @@
         "type": "triangle_lines",
         "lines": 2
       },
-      "publish_date": "2027-01-05",
+      "publish_date": "2026-12-28",
       "publish_time": "19:00",
-      "slot": "2027-01-05 · 19:00"
+      "slot": "2026-12-28 · 19:00"
     },
     {
       "id": "CM-L2-034",
@@ -2494,9 +2348,9 @@
           ]
         ]
       },
-      "publish_date": "2027-01-06",
+      "publish_date": "2026-12-29",
       "publish_time": "19:00",
-      "slot": "2027-01-06 · 19:00"
+      "slot": "2026-12-29 · 19:00"
     },
     {
       "id": "CM-L2-035",
@@ -2514,9 +2368,9 @@
         "cols": 8,
         "checker": true
       },
-      "publish_date": "2027-01-07",
+      "publish_date": "2026-12-30",
       "publish_time": "19:00",
-      "slot": "2027-01-07 · 19:00"
+      "slot": "2026-12-30 · 19:00"
     },
     {
       "id": "CM-L2-036",
@@ -2574,9 +2428,9 @@
           ]
         ]
       },
-      "publish_date": "2027-01-08",
+      "publish_date": "2026-12-31",
       "publish_time": "19:00",
-      "slot": "2027-01-08 · 19:00"
+      "slot": "2026-12-31 · 19:00"
     }
   ],
   "removed_in_review": [
@@ -2609,6 +2463,38 @@
       "puzzle": "Two strawberries make eighteen. Two cherries make six. What is a strawberry divided by a cherry?",
       "answer": "3",
       "why": "Ambiguous: the cherry emoji shows TWO cherries, so 'two cherries make six' can be read as four cherries.",
+      "date": "2026-12-05",
+      "by": "Claude review"
+    },
+    {
+      "id": "CM-L3-003",
+      "puzzle": "Delivery costs. Two trucks cost 800 dollars a day. Two packs of three boxes cost 60. What does the last line cost?",
+      "answer": "$500",
+      "why": "Picture-equation notation ('5 boxes x 2') can be read two ways; Gemini picture review 7/10, confusing in a Short.",
+      "date": "2026-12-05",
+      "by": "Claude review"
+    },
+    {
+      "id": "CM-L3-004",
+      "puzzle": "Two boxes cost 200 dollars. One box with the discount tag costs 80. What do five boxes cost with the tag?",
+      "answer": "$400",
+      "why": "Ambiguous: the tag's value is never defined, so '20% off' has to be assumed; picture review 6/10.",
+      "date": "2026-12-05",
+      "by": "Claude review"
+    },
+    {
+      "id": "CM-L3-005",
+      "puzzle": "Fleet fuel. Three fill-ups cost 90 dollars. One truck's weekly fuel is 120. What does the whole fleet cost?",
+      "answer": "$360",
+      "why": "Ambiguous picture equation (truck x fuel with groups of trucks); picture review 6/10.",
+      "date": "2026-12-05",
+      "by": "Claude review"
+    },
+    {
+      "id": "CM-L3-006",
+      "puzzle": "Boxes, a truck and hours of hire. Find each value, then work out the total on the last line.",
+      "answer": "$330",
+      "why": "The alarm-clock emoji shows a time that clashes with the sum, and the groups notation is unclear; picture review 6/10.",
       "date": "2026-12-05",
       "by": "Claude review"
     }

@@ -78,6 +78,30 @@ def no_spoilers(emojis, p):
     return out
 
 
+NUMBER_WORDS = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six",
+                "7": "seven", "8": "eight", "9": "nine", "10": "ten", "11": "eleven", "12": "twelve",
+                "20": "twenty", "100": "hundred"}
+COMMON = {"what", "that", "this", "with", "from", "have", "your", "they", "them", "then", "than", "there", "where",
+          "which", "will", "would", "puzzle", "riddle", "trap", "time", "test", "game", "math"}
+
+
+def title_spoils(title, p):
+    """True when the teaser title gives the answer away, e.g. "THE HIDDEN TWELVE" for "All 12",
+    "PASSING THE SECOND" for "Second place", "HEADS OR TAILS" for "A coin" (synonym list below)."""
+    ans = str(p.get("answer", "")).lower()
+    for d, w in NUMBER_WORDS.items():
+        ans = re.sub(rf"\b{d}\b", f" {w} ", ans)
+    stem = lambda w: w[:-1] if w.endswith("s") and len(w) > 4 else w  # noqa: E731
+    aw = {stem(w) for w in re.findall(r"[a-z]+", ans) if len(w) > 3 and w not in COMMON}
+    tw = {stem(w) for w in re.findall(r"[a-z]+", str(title).lower()) if len(w) > 3 and w not in COMMON}
+    hints = {"coin": {"head", "tail", "heads", "tails"}, "clock": {"hand", "hands", "tick"},
+             "echo": {"echo"}, "footstep": {"step", "steps", "foot", "feet"}}
+    for a in aw:
+        if hints.get(a, set()) & {w for w in re.findall(r"[a-z]+", str(title).lower())}:
+            return True
+    return bool(aw & tw)
+
+
 def pick_emojis(p, use_gemini=True):
     """1-3 emoji that picture the puzzle. Bank override: "visual_emojis": ["📓", "🖊️"]."""
     if p.get("visual_emojis"):
@@ -173,6 +197,10 @@ def visual_plan(p, use_gemini=True):
         nums = re.findall(r"\d[\d,.]*", p["answer"])
         if not (len(nums) == 1 and nums[0].isdigit() and len(nums[0]) == 1 and len(ae.replace("\ufe0f", "").replace("\u20e3", "")) == 1):
             plan["answer_emoji"] = "🎯"
+    if plan.get("answer_emoji"):                  # the answer picture never appears among the puzzle pictures
+        plan["emojis"] = [e for e in plan["emojis"] if e != plan["answer_emoji"]] or ["🤔", "❓"]
+    if plan.get("title") and title_spoils(plan["title"], p):
+        plan["title"] = None                       # falls back to the neutral teaser
     if not plan["answer_emoji"]:
         a = p["answer"].lower()
         plan["answer_emoji"] = "💵" if "$" in a or "cent" in a else ("🔢" if re.search(r"\d", a) else "💡")

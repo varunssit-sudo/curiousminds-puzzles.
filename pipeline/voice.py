@@ -145,7 +145,7 @@ def spoken_money(text):
 SYMBOLS = [("→", " to "), ("->", " to "), ("×", " times "), ("÷", " divided by "), ("²", " squared"),
            ("³", " cubed"), (" = ", " equals "), ("=", " equals "), (" + ", " plus "), (" − ", " minus "),
            ("%", " percent"), ("&", " and "), ("≈", " about "), ("…", "..."), ("–", ", "), ("—", ", "),
-           (" v ", " versus "), ("½", " a half"), ("¼", " a quarter")]
+           (" v ", " versus "), ("½", " a half"), ("¼", " a quarter"), ("°", " degrees")]
 
 
 def spoken_text(text):
