@@ -1,2 +1,2 @@
---only CM-L2-002 --kind image --platform facebook
-Fri Dec  4 20:32:01 +04 2026
+--only CM-L1-012 --kind reel
+Sat Dec  5 10:00:28 +04 2026 late 09:00 slot
