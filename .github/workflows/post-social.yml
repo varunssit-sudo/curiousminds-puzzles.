@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: social-posting
@@ -34,11 +35,14 @@ jobs:
       - name: Send today's videos to Make
         env:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           ONLY: ${{ github.event.inputs.only }}
         run: |
           ARGS=""
           if [ -n "$ONLY" ]; then ARGS="--only $ONLY"; fi
-          if [ "${{ github.event.schedule }}" = "3 8 * * *" ]; then ARGS="--kind image"; fi
           if [ "${{ github.event_name }}" = "push" ]; then ARGS="$(head -n1 samples/social.trigger)"; fi
           python pipeline/post_social.py $ARGS
       - name: Save tracker

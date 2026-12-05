@@ -1,4 +1,4 @@
-"""Tells Varun what needs his hand on YouTube, as a GitHub issue assigned to him (GitHub emails him).
+"""Tells Varun what needs his hand (YouTube, Instagram, Facebook), as a GitHub issue assigned to him (GitHub emails him).
 
 After every YouTube upload run:
   1. Checks on YouTube which uploaded reels are still Private (until the API audit is approved, every
@@ -7,7 +7,8 @@ After every YouTube upload run:
   2. Lists reels YouTube refused (daily upload limit or another error). They stay Rendered and are
      retried automatically at the next upload run; the issue gives the file link in case he wants
      to upload one by hand.
-One open issue, "YouTube: reels to make public", is kept up to date (created, edited, closed when nothing
+  3. Lists Instagram/Facebook posts that failed: still being retried, or given up after 5 tries.
+One open issue, "Curious Minds: needs your action", is kept up to date (created, edited, closed when nothing
 is left), so he gets one email when it opens and can tick items off in the Issues tab.
 """
 import datetime as dt
@@ -18,7 +19,7 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 DUBAI = ZoneInfo("Asia/Dubai")
-TITLE = "YouTube: reels to make public"
+TITLE = "Curious Minds: needs your action"
 OWNER = "varunssit-sudo"
 
 
@@ -63,6 +64,7 @@ def update(bank, today):
     refused = sorted((p for p in bank["puzzles"] if p.get("status") == "Rendered" and p.get("youtube_error")
                       and (p.get("publish_date") or "9999") <= today), key=slot)
 
+    social = sorted((p for p in bank["puzzles"] if p.get("social_error") or p.get("image_error")), key=slot)
     lines = []
     if private:
         lines += ["### Make these public in YouTube Studio (they are uploaded as Private)", ""]
@@ -76,7 +78,17 @@ def update(bank, today):
                   "Nothing to do unless you want to upload one by hand.", ""]
         lines += [f"- **{slot(p)}** {p['id']}: {p['youtube_error'][:140]} · [video file]({p.get('video_url', '')})"
                   for p in refused]
-    body = "\n".join(lines + ["", f"_Updated {now} Dubai by the upload workflow._"])
+    if social:
+        lines += ["", "### Instagram / Facebook posts that failed", "",
+                  "Skipped and tried again at the next hourly run (a reel that missed its day is retried from 09:00 "
+                  "the next day). After 5 failed tries it stops and needs a look, e.g. at the Make scenario.", ""]
+        for p in social:
+            for key, what in (("social_error", "Reel"), ("image_error", "Poster")):
+                if p.get(key):
+                    tries = p.get(f"{key}_tries", 0)
+                    state = "GAVE UP, needs a look" if tries >= 5 else f"retrying ({tries}/5)"
+                    lines.append(f"- **{slot(p)}** {p['id']} {what}: {state} · {p[key][:120]}")
+    body = "\n".join(lines + ["", f"_Updated {now} Dubai by the posting pipeline._"])
 
     if not os.environ.get("GITHUB_ACTIONS"):
         print(body)
@@ -90,7 +102,8 @@ def update(bank, today):
     elif lines:
         _gh("api", "-X", "PATCH", f"repos/{repo}/issues/{found[0]}", "-f", f"body={body}")
         _gh("api", f"repos/{repo}/issues/{found[0]}/comments", "-f",
-            f"body=Updated: {len(private)} to make public, {len(refused)} refused by YouTube.")
+            f"body=Updated: {len(private)} to make public, {len(refused)} refused by YouTube, "
+            f"{len(social)} social posts failing.")
     elif found:
         _gh("api", "-X", "PATCH", f"repos/{repo}/issues/{found[0]}", "-f", f"body={body}\n\nAll done.",
             "-f", "state=closed")
