@@ -21,7 +21,7 @@ KEYWORDS = [
     (r"train", "🚆"), (r"car\b|drive", "🚗"), (r"door|guard", "🚪"), (r"switch|bulb|light", "💡"),
     (r"brother|sister|family|father|son", "👨‍👩‍👧"), (r"sheep", "🐑"), (r"snail|well", "🐌"),
     (r"coin", "🪙"), (r"match", "🔥"), (r"key", "🔑"), (r"towel|water", "💧"), (r"rope|burn", "🧵"),
-    (r"day|week|calendar|month", "📅"), (r"lily|pond|lake", "🪷"), (r"machine|widget", "⚙️"),
+    (r"day|week|calendar|month", "🗓️"), (r"lily|pond|lake", "🪷"), (r"machine|widget", "⚙️"),
 ]
 
 
@@ -145,7 +145,7 @@ def sequence(text):
     return items[:7]
 
 
-INLINE_SKIP = {"💵", "⏰", "📅", "📊", "📈", "🏷️", "👨‍👩‍👧"}   # too generic to sit next to a word
+INLINE_SKIP = {"💵", "⏰", "📅", "🗓️", "📊", "📈", "🏷️", "👨‍👩‍👧"}   # too generic to sit next to a word
 
 
 def inline_emoji(word):
@@ -197,6 +197,10 @@ def visual_plan(p, use_gemini=True):
         nums = re.findall(r"\d[\d,.]*", p["answer"])
         if not (len(nums) == 1 and nums[0].isdigit() and len(nums[0]) == 1 and len(ae.replace("\ufe0f", "").replace("\u20e3", "")) == 1):
             plan["answer_emoji"] = "🎯"
+    # Twemoji's 📅 prints a date ("JUL 17") that viewers read as a clue; the plain spiral calendar has none
+    plan["emojis"] = ["🗓️" if e == "📅" else e for e in plan["emojis"]]
+    if plan.get("answer_emoji") == "📅":
+        plan["answer_emoji"] = "🗓️"
     if plan.get("answer_emoji"):                  # the answer picture never appears among the puzzle pictures
         plan["emojis"] = [e for e in plan["emojis"] if e != plan["answer_emoji"]] or ["🤔", "❓"]
     if plan.get("title") and title_spoils(plan["title"], p):

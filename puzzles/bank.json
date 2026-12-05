@@ -1328,7 +1328,7 @@
     {
       "id": "CM-L2-022",
       "level": 2,
-      "status": "Rendered",
+      "status": "Ready to build",
       "puzzle": "How many months have 28 days?",
       "answer": "All 12",
       "reason": "Every month has at least 28 days.",
@@ -1344,7 +1344,7 @@
       "answer_check_hash": "e6b845e81579",
       "answer_checked_at": "2026-12-05 15:11",
       "fix": null,
-      "note": "",
+      "note": "Re-render: plain calendar picture instead of the dated 📅",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
@@ -1382,7 +1382,11 @@
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.jpg",
       "loop_polished": true,
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.jpg"
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.jpg",
+      "visual_emojis": [
+        "🗓️",
+        "❓"
+      ]
     },
     {
       "id": "CM-L3-001",
@@ -2048,7 +2052,7 @@
     {
       "id": "CM-L2-028",
       "level": 2,
-      "status": "Rendered",
+      "status": "Ready to build",
       "puzzle": "A snail climbs 3 m up a 10 m well each day and slips 2 m each night. How many days to get out?",
       "answer": "8 days",
       "reason": "After 7 days it is at 7 m; on day 8 it climbs 3 m and is out.",
@@ -2068,9 +2072,9 @@
         "🐌",
         "🕳️"
       ],
-      "answer_emoji": "📅",
+      "answer_emoji": "🗓️",
       "fix": null,
-      "note": "",
+      "note": "Re-render: plain calendar picture instead of the dated 📅",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
