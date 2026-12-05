@@ -1,37 +1,44 @@
-step: build | puzzles: CM-L1-014, CM-L1-017, CM-L1-018, CM-L1-019
-CM-L1-014 (level 1)
-  answer check: OK (Gemini: Footsteps)
-  visuals: 🔍 🤔 | answer 👣 | title LEAVE THEM BEHIND
-  picture review (silent draft, before voicing): 10.0/10 []
-  voice: hook 2.8s, puzzle 3.6s, prompt 3.1s, reveal_intro 1.5s, reveal 4.2s, outro 1.7s
-  render: 26.9s -> CM-L1-014.mp4
-  image post: CM-L1-014.jpg
+step: build | puzzles: CM-L3-017, CM-L1-020, CM-L2-020, CM-L3-018, CM-L1-021
+CM-L3-017 (level 3)
+  answer check: OK (Gemini: $16,666.67)
+  visuals: 📊 💰 📉 | answer 💰 | title THE REMAINING SLICE
+  picture review (silent draft, before voicing): 9.0/10 ["The math logic is sound, but the phrasing 'What does each of the other 12 get on average?' implies an equal distribution which is a mathematical assumption rather than a business certainty.", "The voiceover says 'one dollarM' instead of 'one million dollars', which is a minor audio error."]
+  voice: hook 2.1s, puzzle 7.8s, prompt 3.1s, reveal_intro 1.5s, reveal 7.5s, outro 2.4s
+  render: 43.7s -> CM-L3-017.mp4
+  image post: CM-L3-017.jpg
+  audio review: 6.0/10 ['one dollarM spend']
+CM-L1-020 (level 1)
+  answer check: OK (Gemini: A comb)
+  visuals: 💇 🧴 | answer 🪮 | title MANY TEETH, NO BITE
+  picture review (silent draft, before voicing): 9.0/10 ['The emoji choice (person with scissors and lotion bottle) is confusing and does not relate to the riddle answer.', 'The timer is slightly small compared to the text, but still readable.']
+  voice: hook 2.6s, puzzle 2.5s, prompt 3.1s, reveal_intro 1.5s, reveal 2.9s, outro 1.7s
+  render: 24.3s -> CM-L1-020.mp4
+  image post: CM-L1-020.jpg
   audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.mp4
-CM-L1-017 (level 1)
-  answer check: OK (Gemini: A clock)
-  visuals: 👐 🤔 | answer ⏰ | title HANDS WITHOUT CLAPS
-  picture review (silent draft, before voicing): 10.0/10 []
-  voice: hook 2.3s, puzzle 2.1s, prompt 3.1s, reveal_intro 1.5s, reveal 3.5s, outro 2.4s
-  render: 24.2s -> CM-L1-017.mp4
-  image post: CM-L1-017.jpg
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-020/CM-L1-020.mp4
+CM-L2-020 (level 2)
+  answer check: OK (Gemini: 4 litres)
+  visuals: 🫙 💧 | answer 💧 | title THE PERFECT MEASURE
+  picture review (silent draft, before voicing): 9.0/10 ['The explanation text is slightly dense and could be broken into smaller steps for better readability.', "The '4 left' phrasing in the reveal is slightly informal compared to the rest of the professional layout."]
+  voice: hook 2.3s, puzzle 4.8s, prompt 3.1s, reveal_intro 1.5s, reveal 14.3s, outro 2.4s
+  render: 42.7s -> CM-L2-020.mp4
+  image post: CM-L2-020.jpg
   audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.mp4
-CM-L1-018 (level 1)
-  answer check: OK (Gemini: A stamp)
-  visuals: 🌍 📐 | answer ✉️ | title WORLD IN CORNERS
-  picture review (silent draft, before voicing): 10.0/10 []
-  voice: hook 2.7s, puzzle 3.2s, prompt 3.1s, reveal_intro 1.5s, reveal 4.3s, outro 1.7s
-  render: 26.5s -> CM-L1-018.mp4
-  image post: CM-L1-018.jpg
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-020/CM-L2-020.mp4
+CM-L3-018 (level 3)
+  answer check: OK (Gemini: 500)
+  visuals: 📈 💰 ⚖️ | answer 5️⃣ | title THE BREAKEVEN POINT
+  picture review (silent draft, before voicing): 8.0/10 ["The reveal frame contains a confusing '5' graphic that is not explained and contradicts the correct answer of 500.", "The audio script says '500!' but the visual shows '500' and a separate '5' box, which is visually distracting and potentially misleading."]
+  voice: hook 2.3s, puzzle 9.2s, prompt 3.1s, reveal_intro 1.5s, reveal 6.7s, outro 1.7s
+  render: 44.5s -> CM-L3-018.mp4
+  image post: CM-L3-018.jpg
+  audio review: 6.0/10 ["The speaker says '500' instead of '500!'"]
+CM-L1-021 (level 1)
+  answer check: OK (Gemini: Age)
+  visuals: 🎈 ☁️ | answer 🎂 | title ALWAYS CLIMBING HIGHER
+  picture review (silent draft, before voicing): 9.0/10 ["The hook text 'Always climbing higher' is slightly disconnected from the riddle 'What goes up but never comes down?'", 'The visual of the balloon and cloud in the riddle frame might distract or lead viewers toward incorrect physical answers.']
+  voice: hook 2.8s, puzzle 2.3s, prompt 3.1s, reveal_intro 1.5s, reveal 3.5s, outro 2.4s
+  render: 24.9s -> CM-L1-021.mp4
+  image post: CM-L1-021.jpg
   audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.mp4
-CM-L1-019 (level 1)
-  answer check: OK (Gemini: A bottle)
-  visuals: 🧣 🤔 | answer 🍾 | title NECK NO HEAD
-  picture review (silent draft, before voicing): 9.0/10 ["The hook text 'NECK NO HEAD' is slightly grammatically awkward compared to the spoken question", 'The scarf emoji in the puzzle frame is a bit confusing as it is not a standard answer to the riddle']
-  voice: hook 2.8s, puzzle 1.8s, prompt 3.1s, reveal_intro 1.5s, reveal 7.8s, outro 2.4s
-  render: 28.7s -> CM-L1-019.mp4
-  image post: CM-L1-019.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.mp4
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-021/CM-L1-021.mp4

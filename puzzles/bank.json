@@ -809,12 +809,28 @@
       "source": "Classic (tracker #43)",
       "publish_date": "2026-12-12",
       "slot": "2026-12-12 · 19:00",
-      "publish_time": "19:00"
+      "publish_time": "19:00",
+      "answer_check": "OK",
+      "gemini_answer": "$16,666.67",
+      "answer_check_hash": "05cd3229034e",
+      "answer_checked_at": "2026-12-05 13:17",
+      "audio_review": 6.0,
+      "review_score": 9.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "one dollarM spend"
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Audio review 6.0: one dollarM spend -> auto-fix #1 queued",
+      "last_built": "2026-12-05 13:17"
     },
     {
       "id": "CM-L1-020",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What has many teeth but can't bite?",
       "answer": "A comb",
       "reason": "Its teeth are for hair.",
@@ -823,12 +839,53 @@
       "source": "Classic (tracker #9)",
       "publish_date": "2026-12-13",
       "slot": "2026-12-13 · 09:00",
-      "publish_time": "09:00"
+      "publish_time": "09:00",
+      "answer_check": "OK",
+      "gemini_answer": "A comb",
+      "answer_check_hash": "ac669b746585",
+      "answer_checked_at": "2026-12-05 13:23",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.936
+        ],
+        "puzzle": [
+          2.936,
+          5.892
+        ],
+        "timer": [
+          5.892,
+          14.848
+        ],
+        "reveal": [
+          14.848,
+          20.689
+        ],
+        "outro": [
+          20.689,
+          24.289
+        ],
+        "total": 24.289,
+        "cd_delay": 3.556,
+        "ans_t": 16.863,
+        "puzzle_voice": 2.456,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-020/CM-L1-020.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-020/CM-L1-020.jpg",
+      "review_score": 9.0,
+      "duration_s": 24.3,
+      "audio_script": "Only 67 percent get this right.\nWhat has many teeth but can't bite?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA comb! <break time='400ms'/> Its teeth are for hair.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 13:17"
     },
     {
       "id": "CM-L2-020",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "You have a 3-litre and a 5-litre jug. Measure exactly 4 litres.",
       "answer": "Fill 5, pour into 3 (2 left). Empty 3, pour the 2 in. Fill 5, top up 3. 4 left.",
       "reason": "Topping up the 3-litre jug takes exactly 1 litre.",
@@ -837,7 +894,48 @@
       "source": "Classic (tracker #24)",
       "publish_date": "2026-12-13",
       "slot": "2026-12-13 · 14:00",
-      "publish_time": "14:00"
+      "publish_time": "14:00",
+      "answer_check": "OK",
+      "gemini_answer": "4 litres",
+      "answer_check_hash": "35d8e0cfd260",
+      "answer_checked_at": "2026-12-05 13:25",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          7.955
+        ],
+        "timer": [
+          7.955,
+          21.912
+        ],
+        "reveal": [
+          21.912,
+          39.09
+        ],
+        "outro": [
+          39.09,
+          42.69
+        ],
+        "total": 42.69,
+        "cd_delay": 3.556,
+        "ans_t": 23.901,
+        "puzzle_voice": 4.833,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-020/CM-L2-020.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-020/CM-L2-020.jpg",
+      "review_score": 9.0,
+      "duration_s": 42.7,
+      "audio_script": "Only 42 percent solve this.\nYou have a 3-litre and a 5-litre jug. Measure exactly 4 litres.\nPause the video, and drop your answer in the comments.\nAnd the answer...\nFill 5, pour into 3 (2 left). Empty 3, pour the 2 in. Fill 5, top up 3. 4 left! <break time='400ms'/> Topping up the 3-litre jug takes exactly 1 litre.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 13:17"
     },
     {
       "id": "CM-L3-018",
@@ -851,12 +949,28 @@
       "source": "Classic (tracker #44)",
       "publish_date": "2026-12-13",
       "slot": "2026-12-13 · 19:00",
-      "publish_time": "19:00"
+      "publish_time": "19:00",
+      "answer_check": "OK",
+      "gemini_answer": "500",
+      "answer_check_hash": "26474a83f4aa",
+      "answer_checked_at": "2026-12-05 13:30",
+      "audio_review": 6.0,
+      "review_score": 8.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "The speaker says '500' instead of '500!'"
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Audio review 6.0: The speaker says '500' instead of '500!' -> auto-fix #1 queued",
+      "last_built": "2026-12-05 13:17"
     },
     {
       "id": "CM-L1-021",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What goes up but never comes down?",
       "answer": "Your age",
       "reason": "It only ever increases.",
@@ -865,7 +979,48 @@
       "source": "Classic (tracker #10)",
       "publish_date": "2026-12-14",
       "slot": "2026-12-14 · 09:00",
-      "publish_time": "09:00"
+      "publish_time": "09:00",
+      "answer_check": "OK",
+      "gemini_answer": "Age",
+      "answer_check_hash": "0572b685b7fd",
+      "answer_checked_at": "2026-12-05 13:36",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.171
+        ],
+        "puzzle": [
+          3.171,
+          5.944
+        ],
+        "timer": [
+          5.944,
+          14.9
+        ],
+        "reveal": [
+          14.9,
+          21.342
+        ],
+        "outro": [
+          21.342,
+          24.942
+        ],
+        "total": 24.942,
+        "cd_delay": 3.556,
+        "ans_t": 16.915,
+        "puzzle_voice": 2.273,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-021/CM-L1-021.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-021/CM-L1-021.jpg",
+      "review_score": 9.0,
+      "duration_s": 24.9,
+      "audio_script": "Only 71 percent get this right.\nWhat goes up but never comes down?\nPause the video, and drop your answer in the comments.\nThe answer is...\nYour age! <break time='400ms'/> It only ever increases.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 13:17"
     },
     {
       "id": "CM-L2-021",
