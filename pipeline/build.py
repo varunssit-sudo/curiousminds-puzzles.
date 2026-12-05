@@ -18,6 +18,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import traceback
@@ -49,6 +50,16 @@ def hook_for(p, tpl=None):
     return hp["line"].format(n=n), hp["screen"].format(n=n)
 
 
+def reveal_text(p, tpl):
+    """After a failed audio review the answer is spoken as its own sentence with a longer pause and no quote
+    marks, so the voice can't swallow or run it into the explanation (e.g. "Nine!" being skipped)."""
+    if not p.get("plain_reveal"):                 # "door." + "!" was voiced as "door.!": drop the answer's own end mark
+        return tpl["per_puzzle"]["reveal"].format(**{**p, "answer": p["answer"].rstrip(" .!?")})
+    strip = lambda t: re.sub(r"(?<!\w)'|'(?!\w)|[\"\u201c\u201d\u2018\u2019]", "",  # noqa: E731
+                             t).replace("!", ".").strip()
+    return f"The answer is: {strip(p['answer']).rstrip('.')}. <break time='800ms'/> {strip(p.get('reason', ''))}"
+
+
 def script_for(p, n):
     tpl = json.loads((ROOT / "config" / "script_template.json").read_text(encoding="utf-8"))
     sh = tpl["shared"]
@@ -57,7 +68,7 @@ def script_for(p, n):
         "puzzle": (spoken_text(tpl["per_puzzle"]["puzzle"].format(**p)), False),
         "prompt": (pick(sh["prompt"], n), True),
         "reveal_intro": (pick(sh["reveal_intro"], n), True),
-        "reveal": (spoken_text(tpl["per_puzzle"]["reveal"].format(**p)), False),
+        "reveal": (spoken_text(reveal_text(p, tpl)), False),
         "outro": (pick(sh["outro"], n), True),
     }
     return lines
@@ -134,8 +145,38 @@ def release(p, *paths, tag=None):
     return [f"https://github.com/{repo}/releases/download/{tag}/{x.name}" for x in paths]
 
 
+def apply_fix(p, log):
+    """Before rebuilding a puzzle that failed a review, change what caused it."""
+    fix = p.get("fix") or {}
+    if fix.get("kind") == "audio":
+        p["plain_reveal"] = True                  # fresh voice + answer as its own sentence (see reveal_text)
+        log(f"  fix #{p.get('fix_attempts', 1)}: audio, re-voicing with a plain reveal")
+    elif fix.get("kind") == "video":
+        new = gemini.tighten(p["puzzle"], p["answer"], p.get("reason", ""), fix.get("issues", []))
+        p.setdefault("original_text", {"puzzle": p["puzzle"], "reason": p.get("reason", "")})
+        p.update(new)                             # changed wording -> answer is checked again below
+        log(f"  fix #{p.get('fix_attempts', 1)}: video, wording tightened: {new['puzzle'][:70]} | {new['reason'][:60]}")
+
+
+def review_failed(p, kind, score, issues, cfg, extra=None):
+    """A review under min_score: queue an automatic fix and rebuild, up to max_fix_attempts, then stop for Varun."""
+    tries = p.get("fix_attempts", 0)
+    label = "Audio review" if kind == "audio" else "Review"
+    detail = f"{label} {score}: {'; '.join(issues)[:180]}"
+    out = dict(extra or {})
+    if tries < cfg["review"].get("max_fix_attempts", 3):
+        out.update({"status": "Ready to build", "fix": {"kind": kind, "score": score, "issues": issues[:5]},
+                    "fix_attempts": tries + 1, "note": f"{detail} -> auto-fix #{tries + 1} queued"})
+    else:
+        out.update({"status": "Failed", "note": f"{detail} (still under {cfg['review']['min_score']} after "
+                                                f"{tries} fixes: needs a manual look)"})
+    return out
+
+
 def build_one(p, n, cfg, test=False, log=print, preview=False):
     level_cfg = cfg["levels"][str(p["level"])]
+    if p.get("fix") and not (test or preview):
+        apply_fix(p, log)
     from validate_answers import is_checked, run_check
     if is_checked(p):                             # already validated by validate_answers.py earlier in the run
         log(f"  answer check: OK, checked {p.get('answer_checked_at', '')} (Gemini: {p.get('gemini_answer', '')[:80]})")
@@ -169,12 +210,11 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
     score, issues = gemini.review(frames, script, level_cfg["name"])
     log(f"  review: {score}/10 {issues}")
     if score < cfg["review"]["min_score"]:
-        return {"status": "Failed", "note": f"Review score {score}: {'; '.join(issues)[:200]}", "video": str(mp4)}
+        return review_failed(p, "video", score, issues, cfg, {"video": str(mp4), "review_score": score})
     a_score, a_issues = gemini.review_audio(mp4, script)
     log(f"  audio review: {a_score}/10 {a_issues}")
     if a_score < cfg["review"]["min_score"]:
-        return {"status": "Failed", "note": f"Audio review {a_score}: {'; '.join(a_issues)[:200]}",
-                "audio_review": a_score}
+        return review_failed(p, "audio", a_score, a_issues, cfg, {"audio_review": a_score, "review_score": score})
 
     if preview:                                   # design check: no YouTube upload, video goes to a preview release
         url, img = release(p, mp4, jpg, tag=f"{p['id']}-preview") if os.environ.get("GITHUB_ACTIONS") else ("", "")
@@ -190,7 +230,8 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
     # normal run: render ahead and park the files on GitHub; publish_youtube.py uploads on the day
     url, img = release(p, mp4, jpg) if os.environ.get("GITHUB_ACTIONS") else ("", "")
     log(f"  rendered and stored: {url}")
-    return {"status": "Rendered", "video_url": url, "image_url": img, "review_score": score,
+    return {"status": "Rendered", "fix": None, "note": "", "audio_review": a_score,
+            "video_url": url, "image_url": img, "review_score": score,
             "duration_s": round(total, 1), "audio_script": "\n".join(t for t, _ in lines.values())}
 
 

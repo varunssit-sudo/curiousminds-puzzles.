@@ -119,3 +119,16 @@ def review_audio(media_path, script):
         if best[0] >= 8:
             break
     return best
+
+
+def tighten(puzzle, answer, reason, issues):
+    """Rewrite a puzzle's wording after a failed video review. The answer is never changed.
+    Returns {"puzzle": ..., "reason": ...}."""
+    prompt = ("A vertical puzzle Short failed its quality review. Rewrite the puzzle text and the explanation so the "
+              "issues below are fixed: plain, clear, easy to read on a phone, puzzle under 180 characters, "
+              "explanation one short sentence under 110 characters. Keep the SAME puzzle and the SAME answer; do not "
+              "add ages or real names; money in US dollars only.\n"
+              f"Puzzle: {puzzle}\nAnswer: {answer}\nExplanation: {reason}\nReview issues: {'; '.join(issues)}\n"
+              'Reply as JSON: {"puzzle": "...", "reason": "..."}')
+    data = json.loads(_call([{"text": prompt}], max_tokens=400, json_mode=True))
+    return {"puzzle": str(data.get("puzzle") or puzzle).strip(), "reason": str(data.get("reason") or reason).strip()}
