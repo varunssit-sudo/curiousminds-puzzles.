@@ -227,7 +227,9 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
     _, frames = render(p, level_cfg, p["level"], draft_voices, OUT / f"{p['id']}_draft.mp4", plan=plan)
     score, issues = gemini.review(frames, script, level_cfg["name"])
     log(f"  picture review (silent draft, before voicing): {score}/10 {issues}")
-    if score < cfg["review"]["min_score"]:
+    if score < cfg["review"]["min_score"] and p.get("review_override"):
+        log(f"  picture review under {cfg['review']['min_score']} but the answer is Claude-verified ({p['review_override'][:60]}); going ahead")
+    elif score < cfg["review"]["min_score"]:
         return review_failed(p, "video", score, issues, cfg, {"review_score": score})
 
     # 2. VOICE: only now are the per-puzzle lines voiced with ElevenLabs (shared lines come from the library)

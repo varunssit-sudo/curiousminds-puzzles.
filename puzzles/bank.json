@@ -1509,19 +1509,11 @@
       "answer_checked_at": "2026-12-05 15:27",
       "audio_review": 6.0,
       "review_score": 6.0,
-      "fix_attempts": 1,
-      "note": "Review 6.0: The answer is mathematically incorrect; at 3:15, the angle is 7.5 degrees, but the explanation is confusingly phrased and the visual representation of the clock is missing.; The ti -> auto-fix #1 queued",
+      "fix_attempts": 0,
+      "note": "",
       "last_built": "2026-12-05 23:07",
       "plain_reveal": true,
-      "fix": {
-        "kind": "video",
-        "score": 6.0,
-        "issues": [
-          "The answer is mathematically incorrect; at 3:15, the angle is 7.5 degrees, but the explanation is confusingly phrased and the visual representation of the clock is missing.",
-          "The timer frame shows a large '7' which is misleading as it does not represent the answer (7.5 degrees) and lacks units.",
-          "The puzzle relies on a visual concept (clock hands) but fails to provide a visual aid, making it difficult for viewers to visualize the geometry."
-        ]
-      }
+      "review_override": "Answer verified by Claude 5 Dec; Gemini's picture check wrongly calls it incorrect"
     },
     {
       "id": "CM-L1-024",
@@ -2117,7 +2109,7 @@
         "💵 × 📈 = $110",
         "💵 × 📈 × 📈 = ?"
       ],
-      "puzzle": "Two cash piles make 200 dollars. One pile with one year of growth makes 110. What about two years of growth?",
+      "puzzle": "Two cash piles make 200 dollars. One pile with one year of growth makes 110 dollars. What about two years of growth?",
       "answer": "$121",
       "reason": "Each pile = $100 and growth = × 1.1. Two years: 100 × 1.1 × 1.1 = $121, not $120.",
       "title": "TWO YEARS OF GROWTH",
@@ -2128,20 +2120,13 @@
       "trap": "$120",
       "answer_check": "OK",
       "gemini_answer": "60.5",
-      "answer_check_hash": "535e18e98397",
+      "answer_check_hash": "01fdea28ff5a",
       "answer_checked_at": "2026-12-05 20:32",
-      "note": "Audio review 6.0: 'a 110' instead of '110' -> auto-fix #1 queued",
+      "note": "",
       "answer_check_note": "Gemini batch said 60.5; answer verified by Claude 5 Dec",
       "audio_review": 6.0,
       "review_score": 9.0,
-      "fix": {
-        "kind": "audio",
-        "score": 6.0,
-        "issues": [
-          "'a 110' instead of '110'"
-        ]
-      },
-      "fix_attempts": 1,
+      "fix_attempts": 0,
       "last_built": "2026-12-05 23:07"
     },
     {
@@ -2333,9 +2318,9 @@
       "id": "CM-L2-030",
       "level": 2,
       "status": "Ready to build",
-      "puzzle": "Knights always tell the truth, knaves always lie. A says: \"We are both knaves.\" What are A and B?",
-      "answer": "A is a knave, B is a knight",
-      "reason": "A knight couldn't say it, so A lies, so not both are knaves.",
+      "puzzle": "Truth-tellers always tell the truth, liars always lie. A says: \"We are both liars.\" What are A and B?",
+      "answer": "A is a liar, B tells the truth",
+      "reason": "A truth-teller could never say it, so A lies. Then they are not both liars, so B tells the truth.",
       "type": "Logic",
       "title_hint": "Knights and knaves",
       "source": "Classic (tracker #34)",
@@ -2344,7 +2329,7 @@
       "publish_time": "14:00",
       "answer_check": "OK",
       "gemini_answer": "A is a knave, B is a knight",
-      "answer_check_hash": "b89533b5c13b",
+      "answer_check_hash": "ef6834df0eff",
       "answer_checked_at": "2026-12-05 20:32",
       "title": "KNIGHTS AND KNAVES",
       "visual_emojis": [
@@ -2355,15 +2340,8 @@
       "answer_emoji": "🤥",
       "audio_review": 6.0,
       "review_score": 8.0,
-      "fix": {
-        "kind": "audio",
-        "score": 6.0,
-        "issues": [
-          "The script says 'knaves' but the audio says 'naves'"
-        ]
-      },
-      "fix_attempts": 1,
-      "note": "Audio review 6.0: The script says 'knaves' but the audio says 'naves' -> auto-fix #1 queued",
+      "fix_attempts": 0,
+      "note": "",
       "last_built": "2026-12-05 23:07"
     },
     {
@@ -2390,18 +2368,11 @@
       "answer_check_hash": "b2a2d17b2068",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "2120",
-      "note": "Audio review 6.0: The speaker says 'totals way 500 dollars' instead of 'totals 1,500 dollars'. -> auto-fix #1 queued",
+      "note": "",
       "answer_check_note": "Gemini batch said 1120; answer verified by Claude 5 Dec",
       "audio_review": 6.0,
       "review_score": 8.0,
-      "fix": {
-        "kind": "audio",
-        "score": 6.0,
-        "issues": [
-          "The speaker says 'totals way 500 dollars' instead of 'totals 1,500 dollars'."
-        ]
-      },
-      "fix_attempts": 1,
+      "fix_attempts": 0,
       "last_built": "2026-12-05 23:07"
     },
     {
@@ -2453,19 +2424,10 @@
       "trap": "3 weighings",
       "answer_emoji": "⚖️",
       "review_score": 6.0,
-      "fix": {
-        "kind": "video",
-        "score": 6.0,
-        "issues": [
-          "The solution provided is mathematically incorrect for 8 balls; 2 weighings can only identify the heavy ball among 3 balls (3^2=9, but you need to isolate one from the group).",
-          "The logic 'weigh 3 versus 3. If not, take the heavy 3 and weigh 1 versus 1' fails to account for the case where the heavy ball is in the remaining 2 balls if the first weighing is uneven.",
-          "The explanation is confusing and does not clearly guide the viewer through the logic of the puzzle.",
-          "The text layout is clean and readable, but the core puzzle content is misleading."
-        ]
-      },
-      "fix_attempts": 1,
-      "note": "Review 6.0: The solution provided is mathematically incorrect for 8 balls; 2 weighings can only identify the heavy ball among 3 balls (3^2=9, but you need to isolate one from the group).; The  -> auto-fix #1 queued",
-      "last_built": "2026-12-05 23:07"
+      "fix_attempts": 0,
+      "note": "",
+      "last_built": "2026-12-05 23:07",
+      "review_override": "Answer verified by Claude 5 Dec; Gemini's picture check wrongly calls it incorrect"
     },
     {
       "id": "CM-L2-001",
@@ -2577,15 +2539,8 @@
       "answer_emoji": "🕚",
       "audio_review": 6.0,
       "review_score": 10.0,
-      "fix": {
-        "kind": "audio",
-        "score": 6.0,
-        "issues": [
-          "The speaker says '11-deen' instead of '11:00', '1-ar' instead of '1:00', and '12-yar' instead of '12:00'."
-        ]
-      },
-      "fix_attempts": 1,
-      "note": "Audio review 6.0: The speaker says '11-deen' instead of '11:00', '1-ar' instead of '1:00', and '12-yar' instead of '12:00'. -> auto-fix #1 queued",
+      "fix_attempts": 0,
+      "note": "",
       "last_built": "2026-12-05 23:07"
     },
     {

@@ -162,6 +162,12 @@ def spoken_text(text):
                             ("kg", "kilos"), ("cm", "centimetres"), ("m", "metres"), ("L", "litres")):
             part = re.sub(rf"(\d)\s*{short}\b", rf"\1 {full}", part)    # "30 min" was voiced "30 men"
         part = re.sub(r"\b1 (minute|hour|second|kilometre|kilo|centimetre|metre|litre)s\b", r"1 \1", part)
+        # clock times: "11:00" was voiced "11-deen", "3:15" -> "three fifteen"
+        part = re.sub(r"\b(\d{1,2}):00\b", lambda m: f"{words(m.group(1))} o'clock", part)
+        part = re.sub(r"\b(\d{1,2}):(\d{2})\b", lambda m: f"{words(m.group(1))} {words(m.group(2).lstrip('0') or '0')}"
+                      if not m.group(2).startswith("0") else f"{words(m.group(1))} oh {words(m.group(2)[1])}", part)
+        # thousands with commas: "1,500" was voiced "way 500"
+        part = re.sub(r"\b\d{1,3}(?:,\d{3})+\b", lambda m: words(m.group(0).replace(",", "")), part)
         parts[i] = part
     out = "".join(parts)
     out = re.sub(r"[ \t]{2,}", " ", out)
