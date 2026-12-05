@@ -2,8 +2,10 @@ name: Build puzzles
 
 on:
   schedule:
-    - cron: "0 2 * * *"    # 06:00 Dubai: render ahead (up to 14 days, 10 videos a run)
-    - cron: "0 14 * * *"   # 18:00 Dubai: second render-ahead pass
+    # Off the hour on purpose (GitHub drops many on-the-hour runs). The watchdog in the half-hourly
+    # posting run starts a build if none has started for 13 hours. Each build starts an upload when it ends.
+    - cron: "47 0 * * *"   # 04:47 Dubai: morning render-ahead pass (up to 14 days, 10 videos a run)
+    - cron: "47 12 * * *"  # 16:47 Dubai: second render-ahead pass
   workflow_dispatch:
     inputs:
       only:
@@ -21,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: build-puzzles
@@ -91,3 +94,7 @@ jobs:
           git add puzzles/bank.json || true
           git commit -m "Build results [skip ci]" || echo "No change"
           for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done
+
+      - name: Start the YouTube upload
+        if: always() && inputs.test != true
+        run: gh workflow run publish-youtube.yml --ref main || echo "could not start the upload; the watchdog will"

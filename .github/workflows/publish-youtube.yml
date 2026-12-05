@@ -2,8 +2,11 @@ name: Upload today's videos to YouTube
 
 on:
   schedule:
-    - cron: "0 1 * * *"    # 05:00 Dubai: upload the day's rendered videos, scheduled for their slots
-    - cron: "0 7 * * *"    # 11:00 Dubai: retry anything that failed (e.g. YouTube daily limit)
+    # Off the hour on purpose. Also started at the end of every build, and by the watchdog when reels
+    # due today are still waiting. Every run is safe to repeat: it only uploads what isn't uploaded yet.
+    - cron: "23 4 * * *"   # 08:23 Dubai: before the 09:00 slot
+    - cron: "23 7 * * *"   # 11:23 Dubai: retry (e.g. after YouTube's daily limit)
+    - cron: "23 12 * * *"  # 16:23 Dubai: afternoon retry
   push:
     branches: [main]
     paths:

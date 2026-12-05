@@ -2,8 +2,9 @@ name: Post to Instagram and Facebook
 
 on:
   schedule:
-    - cron: "3 8 * * *"    # 12:03 Dubai: daily image post (teases the 19:00 puzzle)
-    - cron: "2 * * * *"    # hourly: Reels whose slot (09:00 / 14:00 / 19:00 Dubai) has come
+    # Every 30 minutes, off the hour: posts reels whose slot has come and the noon poster, retries
+    # failed posts, and runs the watchdog that starts any build, upload or archive run that was missed.
+    - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
       only:
@@ -18,6 +19,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 
 concurrency:
   group: social-posting
@@ -32,6 +34,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Watchdog (start any missed build, upload or archive run)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python pipeline/watchdog.py || echo "watchdog skipped"
       - name: Send today's videos to Make
         env:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}

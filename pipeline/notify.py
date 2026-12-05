@@ -74,13 +74,13 @@ def update(bank, today):
                       "every upload run and drops reels that are already public.", ""]
     if refused:
         lines += ["### YouTube refused these uploads", "",
-                  "They stay queued and are retried automatically at the next upload run (05:00 / 11:00). "
+                  "They stay queued and are retried automatically at the next upload run. "
                   "Nothing to do unless you want to upload one by hand.", ""]
         lines += [f"- **{slot(p)}** {p['id']}: {p['youtube_error'][:140]} · [video file]({p.get('video_url', '')})"
                   for p in refused]
     if social:
         lines += ["", "### Instagram / Facebook posts that failed", "",
-                  "Skipped and tried again at the next hourly run (a reel that missed its day is retried from 09:00 "
+                  "Skipped and tried again at the next posting run (every 30 minutes) (a reel that missed its day is retried from 09:00 "
                   "the next day). After 5 failed tries it stops and needs a look, e.g. at the Make scenario.", ""]
         for p in social:
             for key, what in (("social_error", "Reel"), ("image_error", "Poster")):
