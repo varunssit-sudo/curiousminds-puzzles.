@@ -1,0 +1,44 @@
+name: Archive posted reels
+
+on:
+  schedule:
+    - cron: "30 0 * * *"   # 04:30 Dubai: after yesterday's last Reel, before the 05:00 YouTube upload
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show what would be archived"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-puzzles
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Move posted reels and posters to the archive
+        run: |
+          pip install -q "pillow>=11" "numpy>=2" openpyxl
+          if [ "${{ inputs.dry_run }}" = "true" ]; then python pipeline/archive_releases.py --dry-run;
+          else python pipeline/archive_releases.py; fi
+      - name: Save bank and tracker
+        if: always()
+        run: |
+          git config user.name "curiousminds-bot"
+          git config user.email "curiousmindpuzzle@gmail.com"
+          python pipeline/tracker_xlsx.py || true
+          git add puzzles/bank.json tracker || true
+          git commit -m "Archive posted reels [skip ci]" || echo "No change"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done
