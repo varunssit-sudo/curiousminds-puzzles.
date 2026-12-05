@@ -1,6 +1,6 @@
 Channel: Curious Minds Puzzles (UCYXBvYpGVLIbAF4T_wk7Wbw)
 Keywords: set
 Not made for kids: set
-Playlist 'Level 1 · Quick Thinkers': created
-Playlist 'Level 2 · Brain Teasers': created
-Playlist 'Level 3 · Business Case': created
+Playlist 'Level 1 · Quick Thinkers': already exists (PLLCGIjdWzAqs, https://www.youtube.com/playlist?list=PLLCGIjdWzAqs)
+Playlist 'Level 2 · Brain Teasers': already exists (PLFUCmnxVNlzk, https://www.youtube.com/playlist?list=PLFUCmnxVNlzk)
+Playlist 'Level 3 · Business Case': already exists (PLe-qPLf4dlQE, https://www.youtube.com/playlist?list=PLe-qPLf4dlQE)
