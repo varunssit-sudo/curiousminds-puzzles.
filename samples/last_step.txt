@@ -1,19 +1,26 @@
-step: polish | puzzles: CM-L1-012, CM-L2-012, CM-L3-010, CM-L1-013, CM-L2-013, CM-L3-011, CM-L3-012, CM-L1-015, CM-L2-015, CM-L3-013, CM-L1-016, CM-L2-016, CM-L3-014, CM-L2-017, CM-L3-015, CM-L2-018, CM-L3-016, CM-L2-019
-CM-L1-012: added the loop ending, 27.0s, first vs last frame 0.34/255
-CM-L2-012: added the loop ending, 42.7s, first vs last frame 0.32/255
-CM-L3-010: added the loop ending, 41.6s, first vs last frame 0.33/255
-CM-L1-013: added the loop ending, 26.4s, first vs last frame 0.33/255
-CM-L2-013: replaced the overlapping blend, 41.1s, first vs last frame 0.68/255
-CM-L3-011: added the loop ending, 42.2s, first vs last frame 0.29/255
-CM-L3-012: added the loop ending, 51.3s, first vs last frame 0.29/255
-CM-L1-015: added the loop ending, 29.6s, first vs last frame 0.34/255
-CM-L2-015: replaced the overlapping blend, 45.2s, first vs last frame 0.7/255
-CM-L3-013: added the loop ending, 55.4s, first vs last frame 0.31/255
-CM-L1-016: added the loop ending, 30.0s, first vs last frame 0.34/255
-CM-L2-016: added the loop ending, 45.3s, first vs last frame 0.34/255
-CM-L3-014: added the loop ending, 50.9s, first vs last frame 0.33/255
-CM-L2-017: replaced the overlapping blend, 34.6s, first vs last frame 0.82/255
-CM-L3-015: added the loop ending, 41.8s, first vs last frame 0.3/255
-CM-L2-018: added the loop ending, 37.1s, first vs last frame 0.3/255
-CM-L3-016: added the loop ending, 44.4s, first vs last frame 0.29/255
-CM-L2-019: replaced the overlapping blend, 33.9s, first vs last frame 0.72/255
+step: poster-check | puzzles: CM-L1-012, CM-L2-012, CM-L3-010, CM-L1-013, CM-L2-013, CM-L3-011, CM-L1-014, CM-L3-012, CM-L1-015, CM-L2-015, CM-L3-013, CM-L1-016, CM-L2-016, CM-L3-014, CM-L1-017, CM-L2-017, CM-L3-015, CM-L1-018, CM-L2-018, CM-L3-016, CM-L1-019, CM-L2-019, CM-L1-020, CM-L2-020, CM-L1-021
+CM-L1-012: poster OK
+CM-L2-012: poster OK
+CM-L3-010: poster OK
+CM-L1-013: poster OK
+CM-L2-013: poster OK
+CM-L3-011: poster OK
+CM-L1-014: poster OK
+CM-L3-012: poster OK
+CM-L1-015: poster OK
+CM-L2-015: poster OK
+CM-L3-013: poster OK
+CM-L1-016: poster OK
+CM-L2-016: poster OK
+CM-L3-014: poster OK
+CM-L1-017: poster OK
+CM-L2-017: poster OK
+CM-L3-015: poster OK
+CM-L1-018: poster OK
+CM-L2-018: poster OK
+CM-L3-016: poster OK
+CM-L1-019: poster OK
+CM-L2-019: poster OK
+CM-L1-020: poster OK
+CM-L2-020: poster OK
+CM-L1-021: poster OK
