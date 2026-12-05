@@ -1,0 +1,119 @@
+name: Claude puzzle review
+
+# Claude (Opus, on Varun's Claude plan via the CLAUDE_CODE_OAUTH_TOKEN secret) reviews every puzzle in
+# "Needs review" (new Gemini top-ups) using the rules in CLAUDE.md, keeps/fixes/removes them and reschedules.
+# Runs nightly at 03:13 Dubai (before the 04:47 build), right after every build (which is when replenish.py
+# adds new Needs review puzzles), or on demand from the Actions tab. If nothing is waiting, Claude is not
+# started at all, so quiet runs cost no Claude usage.
+on:
+  schedule:
+    - cron: "13 23 * * *"   # 03:13 Dubai
+  workflow_run:
+    workflows: ["Build puzzles"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Review the whole waiting bank (Ready to build too), not just Needs review"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: build-puzzles
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Anything to review?
+        id: todo
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          b = json.load(open("puzzles/bank.json"))
+          n = sum(1 for p in b["puzzles"]
+                  if p.get("status") == "Needs review"
+                  or (p.get("status") == "Answer mismatch" and "Gemini" in str(p.get("source", ""))))
+          print(f"count={n}")
+          EOF
+          if [ "${{ inputs.all }}" = "true" ]; then echo "count=all" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Nothing to review
+        if: steps.todo.outputs.count == '0'
+        run: echo "No new puzzles to review." | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-python@v5
+        if: steps.todo.outputs.count != '0'
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        if: steps.todo.outputs.count != '0'
+        run: pip install -q "pillow>=11" "numpy>=2" openpyxl
+
+      - name: Claude reviews the puzzles
+        if: steps.todo.outputs.count != '0'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: |
+            --model claude-opus-5-5
+            --max-turns 80
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(python3:*),Bash(python:*)"
+          prompt: |
+            You are the Claude puzzle reviewer for Varun's Curious Minds Puzzles channel, running inside a
+            GitHub Actions job in this repo. Nobody is watching, so don't ask questions. Do not run git; the
+            workflow commits and pushes after you. Today's date (UTC) is in the system date; publish times are Dubai.
+
+            1. Read CLAUDE.md, especially "Claude puzzle review" and "Content rules".
+            2. In puzzles/bank.json take every puzzle with status "Needs review", plus any with status
+               "Answer mismatch" whose source mentions Gemini. ${{ inputs.all == true && 'This run Varun asked for the WHOLE waiting bank: also review every "Ready to build" puzzle.' || '' }}
+            3. For each, apply the review rules yourself: work out the answer independently (do not trust
+               Gemini's answer or the gemini_answer field); exactly one clear answer, nothing ambiguous in the
+               wording or pictures; genuinely engaging for a scroller (an "aha" or a common wrong answer; drop
+               flat textbook sums and riddles everyone knows); fits a Short and the level's countdown (L1 5 s,
+               L2 10 s, L3 15 s); not a repeat of any puzzle in the bank or in removed_in_review (even reworded);
+               appropriate (no ages, no real people, US dollars only). Use python for any arithmetic.
+               - Keep: fix wording/answer/reason if needed, then set status "Ready to build".
+               - Remove: delete it from "puzzles" and append {"id","puzzle","answer","why","date","by":"Claude review (GitHub)"}
+                 to "removed_in_review". Be decisive: Varun prefers fewer, better puzzles.
+            4. Reschedule so no slot is empty: keep Rendered and Uploaded puzzles on their dates; fill the
+               remaining future slots from the kept waiting puzzles in their current date order (days 1-21 of the
+               schedule, which ends 25 Dec 2026: 09:00 Level 1, 14:00 Level 2, 19:00 Level 3; after that one a day
+               at 19:00). Update publish_date, publish_time and slot. Keep bank.json's existing formatting style.
+            5. Run python pipeline/check_setup.py and python pipeline/tracker_xlsx.py and fix anything they report.
+            6. Write review_summary.md in the repo root: first line a one-line commit title like
+               "Claude review: kept N, fixed N, removed N"; then, in plain words for Varun, each fixed puzzle
+               (id + what changed), each removed puzzle (id + one-line reason), and anything needing his decision.
+
+      - name: Commit and push
+        if: steps.todo.outputs.count != '0'
+        run: |
+          git config user.name "curiousminds-bot"
+          git config user.email "curiousmindpuzzle@gmail.com"
+          if [ -f review_summary.md ]; then
+            cat review_summary.md >> "$GITHUB_STEP_SUMMARY"
+            TITLE=$(head -1 review_summary.md)
+            tail -n +2 review_summary.md > /tmp/body.md
+            rm review_summary.md
+          else
+            TITLE="Claude review"; echo "Claude wrote no summary." > /tmp/body.md
+            echo "Claude wrote no summary; check the log." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          git add puzzles/bank.json tracker || true
+          if git diff --cached --quiet; then echo "No change to commit"; exit 0; fi
+          printf '%s\n\n%s\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n' "$TITLE" "$(cat /tmp/body.md)" > /tmp/msg.txt
+          git commit -q -F /tmp/msg.txt
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done
