@@ -9,6 +9,7 @@ import sys
 
 from openpyxl import Workbook
 from openpyxl.formatting.rule import FormulaRule
+from openpyxl.utils import get_column_letter
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -37,6 +38,18 @@ def scripts(p, n, cfg):
     return audio, video, yt_title, desc
 
 
+def check_label(p):
+    try:
+        from validate_answers import check_hash
+    except Exception:
+        return p.get("answer_check", "Not checked")
+    if not p.get("answer_check"):
+        return "Not checked"
+    if p.get("answer_check_hash") != check_hash(p) and p.get("answer_check") != "Error":
+        return "Edited, re-check due"
+    return f'{p["answer_check"]} ({p.get("answer_checked_at", "")})' if p.get("answer_checked_at") else p["answer_check"]
+
+
 def caption(p, cfg):
     try:
         from post_social import caption as cap
@@ -54,11 +67,12 @@ def main():
     thin = Side(style="thin", color="D0D0D0")
     ws["A1"] = "Curious Minds Puzzles: publishing tracker"
     ws["A1"].font = Font(name=F, bold=True, size=14)
-    ws["A2"] = ("Rebuilt automatically after every run from puzzles/bank.json. Status flow: Ready to build → Rendered "
+    ws["A2"] = ("Rebuilt automatically after every run from puzzles/bank.json. Status flow: Ready to build → Gemini answer check → Rendered "
                 "(video stored on GitHub) → Uploaded (YouTube) → Posted. Send feedback in chat; it is kept on the "
                 "Feedback log sheet.")
     ws["A2"].font = Font(name=F, italic=True, size=10, color="555555")
     H = ["Slot", "Publish date", "Time (Dubai)", "ID", "Level", "Type", "Source", "Puzzle", "Answer", "Why",
+         "Gemini answer", "Answer check",
          "Audio script (voice lines)", "Video script (scenes)", "YouTube title", "YouTube description",
          "Instagram / Facebook caption", "Render", "Review score", "Video file", "YouTube", "Instagram + Facebook Reel",
          "Image post", "Notes"]
@@ -73,7 +87,7 @@ def main():
         yt = (f"https://youtu.be/{p['youtube_id']}" if p.get("youtube_id") and p.get("status") in ("Uploaded",) else
               ("Failed: " + p["youtube_error"] if p.get("youtube_error") else "Waiting"))
         row = [p.get("slot", ""), p.get("publish_date", ""), p.get("publish_time", ""), p["id"], p["level"],
-               p.get("type", ""), p.get("source", ""), p["puzzle"], p["answer"], p.get("reason", ""), audio, video,
+               p.get("type", ""), p.get("source", ""), p["puzzle"], p["answer"], p.get("reason", ""), p.get("gemini_answer", ""), check_label(p), audio, video,
                yt_title, desc, caption(p, cfg), p.get("status", ""), p.get("review_score", ""),
                p.get("video_url", ""), yt, p.get("social_posted", "Waiting"), p.get("image_posted", "—"),
                p.get("note", "")]
@@ -85,23 +99,28 @@ def main():
         ws.cell(r, 5).fill = PatternFill("solid", fgColor=LEVEL_FILL.get(p["level"], "FFFFFF"))
         r += 1
     last = r - 1
-    ws.conditional_formatting.add(f"P5:P{last}", FormulaRule(formula=['$P5="Failed"'], fill=PatternFill("solid", fgColor="F8D7DA")))
-    ws.conditional_formatting.add(f"P5:P{last}", FormulaRule(formula=['$P5="Uploaded"'], fill=PatternFill("solid", fgColor="D8F5D0")))
-    ws.conditional_formatting.add(f"P5:P{last}", FormulaRule(formula=['$P5="Rendered"'], fill=PatternFill("solid", fgColor="E3F0FF")))
-    widths = [14, 12, 9, 12, 6, 10, 14, 44, 24, 34, 50, 46, 34, 40, 40, 12, 8, 30, 26, 20, 16, 24]
+    for status, colour in (("Failed", "F8D7DA"), ("Answer mismatch", "F8D7DA"), ("Uploaded", "D8F5D0"),
+                           ("Rendered", "E3F0FF")):
+        ws.conditional_formatting.add(f"R5:R{last}", FormulaRule(formula=[f'$R5="{status}"'],
+                                                                 fill=PatternFill("solid", fgColor=colour)))
+    ws.conditional_formatting.add(f"L5:L{last}", FormulaRule(formula=['LEFT($L5,2)="OK"'], fill=PatternFill("solid", fgColor="D8F5D0")))
+    ws.conditional_formatting.add(f"L5:L{last}", FormulaRule(formula=['LEFT($L5,8)="Mismatch"'], fill=PatternFill("solid", fgColor="F8D7DA")))
+    ws.conditional_formatting.add(f"L5:L{last}", FormulaRule(formula=['OR(LEFT($L5,5)="Error",LEFT($L5,6)="Edited")'], fill=PatternFill("solid", fgColor="FFF3CD")))
+    widths = [14, 12, 9, 12, 6, 10, 14, 44, 24, 34, 30, 18, 50, 46, 34, 40, 40, 12, 8, 30, 26, 20, 16, 24]
     for i, wd in enumerate(widths):
-        ws.column_dimensions[chr(65 + i)].width = wd
+        ws.column_dimensions[get_column_letter(i + 1)].width = wd
     ws.freeze_panes = "E5"
-    ws.auto_filter.ref = f"A4:V{last}"
+    ws.auto_filter.ref = f"A4:{get_column_letter(len(H))}{last}"
 
     s = wb.create_sheet("Summary")
     s["A1"] = "Status counts"
     s["A1"].font = Font(name=F, bold=True, size=13)
-    for i, st in enumerate(["Ready to build", "Rendered", "Uploaded", "Failed", "Needs visual template"], 3):
+    for i, st in enumerate(["Ready to build", "Rendered", "Uploaded", "Failed", "Needs visual template",
+                            "Answer mismatch"], 3):
         s.cell(i, 1, st).font = Font(name=F)
-        s.cell(i, 2, f'=COUNTIF(Tracker!P5:P{last},A{i})').font = Font(name=F, bold=True)
-    s.cell(9, 1, "Total puzzles").font = Font(name=F, bold=True)
-    s.cell(9, 2, "=SUM(B3:B7)").font = Font(name=F, bold=True)
+        s.cell(i, 2, f'=COUNTIF(Tracker!R5:R{last},A{i})').font = Font(name=F, bold=True)
+    s.cell(10, 1, "Total puzzles").font = Font(name=F, bold=True)
+    s.cell(10, 2, f"=COUNTA(Tracker!D5:D{last})").font = Font(name=F, bold=True)
     s.column_dimensions["A"].width = 26
 
     fb = wb.create_sheet("Feedback log")

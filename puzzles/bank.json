@@ -7,7 +7,8 @@
     "Published",
     "Failed",
     "Rendered",
-    "Needs visual template"
+    "Needs visual template",
+    "Answer mismatch"
   ],
   "puzzles": [
     {

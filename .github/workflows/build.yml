@@ -65,6 +65,11 @@ jobs:
           fi
           echo "args: $ARGS"
           [ -z "$ARGS" ] && python pipeline/replenish.py || true
+          echo "::group::Answer check (Gemini) before any voice or video"
+          if [ -n "${{ inputs.only }}" ]; then python pipeline/validate_answers.py --only ${{ inputs.only }};
+          else python pipeline/validate_answers.py; fi
+          python pipeline/tracker_xlsx.py || true
+          echo "::endgroup::"
           python pipeline/build.py $ARGS
 
       - name: Keep the finished videos for 14 days

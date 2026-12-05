@@ -46,15 +46,19 @@ def _call(parts, max_tokens=300, json_mode=False):
     return " ".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []) if not p.get("thought")).strip()
 
 
-def check_answer(puzzle, answer):
-    """Solve independently, then judge equivalence. Returns (ok, model_answer)."""
+def check_answer(puzzle, answer, reason=""):
+    """Solve independently, then judge equivalence. Returns (ok, model_answer).
+    The channel's explanation (reason) is given to the judge, so a short answer such as "Use heat"
+    still matches a solver that wrote out the full method."""
     solved = _call([{"text": "Solve this puzzle. Reason briefly, then give the final answer on the last line "
                              f"starting with 'ANSWER:'.\n\n{puzzle}"}], max_tokens=600)
     m = re.search(r"ANSWER:\s*(.+)", solved)
     mine = m.group(1).strip() if m else solved[-200:]
-    verdict = _call([{"text": "Do these two answers to the same puzzle mean the same thing? "
+    expl = f"\nExplanation of answer A: {reason}" if reason else ""
+    verdict = _call([{"text": "Do these two answers to the same puzzle reach the same solution? Treat a short answer "
+                              "and a fuller method or explanation of the same idea as the same. "
                               "Reply with only YES or NO.\n"
-                              f"Puzzle: {puzzle}\nAnswer A: {answer}\nAnswer B: {mine}"}], max_tokens=5)
+                              f"Puzzle: {puzzle}\nAnswer A: {answer}{expl}\nAnswer B: {mine}"}], max_tokens=5)
     return verdict.upper().startswith("YES"), mine
 
 

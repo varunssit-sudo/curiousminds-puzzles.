@@ -136,11 +136,15 @@ def release(p, *paths, tag=None):
 
 def build_one(p, n, cfg, test=False, log=print, preview=False):
     level_cfg = cfg["levels"][str(p["level"])]
-    from equations import check_text, is_equation
-    ok, model_answer = gemini.check_answer(check_text(p) if is_equation(p) else p["puzzle"], p["answer"])
-    log(f"  answer check: {'OK' if ok else 'MISMATCH'} (Gemini: {model_answer[:80]})")
-    if not ok:
-        return {"status": "Failed", "note": f"Answer check mismatch; Gemini said: {model_answer[:150]}"}
+    from validate_answers import is_checked, run_check
+    if is_checked(p):                             # already validated by validate_answers.py earlier in the run
+        log(f"  answer check: OK, checked {p.get('answer_checked_at', '')} (Gemini: {p.get('gemini_answer', '')[:80]})")
+    else:                                         # e.g. --only on a puzzle the early step hasn't reached
+        result = run_check(p)
+        log(f"  answer check: {result.upper()} (Gemini: {p.get('gemini_answer', '')[:80]})")
+        if result != "OK":
+            status = "Answer mismatch" if result == "Mismatch" else "Ready to build"
+            return {"status": status, "note": f"Answer check {result.lower()}; Gemini said: {p.get('gemini_answer', '')[:150]}"}
 
     lines = script_for(p, n)
     voices = {}
