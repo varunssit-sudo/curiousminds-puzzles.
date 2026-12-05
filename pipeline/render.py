@@ -20,6 +20,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 from common import FPS, H, OUT, SFX, TEMPLATES, W, font, hex_rgb
 from visuals import emoji_png, inline_emoji, pick_emojis, sequence, strip_sequence, visual_plan
 from equations import is_equation, row_heights, row_image
+from diagrams import draw as draw_diagram, has_diagram
 
 SR = 48000
 WHITE = (255, 255, 255)
@@ -478,11 +479,15 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
     sparkle_img = star(54)
     eq = is_equation(puzzle)                      # picture-equation puzzle: rows of pictures, no text on screen
     eq_rows = [row_image(r, row_heights(len(puzzle["rows"])), accent) for r in puzzle["rows"]] if eq else []
-    seq = None if eq else sequence(puzzle["puzzle"])
-    emojis = [] if (seq or eq) else (emojis if emojis is not None else pick_emojis(puzzle))
+    dia = has_diagram(puzzle)                     # picture puzzle drawn from the diagram template (diagrams.py)
+    dia_img = draw_diagram(puzzle["diagram"], accent, 920, 560) if dia else None
+    ans_dia = (draw_diagram(puzzle["answer_diagram"], accent, 900, 340, base=puzzle["diagram"])
+               if dia and isinstance(puzzle.get("answer_diagram"), dict) else None)
+    seq = None if (eq or dia) else sequence(puzzle["puzzle"])
+    emojis = [] if (seq or eq or dia) else (emojis if emojis is not None else pick_emojis(puzzle))
     em_imgs = [im for im in (emoji_png(e, 190) for e in emojis) if im is not None][:3]
     has_art = bool(seq or em_imgs)
-    text_h = 470 if has_art else 760
+    text_h = 340 if dia else (470 if has_art else 760)
     ptext = "" if eq else (strip_sequence(puzzle["puzzle"]) if seq else puzzle["puzzle"])
     psize = 84 if seq else 76
     while True:                                   # largest size whose layout fits the card
@@ -645,7 +650,13 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
             lift = 220 * ease_out((tt - span["timer"][0]) / 0.5) if in_timer else 0
             cy = card_cy - lift
             art_y = cy - 330
-            text_cy = cy + (-120 if seq else (110 if has_art else 0))
+            text_cy = cy + (-120 if seq else (190 if dia else (110 if has_art else 0)))
+            if dia_img is not None:                   # diagram pops in, then breathes gently while it is read
+                dp = back_out((tt - a - 0.15) / 0.5)
+                if dp > 0:
+                    breathe = 1 + 0.012 * math.sin(tt * 2.2)
+                    paste(frame, dia_img, W / 2, cy - 300 + 6 * math.sin(tt * 1.6), min(1, dp) * fade,
+                          max(0.01, min(1.06, dp)) * breathe)
             if tiles:
                 n = len(tiles)
                 gapx = tiles[0].width + 14
@@ -737,7 +748,10 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
                         paste(frame, sparkle_img, W / 2 + dist * math.cos(ang), 700 + dist * 0.8 * math.sin(ang),
                               (1 - ce) * fade, 0.6 + 0.8 * (1 - ce))
                 ep = back_out((tt - ans_t - 0.2) / 0.5)
-                if ans_em is not None and ep > 0:
+                if ans_dia is not None and ep > 0:        # picture puzzles SHOW the answer
+                    paste(frame, ans_dia, W / 2, 960 + 6 * math.sin((tt - ans_t) * 2), min(1, ep) * fade,
+                          max(0.01, min(1.08, ep)))
+                elif ans_em is not None and ep > 0:
                     bob = 10 * math.sin((tt - ans_t) * 3)
                     paste(frame, ans_em, W / 2, 935 + bob, min(1, ep) * fade, max(0.01, min(1.15, ep)))
                     for j in range(5):                          # twinkling sparkles around the answer picture
@@ -750,7 +764,7 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
                 paste(frame, text_layer([dots], font("Display", 120), 120, WHITE, 400), W / 2, 700,
                       min(1, max(0, q)) * fade)
             r = ease_out((tt - ans_t - 0.8) / 0.5)
-            paste(frame, reason_layer, W / 2, 1185, r * fade)
+            paste(frame, reason_layer, W / 2, 1250 if ans_dia is not None else 1185, r * fade)
             draw_confetti(frame, confetti_reveal, tt - ans_t)
             draw_rain(frame, rain_reveal, tt - ans_t - 0.35)
             if 0 <= tt - ans_t < 0.3:                             # flash + camera shake on the reveal

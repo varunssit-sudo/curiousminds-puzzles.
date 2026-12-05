@@ -16,7 +16,8 @@ Tests: `--preview` renders without YouTube (`samples/build.trigger` first line `
 
 ## Schedule
 - From 5 Dec 2026: days 1-21 three Reels a day (09:00 L1, 14:00 L2, 19:00 L3, Dubai); after that one a day at 19:00. Image post daily 12:00.
-- Old-school classic puzzles and riddles first. Visual puzzles (matchsticks, triangles…) wait for a diagram template.
+- Old-school classic puzzles and riddles first.
+- **Picture puzzles use the diagram template** (`pipeline/diagrams.py`): a `diagram` field in the bank (matchsticks, objects = rows of any emoji such as oranges/horses/dogs/cats/apples/books/pens, triangle_lines, dot_grid, grid, coins) shown while the puzzle is read, and an optional `answer_diagram` shown on the reveal card (matchsticks answers highlight the moved match automatically). Picture-equation rows (`type: picture_equation`) stay as they are.
 
 ## Content rules (Varun's decisions; full list in config/feedback_log.json)
 - Three levels: 1 Quick Thinkers (teal), 2 Brain Teasers (amber), 3 Business Case (violet). No ages anywhere: "for curious minds".

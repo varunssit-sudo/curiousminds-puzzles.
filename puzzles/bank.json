@@ -1809,57 +1809,166 @@
     {
       "id": "CM-L2-032",
       "level": 2,
-      "status": "Needs visual template",
+      "status": "Ready to build",
       "puzzle": "6 + 4 = 4 is made of matchsticks. Move one match to make it true.",
       "answer": "0 + 4 = 4",
       "reason": "Move the 6's middle match to its top right and it becomes 0.",
       "type": "Visual",
       "title_hint": "Matchstick fix",
-      "source": "Classic (tracker #46)"
+      "source": "Classic (tracker #46)",
+      "diagram": {
+        "type": "matchsticks",
+        "text": "6+4=4"
+      },
+      "answer_diagram": {
+        "type": "matchsticks",
+        "text": "0+4=4"
+      },
+      "publish_date": "2027-01-08",
+      "publish_time": "19:00",
+      "slot": "2027-01-08 · 19:00"
     },
     {
       "id": "CM-L2-033",
       "level": 2,
-      "status": "Needs visual template",
+      "status": "Ready to build",
       "puzzle": "A triangle with two lines from its top corner down to the base. How many triangles?",
       "answer": "6",
       "reason": "3 small, 2 made of two parts, 1 big.",
       "type": "Visual",
       "title_hint": "Count the triangles",
-      "source": "Classic (tracker #47)"
+      "source": "Classic (tracker #47)",
+      "diagram": {
+        "type": "triangle_lines",
+        "lines": 2
+      },
+      "publish_date": "2027-01-09",
+      "publish_time": "19:00",
+      "slot": "2027-01-09 · 19:00"
     },
     {
       "id": "CM-L2-034",
       "level": 2,
-      "status": "Needs visual template",
+      "status": "Ready to build",
       "puzzle": "Join 9 dots in a 3 × 3 grid with 4 straight lines without lifting your pen.",
       "answer": "Extend the lines beyond the grid",
       "reason": "The original 'think outside the box'.",
       "type": "Visual",
       "title_hint": "Nine dots",
-      "source": "Classic (tracker #48)"
+      "source": "Classic (tracker #48)",
+      "diagram": {
+        "type": "dot_grid",
+        "n": 3
+      },
+      "answer_diagram": {
+        "type": "dot_grid",
+        "n": 3,
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "publish_date": "2027-01-10",
+      "publish_time": "19:00",
+      "slot": "2027-01-10 · 19:00"
     },
     {
       "id": "CM-L2-035",
       "level": 2,
-      "status": "Needs visual template",
+      "status": "Ready to build",
       "puzzle": "How many squares are on a chessboard?",
       "answer": "204",
       "reason": "1² + 2² + … + 8²: squares of every size count.",
       "type": "Visual",
       "title_hint": "Chessboard squares",
-      "source": "Classic (tracker #49)"
+      "source": "Classic (tracker #49)",
+      "diagram": {
+        "type": "grid",
+        "rows": 8,
+        "cols": 8,
+        "checker": true
+      },
+      "publish_date": "2027-01-11",
+      "publish_time": "19:00",
+      "slot": "2027-01-11 · 19:00"
     },
     {
       "id": "CM-L2-036",
       "level": 2,
-      "status": "Needs visual template",
+      "status": "Ready to build",
       "puzzle": "10 coins form a triangle pointing up. Move 3 coins to make it point down.",
       "answer": "Move the 3 corner coins",
       "reason": "Each corner moves to the opposite side.",
       "type": "Visual",
       "title_hint": "Coin triangle",
-      "source": "Classic (tracker #50)"
+      "source": "Classic (tracker #50)",
+      "diagram": {
+        "type": "coins",
+        "rows": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "highlight": [
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "answer_diagram": {
+        "type": "coins",
+        "rows": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "highlight": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "publish_date": "2027-01-12",
+      "publish_time": "19:00",
+      "slot": "2027-01-12 · 19:00"
     }
   ]
 }

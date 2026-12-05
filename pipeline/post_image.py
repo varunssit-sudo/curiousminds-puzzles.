@@ -105,6 +105,17 @@ def render_post(p, level_cfg, level_no, out_path, handle="@curiousmindspuzzle", 
             cy = 400 + step * (k + 0.5)
             im.alpha_composite(ri, (int(PW / 2 - ri.width / 2), int(cy - ri.height / 2)))
         return _finish(im, accent, handle, out_path)
+    from diagrams import draw as draw_diagram, has_diagram
+    if has_diagram(p):                            # picture puzzle: the diagram on top, the question under it
+        dimg = draw_diagram(p["diagram"], accent, 880, 400)
+        im.alpha_composite(dimg, (int(PW / 2 - dimg.width / 2), int(600 - dimg.height / 2)))
+        d = ImageDraw.Draw(im)
+        f, lines, size = _fit(p["puzzle"], 800, 210, 60)
+        lh = size * 1.3
+        y0 = 815 + (230 - lh * len(lines)) / 2
+        for i, ln in enumerate(lines):
+            d.text((PW / 2, y0 + i * lh + lh / 2), ln, font=f, fill=WHITE, anchor="mm")
+        return _finish(im, accent, handle, out_path)
     ems = [] if sequence(p["puzzle"]) else (emojis if emojis is not None else pick_emojis(p, use_gemini=False))
     imgs = [x for x in (emoji_png(e, 150) for e in ems) if x is not None][:3]
     for k, ic in enumerate(imgs):
