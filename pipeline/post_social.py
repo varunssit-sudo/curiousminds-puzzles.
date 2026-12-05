@@ -1,6 +1,6 @@
 """Posts puzzles to Instagram and Facebook through the Make.com webhook.
 
-Runs every 30 minutes (after the watchdog). Each run handles both kinds:
+Runs every hour at :07 (after the watchdog). Each run handles both kinds:
   reel   every Rendered/Uploaded puzzle whose slot has come and that hasn't been posted yet.
          A reel that failed (Make unreachable or answered with an error) is skipped, the others still
          go, and it is tried again at the next run. One that missed its day is retried from 09:00 the

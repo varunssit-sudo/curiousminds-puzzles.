@@ -1,5 +1,7 @@
 """Shared paths, config and puzzle-bank helpers."""
 import json
+import os
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -72,3 +74,25 @@ def screen_puzzle(p):
         if isinstance(q.get(k), str):
             q[k] = screen_text(q[k])
     return q
+
+
+# ---------- media hosting ----------
+# Reels and posters must sit at PUBLIC links (Make and Instagram fetch them), while this repo can be private.
+# When the MEDIA_TOKEN secret is set, every release (reel + poster, archives too) lives in the public media
+# repo named in config/channel.json (channel.media_repo); without it they stay in this repo, as before.
+
+def media_repo():
+    if os.environ.get("MEDIA_TOKEN"):
+        return config()["channel"].get("media_repo") or os.environ.get("GITHUB_REPOSITORY", "")
+    return os.environ.get("GITHUB_REPOSITORY", "varunssit-sudo/curiousminds-puzzles.")
+
+
+def media_gh(*args, check=True):
+    """Run `gh` against the media repo with the token that can write to it."""
+    env = dict(os.environ)
+    if os.environ.get("MEDIA_TOKEN"):
+        env["GH_TOKEN"] = os.environ["MEDIA_TOKEN"]
+    r = subprocess.run(["gh", *args], capture_output=True, text=True, env=env)
+    if check and r.returncode:
+        raise RuntimeError(f"gh {' '.join(args[:3])}: {r.stderr.strip()[:300]}")
+    return r.stdout

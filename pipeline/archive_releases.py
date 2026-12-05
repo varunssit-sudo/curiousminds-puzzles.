@@ -28,18 +28,15 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import load_bank, save_bank  # noqa: E402
+from common import load_bank, media_gh, media_repo, save_bank  # noqa: E402
 
 DUBAI = ZoneInfo("Asia/Dubai")
-REPO = os.environ.get("GITHUB_REPOSITORY", "varunssit-sudo/curiousminds-puzzles.")
+REPO = media_repo()                               # the public media repo once MEDIA_TOKEN is set
 DL = f"https://github.com/{REPO}/releases/download"
 
 
 def gh(*args, check=True):
-    r = subprocess.run(["gh", *args], capture_output=True, text=True)
-    if check and r.returncode:
-        raise RuntimeError(f"gh {' '.join(args[:3])}: {r.stderr.strip()[:300]}")
-    return r.stdout
+    return media_gh(*args, check=check)
 
 
 def releases():

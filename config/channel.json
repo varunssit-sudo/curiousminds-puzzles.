@@ -2,6 +2,7 @@
  "channel": {
   "display_name": "Curious Minds Puzzles",
   "email": "curiousmindpuzzle@gmail.com",
+  "media_repo": "varunssit-sudo/curiousminds-media",
   "tagline": "Pause. Think. Comment.",
   "handles": {
    "youtube": "@CuriousMindsPuzzle",

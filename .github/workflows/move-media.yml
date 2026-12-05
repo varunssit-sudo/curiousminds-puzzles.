@@ -1,0 +1,35 @@
+name: Move media to the public repo
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-puzzles
+  cancel-in-progress: false
+
+jobs:
+  move:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Copy every reel and poster, check them, repoint the links
+        run: python pipeline/move_media.py
+      - name: Save bank and tracker
+        if: always()
+        run: |
+          git config user.name "curiousminds-bot"
+          git config user.email "curiousmindpuzzle@gmail.com"
+          pip install -q "pillow>=11" "numpy>=2" openpyxl && python pipeline/tracker_xlsx.py || true
+          git add puzzles/bank.json tracker || true
+          git commit -m "Media moved to the public repo [skip ci]" || echo "No change"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done

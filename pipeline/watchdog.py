@@ -1,7 +1,7 @@
 """Watchdog: makes the daily timetable self-healing.
 
-GitHub's scheduler often delays or drops timed runs. This runs inside the half-hourly posting workflow (so
-any one of 48 chances a day is enough) and starts whatever is overdue:
+GitHub's scheduler often delays or drops timed runs. This runs inside the hourly posting workflow (so
+any one of 24 chances a day is enough) and starts whatever is overdue:
   build    no build run started in the last 13 hours                  -> start "Build puzzles"
   upload   reels due today or earlier still Rendered, and no upload
            run started in the last 2 hours                            -> start "Upload today's videos to YouTube"

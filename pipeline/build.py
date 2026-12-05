@@ -138,10 +138,11 @@ def add_to_playlist(video_id, level):
 
 def release(p, *paths, tag=None):
     tag = tag or p["id"]
-    subprocess.run(["gh", "release", "delete", tag, "-y", "--cleanup-tag"], capture_output=True)
-    subprocess.run(["gh", "release", "create", tag, *[str(x) for x in paths], "--title", f"{tag}", "--notes",
-                    p["puzzle"][:500]], check=True, capture_output=True)
-    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    from common import media_gh, media_repo
+    repo = media_repo()
+    media_gh("release", "delete", tag, "-R", repo, "-y", "--cleanup-tag", check=False)
+    media_gh("release", "create", tag, *[str(x) for x in paths], "-R", repo, "--title", f"{tag}", "--notes",
+             p["puzzle"][:500])
     return [f"https://github.com/{repo}/releases/download/{tag}/{x.name}" for x in paths]
 
 
