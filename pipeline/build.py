@@ -263,6 +263,7 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
     url, img = release(p, mp4, jpg) if os.environ.get("GITHUB_ACTIONS") else ("", "")
     log(f"  rendered and stored: {url}")
     return {"status": "Rendered", "fix": None, "note": "", "audio_review": a_score, "timeline": timeline,
+            "loop_polished": True,
             "video_url": url, "image_url": img, "review_score": score,
             "duration_s": round(total, 1), "audio_script": "\n".join(t for t, _ in lines.values())}
 

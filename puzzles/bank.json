@@ -233,7 +233,8 @@
         "template": 2
       },
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.jpg"
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.jpg",
+      "loop_polished": true
     },
     {
       "id": "CM-L2-014",
@@ -496,7 +497,8 @@
         "template": 2
       },
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.jpg"
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.jpg",
+      "loop_polished": true
     },
     {
       "id": "CM-L2-017",
@@ -634,7 +636,8 @@
         "template": 2
       },
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.jpg"
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.jpg",
+      "loop_polished": true
     },
     {
       "id": "CM-L2-018",
@@ -736,7 +739,8 @@
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.jpg",
       "trap": "A giraffe",
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.jpg"
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.jpg",
+      "loop_polished": true
     },
     {
       "id": "CM-L2-019",

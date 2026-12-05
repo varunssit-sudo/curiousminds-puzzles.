@@ -13,6 +13,8 @@ Steps (pick one):
             Scores are saved in the bank and listed in the run summary; status untouched.
   upload    upload these rendered reels to YouTube now (scheduled for their slot if it's still ahead).
   archive   tidy the Releases list now (same as the 04:17 run).
+  polish    give reels already built the clean loop ending (re-edits only the last 0.6 s; no new voice).
+  poster-check  make sure every built reel has its poster; draws and stores any that are missing.
   tracker   rebuild the tracker Excel only.
 
 Choose puzzles with --ids CM-L1-019,CM-L2-019, or --next N (the next N by publish date that the step
@@ -37,7 +39,7 @@ DUBAI = ZoneInfo("Asia/Dubai")
 WANTS = {"check": ("Needs review", "Ready to build", "Answer mismatch", "Failed"),
          "build": ("Ready to build",), "preview": ("Ready to build", "Rendered", "Uploaded", "Failed"),
          "posters": ("Ready to build", "Rendered", "Uploaded"), "review": ("Rendered", "Uploaded"),
-         "upload": ("Rendered",)}
+         "upload": ("Rendered",), "polish": ("Rendered", "Uploaded"), "poster-check": ("Rendered", "Uploaded")}
 
 
 def pick(bank, step, ids, nxt, date):
@@ -80,7 +82,8 @@ def key_frames(mp4):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["check", "build", "preview", "posters", "review", "upload", "archive", "tracker"])
+    ap.add_argument("step", choices=["check", "build", "preview", "posters", "review", "upload", "archive", "tracker",
+                                     "polish", "poster-check"])
     ap.add_argument("--ids", default="")
     ap.add_argument("--next", type=int, default=0)
     ap.add_argument("--date", default="")
@@ -162,6 +165,37 @@ def main():
                                    "audio": a_score, "audio_issues": (a_issues or [])[:5]}})
             flag = "" if score >= cfg["review"]["min_score"] and (a_score or 10) >= cfg["review"]["min_score"] else "  <- under 8"
             lines.append(f"{p['id']}: picture {score}/10, audio {a_score}/10{flag} {issues[:2]} {(a_issues or [])[:2]}")
+        save_bank(bank)
+
+    elif a.step == "polish":                      # clean loop ending on reels already built (no new voice)
+        import polish_loop
+        polish_loop.run([p for p in chosen if not p.get("loop_polished")], log=lines.append)
+        save_bank(bank)
+
+    elif a.step == "poster-check":                # every built reel has its poster; missing ones are drawn
+        from post_image import render_post
+        from build import release
+        from common import media_gh, media_repo
+        for p in chosen:
+            url = p.get("image_url", "")
+            ok = False
+            if url:
+                try:
+                    req = urllib.request.Request(url, method="HEAD")
+                    ok = urllib.request.urlopen(req, timeout=30).status == 200
+                except Exception:
+                    ok = False
+            if ok:
+                lines.append(f"{p['id']}: poster OK")
+                continue
+            lv = cfg["levels"][str(p["level"])]
+            OUT.mkdir(exist_ok=True)
+            jpg = render_post(p, lv, p["level"], OUT / f"{p['id']}.jpg", emojis=p.get("visual_emojis"))
+            if os.environ.get("GITHUB_ACTIONS"):
+                tag = (p.get("video_url") or "").split("/")[-2] or p["id"]
+                media_gh("release", "upload", tag, str(jpg), "-R", media_repo(), "--clobber")
+                p["image_url"] = f"https://github.com/{media_repo()}/releases/download/{tag}/{jpg.name}"
+            lines.append(f"{p['id']}: poster was missing, drawn and stored")
         save_bank(bank)
 
     elif a.step == "upload":
