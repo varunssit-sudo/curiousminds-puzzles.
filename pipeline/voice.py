@@ -157,7 +157,12 @@ def spoken_text(text):
             continue
         for a, b in SYMBOLS:
             part = part.replace(a, b)
-        parts[i] = re.sub(r"(\d)\s*x\s*(\d)", r"\1 times \2", part)       # 3 x 4
+        part = re.sub(r"(\d)\s*x\s*(\d)", r"\1 times \2", part)            # 3 x 4
+        for short, full in (("mins?", "minutes"), ("hrs?", "hours"), ("secs?", "seconds"), ("km", "kilometres"),
+                            ("kg", "kilos"), ("cm", "centimetres"), ("m", "metres"), ("L", "litres")):
+            part = re.sub(rf"(\d)\s*{short}\b", rf"\1 {full}", part)    # "30 min" was voiced "30 men"
+        part = re.sub(r"\b1 (minute|hour|second|kilometre|kilo|centimetre|metre|litre)s\b", r"1 \1", part)
+        parts[i] = part
     out = "".join(parts)
     out = re.sub(r"[ \t]{2,}", " ", out)
     return out.strip()
