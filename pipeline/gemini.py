@@ -62,6 +62,45 @@ def check_answer(puzzle, answer, reason=""):
     return verdict.upper().startswith("YES"), mine
 
 
+def check_batch(items):
+    """Answer check + visuals for up to 10 puzzles in TWO Gemini calls (instead of 4 calls a puzzle).
+    items: [{"puzzle": text Gemini solves, "answer": ours, "reason": ours}].
+    Call 1 solves every puzzle on its own (our answers are NOT shown) and picks a teaser title, 2-3 picture
+    emojis and an answer emoji. Call 2 judges each of Gemini's answers against ours.
+    Returns [{"ok", "gemini_answer", "title", "emojis", "answer_emoji"}] in the same order."""
+    listing = "\n".join(f"{i + 1}. {it['puzzle']}" for i, it in enumerate(items))
+    raw = _call([{"text": (
+        "Solve each puzzle below on its own. Reason briefly in your head, then give the final answer only. "
+        "Also give, for a vertical video: a catchy 2-4 word title that teases the puzzle WITHOUT giving the answer "
+        "(like 'KEYS BUT NO LOCKS'); 2 or 3 common emoji that picture the objects in the puzzle, never one that "
+        "gives the answer away; and one common emoji that pictures the answer. "
+        'Reply as JSON: {"results": [{"n": 1, "answer": "...", "title": "...", "emojis": ["..", ".."], '
+        '"answer_emoji": ".."}, ...]} with one entry per puzzle, in order.\n\n' + listing)}],
+        max_tokens=250 * len(items) + 200, json_mode=True)
+    solved = {int(r.get("n", i + 1)): r for i, r in enumerate(json.loads(raw).get("results", []))}
+    pairs = "\n".join(
+        f"{i + 1}. Puzzle: {it['puzzle']}\n   Answer A: {it['answer']}"
+        + (f" (explanation: {it['reason']})" if it.get("reason") else "")
+        + f"\n   Answer B: {solved.get(i + 1, {}).get('answer', '')}" for i, it in enumerate(items))
+    raw = _call([{"text": (
+        "For each numbered puzzle, do Answer A and Answer B reach the same solution? Treat a short answer and a "
+        "fuller method or explanation of the same idea as the same. An empty Answer B is NO. "
+        'Reply as JSON: {"same": [true, false, ...]} with one value per puzzle, in order.\n\n' + pairs)}],
+        max_tokens=20 * len(items) + 50, json_mode=True)
+    same = json.loads(raw).get("same", [])
+    out = []
+    for i in range(len(items)):
+        r = solved.get(i + 1, {})
+        em = [e for e in r.get("emojis", []) if isinstance(e, str) and 0 < len(e) <= 8][:3]
+        ae = r.get("answer_emoji")
+        out.append({"ok": bool(same[i]) if i < len(same) else False,
+                    "gemini_answer": str(r.get("answer", ""))[:200],
+                    "title": str(r.get("title", "")).strip()[:40] or None,
+                    "emojis": [("📒" if e == "📓" else e) for e in em],
+                    "answer_emoji": ae if isinstance(ae, str) and 0 < len(ae) <= 8 else None})
+    return out
+
+
 def review(frames, script, level_name):
     """Score the rendered video from key frames + script. Returns (score, notes)."""
     parts = [{"text": (

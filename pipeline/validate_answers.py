@@ -11,6 +11,9 @@ answer matches ours. The result is saved in puzzles/bank.json and shown in the t
 
 Puzzles that failed the old in-build answer check are re-checked too and requeued when they now pass.
 
+Puzzles are checked in batches of 10 (two Gemini calls per batch). The same calls pick each puzzle's teaser
+title, pictures and answer emoji, which are saved in the bank so the build makes no extra Gemini calls.
+
 Usage:
   python pipeline/validate_answers.py              # up to MAX_PER_RUN unchecked puzzles
   python pipeline/validate_answers.py --only CM-L2-014
@@ -68,6 +71,36 @@ def run_check(p):
     return p["answer_check"]
 
 
+BATCH = 10
+
+
+def run_batch(batch):
+    """Check up to 10 puzzles in two Gemini calls; also stores title, pictures and answer emoji
+    (used by the build, so it makes no extra Gemini calls for them). Falls back to one-by-one."""
+    import gemini
+    from equations import check_text, is_equation
+    items = [{"puzzle": check_text(p) if is_equation(p) else p["puzzle"], "answer": p["answer"],
+              "reason": p.get("reason", "")} for p in batch]
+    try:
+        res = gemini.check_batch(items)
+    except Exception as e:
+        print(f"batch check failed ({type(e).__name__}); checking these one by one")
+        return [run_check(p) for p in batch]
+    now = dt.datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M")
+    out = []
+    for p, r in zip(batch, res):
+        p.update({"answer_check": "OK" if r["ok"] else "Mismatch", "gemini_answer": r["gemini_answer"],
+                  "answer_check_hash": check_hash(p), "answer_checked_at": now})
+        if r["title"] and not p.get("title"):
+            p["title"] = r["title"]
+        if r["emojis"] and not p.get("visual_emojis") and not p.get("diagram") and p.get("type") != "picture_equation":
+            p["visual_emojis"] = r["emojis"]
+        if r["answer_emoji"] and not p.get("answer_emoji"):
+            p["answer_emoji"] = r["answer_emoji"]
+        out.append(p["answer_check"])
+    return out
+
+
 def apply_status(p, result):
     if result == "Mismatch" and p["status"] in ("Ready to build", "Failed", "Needs review"):
         p["status"] = "Answer mismatch"
@@ -90,15 +123,16 @@ def main():
     if not a.only:
         todo = todo[:MAX_PER_RUN]
     counts, lines = {"OK": 0, "Mismatch": 0, "Error": 0}, []
-    for p in todo:
-        result = run_check(p)
-        apply_status(p, result)
-        counts[result] += 1
-        line = f"{p['id']}: {result} (ours: {p['answer'][:60]} | Gemini: {p.get('gemini_answer', '')[:80]})"
-        print(line)
-        if result != "OK":
-            lines.append(line)
-        save_bank(bank)                            # save after each so a timeout loses nothing
+    for start in range(0, len(todo), BATCH):       # 10 puzzles per pair of Gemini calls
+        batch = todo[start:start + BATCH]
+        for p, result in zip(batch, run_batch(batch)):
+            apply_status(p, result)
+            counts[result] += 1
+            line = f"{p['id']}: {result} (ours: {p['answer'][:60]} | Gemini: {p.get('gemini_answer', '')[:80]})"
+            print(line)
+            if result != "OK":
+                lines.append(line)
+        save_bank(bank)                            # save after each batch so a timeout loses nothing
     summary = (f"Answer check: {len(todo)} checked: {counts['OK']} OK, {counts['Mismatch']} mismatch, "
                f"{counts['Error']} error")
     print(summary)
