@@ -63,7 +63,7 @@ def main():
     for level, (title, desc) in PLAYLISTS.items():
         if title in by_title:
             ids[level] = by_title[title]
-            report.append(f"Playlist '{title}': already exists")
+            report.append(f"Playlist '{title}': already exists ({by_title[title]}, https://www.youtube.com/playlist?list={by_title[title]})")
             continue
         res = api("POST", "playlists?part=snippet,status", token,
                   {"snippet": {"title": title, "description": desc, "defaultLanguage": "en"},
@@ -72,7 +72,7 @@ def main():
             report.append(f"Playlist '{title}': FAILED {res['error'].get('message', '')[:150]}")
         else:
             ids[level] = res["id"]
-            report.append(f"Playlist '{title}': created")
+            report.append(f"Playlist '{title}': created ({res['id']}, https://www.youtube.com/playlist?list={res['id']})")
     (ROOT / "config" / "playlists.json").write_text(json.dumps(ids, indent=2) + "\n")
 
     text = "\n".join(report)
