@@ -46,19 +46,29 @@ def main():
                 add_to_playlist(vid, p["level"])
             except Exception as e:
                 print(f"  playlist skipped: {e}")
+            p.pop("youtube_error", None)
             p.update({"status": "Uploaded", "youtube_id": vid, "publish_at": at,
                       "youtube_uploaded": dt.datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M")})
             done.append(f"{p['id']} -> https://youtu.be/{vid} ({at or 'private'})")
         except Exception as e:
-            if "exceeded the number of videos" in str(e):
-                p["youtube_error"] = "YouTube daily upload limit; retried at the next run"
-                done.append(f"{p['id']} waiting: YouTube daily upload limit")
+            if "exceeded the number of videos" in str(e) or "uploadLimitExceeded" in str(e):
+                waiting = queue[queue.index(p):]  # this one and every one after it: retried next run
+                for q in waiting:
+                    q["youtube_error"] = "YouTube refused: daily upload limit reached; retried at the next run"
+                done.append(f"{', '.join(q['id'] for q in waiting)} waiting: YouTube daily upload limit")
                 save_bank(bank)
                 break                             # no point trying the rest today
             p["youtube_error"] = f"{type(e).__name__}: {e}"[:200]
             done.append(f"{p['id']} FAILED: {p['youtube_error']}")
         save_bank(bank)
     print("\n".join(done) or f"Nothing to upload up to {day}.")
+    # tell Varun what needs his hand: reels still Private to make public, and uploads YouTube refused
+    import notify
+    try:
+        notify.update(bank, dt.datetime.now(DUBAI).date().isoformat())
+    except Exception as e:
+        print(f"notification skipped: {e}")
+    save_bank(bank)
 
 
 if __name__ == "__main__":
