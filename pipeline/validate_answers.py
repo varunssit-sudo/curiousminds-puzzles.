@@ -28,7 +28,7 @@ from common import load_bank, save_bank  # noqa: E402
 
 DUBAI = ZoneInfo("Asia/Dubai")
 MAX_PER_RUN = 40                      # 2 Gemini calls each; keeps the free tier comfortable
-WAITING = ("Ready to build", "Needs visual template", "Answer mismatch")
+WAITING = ("Needs review", "Ready to build", "Needs visual template", "Answer mismatch")
 
 
 def check_hash(p):
@@ -69,7 +69,7 @@ def run_check(p):
 
 
 def apply_status(p, result):
-    if result == "Mismatch" and p["status"] in ("Ready to build", "Failed"):
+    if result == "Mismatch" and p["status"] in ("Ready to build", "Failed", "Needs review"):
         p["status"] = "Answer mismatch"
         p["note"] = f"Answer check mismatch; Gemini said: {p['gemini_answer'][:150]}"
     elif result == "OK" and (p["status"] == "Answer mismatch" or old_answer_failure(p)):

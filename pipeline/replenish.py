@@ -1,6 +1,8 @@
 """Tops up the puzzle bank: when 5 or fewer puzzles are left to build, adds 50 more, spread across levels.
 
-Gemini writes them (free tier); each is still answer-checked by build.py before it is rendered.
+Gemini writes them (free tier). They arrive as "Needs review": Gemini answer-checks them, then CLAUDE reviews
+each one (correct? one clear answer? engaging? fits a Short?) and either sets it to "Ready to build" or removes it
+(rules in CLAUDE.md, "Claude puzzle review"). Nothing from Gemini is built before that review.
 New puzzles are scheduled one a day at 19:00 Dubai after the last scheduled date.
 """
 import datetime as dt
@@ -39,7 +41,7 @@ def ask(level, n, avoid):
 
 def main():
     bank = load_bank()
-    left = sum(1 for p in bank["puzzles"] if p.get("status") == "Ready to build")
+    left = sum(1 for p in bank["puzzles"] if p.get("status") in ("Ready to build", "Needs review"))
     if left > THRESHOLD:
         print(f"{left} puzzles left to build; no top-up needed.")
         return
@@ -61,7 +63,7 @@ def main():
                 continue
             seen.add(norm(pz))
             counts[lv] += 1
-            new.append({"id": f"CM-L{lv}-{counts[lv]:03d}", "level": lv, "status": "Ready to build", "puzzle": pz,
+            new.append({"id": f"CM-L{lv}-{counts[lv]:03d}", "level": lv, "status": "Needs review", "puzzle": pz,
                         "answer": ans, "reason": str(it.get("reason", "")).strip(), "type": it.get("type", ""),
                         "source": "Auto top-up (Gemini)"})
     order = [1, 2, 1, 2, 3]                       # spread the levels across the days

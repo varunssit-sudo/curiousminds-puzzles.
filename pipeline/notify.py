@@ -64,6 +64,7 @@ def update(bank, today):
     refused = sorted((p for p in bank["puzzles"] if p.get("status") == "Rendered" and p.get("youtube_error")
                       and (p.get("publish_date") or "9999") <= today), key=slot)
 
+    review = [p for p in bank["puzzles"] if p.get("status") == "Needs review"]
     social = sorted((p for p in bank["puzzles"] if p.get("social_error") or p.get("image_error")), key=slot)
     lines = []
     if private:
@@ -78,6 +79,10 @@ def update(bank, today):
                   "Nothing to do unless you want to upload one by hand.", ""]
         lines += [f"- **{slot(p)}** {p['id']}: {p['youtube_error'][:140]} · [video file]({p.get('video_url', '')})"
                   for p in refused]
+    if review:
+        lines += ["", "### New puzzles waiting for Claude's review", "",
+                  f"{len(review)} puzzles from the Gemini top-up are not built until Claude has reviewed them. "
+                  "Say \"review the new puzzles\" in a Claude chat (or let the scheduled review do it).", ""]
     if social:
         lines += ["", "### Instagram / Facebook posts that failed", "",
                   "Skipped and tried again at the next posting run (hourly) (a reel that missed its day is retried from 09:00 "
@@ -103,7 +108,7 @@ def update(bank, today):
         _gh("api", "-X", "PATCH", f"repos/{repo}/issues/{found[0]}", "-f", f"body={body}")
         _gh("api", f"repos/{repo}/issues/{found[0]}/comments", "-f",
             f"body=Updated: {len(private)} to make public, {len(refused)} refused by YouTube, "
-            f"{len(social)} social posts failing.")
+            f"{len(social)} social posts failing, {len(review)} puzzles waiting for review.")
     elif found:
         _gh("api", "-X", "PATCH", f"repos/{repo}/issues/{found[0]}", "-f", f"body={body}\n\nAll done.",
             "-f", "state=closed")

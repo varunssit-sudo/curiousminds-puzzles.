@@ -1,5 +1,6 @@
 {
   "statuses": [
+    "Needs review",
     "Ready to build",
     "Answer mismatch",
     "Needs visual template",
@@ -168,7 +169,7 @@
       "level": 2,
       "status": "Failed",
       "puzzle": "Three switches outside a room, one bulb inside. You may enter only once. Which switch works the bulb?",
-      "answer": "Use heat",
+      "answer": "Use the bulb's heat",
       "reason": "Turn switch 1 on for a few minutes, off, then switch 2 on. On = 2, warm and off = 1, cold = 3.",
       "type": "Logic",
       "title_hint": "Three switches",
@@ -469,7 +470,7 @@
       "title_hint": "Neck, no head",
       "source": "Classic (tracker #8)",
       "publish_date": "2026-12-12",
-      "slot": "Day 8 · 09:00",
+      "slot": "2026-12-12 · 09:00",
       "publish_time": "09:00"
     },
     {
@@ -483,7 +484,7 @@
       "title_hint": "Lily pads",
       "source": "Classic (tracker #23)",
       "publish_date": "2026-12-12",
-      "slot": "Day 8 · 14:00",
+      "slot": "2026-12-12 · 14:00",
       "publish_time": "14:00"
     },
     {
@@ -497,7 +498,7 @@
       "title_hint": "80/20 spend",
       "source": "Classic (tracker #43)",
       "publish_date": "2026-12-12",
-      "slot": "Day 8 · 19:00",
+      "slot": "2026-12-12 · 19:00",
       "publish_time": "19:00"
     },
     {
@@ -511,7 +512,7 @@
       "title_hint": "Teeth that don't bite",
       "source": "Classic (tracker #9)",
       "publish_date": "2026-12-13",
-      "slot": "Day 9 · 09:00",
+      "slot": "2026-12-13 · 09:00",
       "publish_time": "09:00"
     },
     {
@@ -525,7 +526,7 @@
       "title_hint": "Two jugs",
       "source": "Classic (tracker #24)",
       "publish_date": "2026-12-13",
-      "slot": "Day 9 · 14:00",
+      "slot": "2026-12-13 · 14:00",
       "publish_time": "14:00"
     },
     {
@@ -539,7 +540,7 @@
       "title_hint": "Break-even",
       "source": "Classic (tracker #44)",
       "publish_date": "2026-12-13",
-      "slot": "Day 9 · 19:00",
+      "slot": "2026-12-13 · 19:00",
       "publish_time": "19:00"
     },
     {
@@ -553,7 +554,7 @@
       "title_hint": "Goes up only",
       "source": "Classic (tracker #10)",
       "publish_date": "2026-12-14",
-      "slot": "Day 10 · 09:00",
+      "slot": "2026-12-14 · 09:00",
       "publish_time": "09:00"
     },
     {
@@ -567,7 +568,7 @@
       "title_hint": "Burning ropes",
       "source": "Classic (tracker #25)",
       "publish_date": "2026-12-14",
-      "slot": "Day 10 · 14:00",
+      "slot": "2026-12-14 · 14:00",
       "publish_time": "14:00"
     },
     {
@@ -581,7 +582,7 @@
       "title_hint": "Markup v margin",
       "source": "Classic (tracker #45)",
       "publish_date": "2026-12-14",
-      "slot": "Day 10 · 19:00",
+      "slot": "2026-12-14 · 19:00",
       "publish_time": "19:00"
     },
     {
@@ -595,7 +596,7 @@
       "title_hint": "One eye, no sight",
       "source": "Classic (tracker #11)",
       "publish_date": "2026-12-15",
-      "slot": "Day 11 · 09:00",
+      "slot": "2026-12-15 · 09:00",
       "publish_time": "09:00"
     },
     {
@@ -609,13 +610,13 @@
       "title_hint": "28 days",
       "source": "Classic (tracker #26)",
       "publish_date": "2026-12-15",
-      "slot": "Day 11 · 14:00",
+      "slot": "2026-12-15 · 14:00",
       "publish_time": "14:00"
     },
     {
       "id": "CM-L3-001",
       "level": 3,
-      "slot": "Day 11 · 19:00",
+      "slot": "2026-12-15 · 19:00",
       "status": "Ready to build",
       "puzzle": "Spend report: Supplier A $420,000 (35%), B $300,000 (25%), C $240,000 (20%), D $180,000 (15%). Total spend: $1,200,000. What's wrong with this report?",
       "answer": "$60,000 is missing",
@@ -635,7 +636,7 @@
       "title_hint": "Catch, not throw",
       "source": "Classic (tracker #12)",
       "publish_date": "2026-12-16",
-      "slot": "Day 12 · 09:00",
+      "slot": "2026-12-16 · 09:00",
       "publish_time": "09:00"
     },
     {
@@ -649,20 +650,8 @@
       "title_hint": "Clock at 3:15",
       "source": "Classic (tracker #27)",
       "publish_date": "2026-12-16",
-      "slot": "Day 12 · 14:00",
+      "slot": "2026-12-16 · 14:00",
       "publish_time": "14:00"
-    },
-    {
-      "id": "CM-L3-002",
-      "level": 3,
-      "slot": "Day 12 · 19:00",
-      "status": "Ready to build",
-      "puzzle": "You need 10,000 units. Supplier X: $100/unit, 5% defects, pays in 60 days. Supplier Y: $104/unit, 0.5% defects, pays in 30 days. Each defect costs the unit price again plus $20 handling. Your cost of money is 6% a year. Which supplier is cheaper?",
-      "answer": "Supplier Y, by about $8,900",
-      "reason": "X: 1,000,000 + 500 defects × 120 = 1,060,000, less about 4,900 for the 30 extra days = about 1,055,100. Y: 1,040,000 + 50 × 124 = 1,046,200.",
-      "source": "Original",
-      "publish_date": "2026-12-16",
-      "publish_time": "19:00"
     },
     {
       "id": "CM-L1-024",
@@ -675,7 +664,7 @@
       "title_hint": "Holes that hold",
       "source": "Classic (tracker #13)",
       "publish_date": "2026-12-17",
-      "slot": "Day 13 · 09:00",
+      "slot": "2026-12-17 · 09:00",
       "publish_time": "09:00"
     },
     {
@@ -689,13 +678,13 @@
       "title_hint": "Sally's sisters",
       "source": "Classic (tracker #28)",
       "publish_date": "2026-12-17",
-      "slot": "Day 13 · 14:00",
+      "slot": "2026-12-17 · 14:00",
       "publish_time": "14:00"
     },
     {
       "id": "CM-L3-003",
       "level": 3,
-      "slot": "Day 13 · 19:00",
+      "slot": "2026-12-16 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -708,7 +697,7 @@
       "reason": "Truck = $400, each box = $10. Five boxes = $50, times 2 first: 400 + 100 = $500.",
       "title": "DELIVERY BILL",
       "source": "Original",
-      "publish_date": "2026-12-17",
+      "publish_date": "2026-12-16",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
@@ -723,7 +712,7 @@
       "title_hint": "Heads and tails",
       "source": "Classic (tracker #14)",
       "publish_date": "2026-12-18",
-      "slot": "Day 14 · 09:00",
+      "slot": "2026-12-18 · 09:00",
       "publish_time": "09:00"
     },
     {
@@ -737,13 +726,13 @@
       "title_hint": "The race",
       "source": "Classic (tracker #29)",
       "publish_date": "2026-12-18",
-      "slot": "Day 14 · 14:00",
+      "slot": "2026-12-18 · 14:00",
       "publish_time": "14:00"
     },
     {
       "id": "CM-L3-004",
       "level": 3,
-      "slot": "Day 14 · 19:00",
+      "slot": "2026-12-17 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -756,7 +745,7 @@
       "reason": "Box = $100. The tag means 20% off (× 0.8). 5 × $100 × 0.8 = $400.",
       "title": "THE DISCOUNT TAG",
       "source": "Original",
-      "publish_date": "2026-12-18",
+      "publish_date": "2026-12-17",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
@@ -771,7 +760,7 @@
       "title_hint": "Forward heavy",
       "source": "Classic (tracker #15)",
       "publish_date": "2026-12-19",
-      "slot": "Day 15 · 09:00",
+      "slot": "2026-12-19 · 09:00",
       "publish_time": "09:00"
     },
     {
@@ -785,13 +774,13 @@
       "title_hint": "Divide by half",
       "source": "Classic (tracker #30)",
       "publish_date": "2026-12-19",
-      "slot": "Day 15 · 14:00",
+      "slot": "2026-12-19 · 14:00",
       "publish_time": "14:00"
     },
     {
       "id": "CM-L3-005",
       "level": 3,
-      "slot": "Day 15 · 19:00",
+      "slot": "2026-12-18 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -804,14 +793,14 @@
       "reason": "One fill-up = $30, so each truck uses 4 a week. Three trucks: 3 × 4 × $30 = $360.",
       "title": "FLEET FUEL BILL",
       "source": "Original",
-      "publish_date": "2026-12-19",
+      "publish_date": "2026-12-18",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-001",
       "level": 1,
-      "slot": "Day 16 · 09:00",
+      "slot": "2026-12-20 · 09:00",
       "status": "Ready to build",
       "puzzle": "What comes next? 2, 6, 12, 20, 30, ?",
       "answer": "42",
@@ -831,13 +820,13 @@
       "title_hint": "Handshakes",
       "source": "Classic (tracker #31)",
       "publish_date": "2026-12-20",
-      "slot": "Day 16 · 14:00",
+      "slot": "2026-12-20 · 14:00",
       "publish_time": "14:00"
     },
     {
       "id": "CM-L3-006",
       "level": 3,
-      "slot": "Day 16 · 19:00",
+      "slot": "2026-12-19 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -851,14 +840,14 @@
       "reason": "Box = $10, truck = $100, hire = 3 hours. 3 boxes = $30, then 30 + 100 × 3 = $330.",
       "title": "HIRE COST",
       "source": "Original",
-      "publish_date": "2026-12-20",
+      "publish_date": "2026-12-19",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-002",
       "level": 1,
-      "slot": "Day 17 · 09:00",
+      "slot": "2026-12-21 · 09:00",
       "status": "Ready to build",
       "puzzle": "Which is the odd one out? 16, 25, 36, 45, 49",
       "answer": "45",
@@ -878,13 +867,13 @@
       "title_hint": "Snail in a well",
       "source": "Classic (tracker #32)",
       "publish_date": "2026-12-21",
-      "slot": "Day 17 · 14:00",
+      "slot": "2026-12-21 · 14:00",
       "publish_time": "14:00"
     },
     {
       "id": "CM-L3-007",
       "level": 3,
-      "slot": "Day 17 · 19:00",
+      "slot": "2026-12-20 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -897,14 +886,14 @@
       "reason": "Each pile = $100 and growth = × 1.1. Two years: 100 × 1.1 × 1.1 = $121, not $120.",
       "title": "TWO YEARS OF GROWTH",
       "source": "Original",
-      "publish_date": "2026-12-21",
+      "publish_date": "2026-12-20",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-003",
       "level": 1,
-      "slot": "Day 18 · 09:00",
+      "slot": "2026-12-22 · 09:00",
       "status": "Ready to build",
       "puzzle": "Which word goes before all three? BALL · FIGHTER · WORKS",
       "answer": "FIRE",
@@ -924,13 +913,13 @@
       "title_hint": "Feathers or iron",
       "source": "Classic (tracker #33)",
       "publish_date": "2026-12-22",
-      "slot": "Day 18 · 14:00",
+      "slot": "2026-12-22 · 14:00",
       "publish_time": "14:00"
     },
     {
       "id": "CM-L3-008",
       "level": 3,
-      "slot": "Day 18 · 19:00",
+      "slot": "2026-12-21 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -943,14 +932,14 @@
       "reason": "Each factory = 500 and a drop = × 0.9. Both: 1,000 × 0.9 × 0.9 = 810, not 800.",
       "title": "OUTPUT DROP",
       "source": "Original",
-      "publish_date": "2026-12-22",
+      "publish_date": "2026-12-21",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-004",
       "level": 1,
-      "slot": "Day 19 · 09:00",
+      "slot": "2026-12-23 · 09:00",
       "status": "Ready to build",
       "puzzle": "What letter comes next? A, C, F, J, O, ?",
       "answer": "U",
@@ -970,13 +959,13 @@
       "title_hint": "Knights and knaves",
       "source": "Classic (tracker #34)",
       "publish_date": "2026-12-23",
-      "slot": "Day 19 · 14:00",
+      "slot": "2026-12-23 · 14:00",
       "publish_time": "14:00"
     },
     {
       "id": "CM-L3-009",
       "level": 3,
-      "slot": "Day 19 · 19:00",
+      "slot": "2026-12-22 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -989,14 +978,14 @@
       "reason": "Each invoice = $500, shipping = $120, charged once per order: 1,500 + 120 = $1,620.",
       "title": "THE SHIPPING CHARGE",
       "source": "Original",
-      "publish_date": "2026-12-23",
+      "publish_date": "2026-12-22",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-005",
       "level": 1,
-      "slot": "Day 20 · 09:00",
+      "slot": "2026-12-24 · 09:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -1023,26 +1012,26 @@
       "type": "Logic",
       "title_hint": "Heavy ball",
       "source": "Classic (tracker #35)",
-      "publish_date": "2026-12-24",
-      "slot": "Day 20 · 14:00",
-      "publish_time": "14:00"
+      "publish_date": "2026-12-23",
+      "slot": "2026-12-23 · 19:00",
+      "publish_time": "19:00"
     },
     {
       "id": "CM-L2-001",
       "level": 2,
-      "slot": "Day 20 · 19:00",
+      "slot": "2026-12-24 · 14:00",
       "status": "Ready to build",
       "puzzle": "Three friends; one ate the last samosa. Asha: \"Bilal ate it.\" Bilal: \"I didn't.\" Chen: \"I didn't.\" Only one of them is telling the truth. Who ate it?",
       "answer": "Chen",
       "reason": "If Chen ate it, only Bilal's statement is true. Any other culprit makes two statements true.",
       "source": "Original",
       "publish_date": "2026-12-24",
-      "publish_time": "19:00"
+      "publish_time": "14:00"
     },
     {
       "id": "CM-L1-006",
       "level": 1,
-      "slot": "Day 21 · 09:00",
+      "slot": "2026-12-25 · 09:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -1060,509 +1049,21 @@
       "answer_emoji": "🎯"
     },
     {
-      "id": "CM-L2-002",
-      "level": 2,
-      "slot": "Day 21 · 14:00",
-      "status": "Ready to build",
-      "puzzle": "A notebook and a pen cost $11 together. The notebook costs $10 more than the pen. How much is the pen?",
-      "answer": "$0.50",
-      "reason": "The notebook is $10.50; together they make $11. Most people say $1.",
-      "test_runs": [
-        {
-          "note": "RuntimeError: Gemini HTTP 503: b'{\\n  \"error\": {\\n    \"code\": 503,\\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\\"
-        },
-        {
-          "youtube_id": "JGB8TgfdB6o",
-          "publish_at": null,
-          "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.mp4",
-          "review_score": 10.0,
-          "duration_s": 37.6
-        },
-        {
-          "note": "RuntimeError: ElevenLabs TTS failed: HTTP 403 b'{\"detail\":{\"type\":\"authorization_error\",\"code\":\"subscription_required\",\"message\":\"Output format \\'mp3_44100_192\\' is only available on the Creator tier "
-        },
-        {
-          "note": "RuntimeError: Gemini HTTP 400 (gemini-flash-lite-latest): b'{\\n  \"error\": {\\n    \"code\": 400,\\n    \"message\": \"Request contains an invalid argument.\",\\n    \"status\": \"INVALID_ARGUMENT\"\\n  }\\n}\\n'"
-        },
-        {
-          "youtube_id": "_g-7uNoq56M",
-          "publish_at": null,
-          "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.mp4",
-          "review_score": 10.0,
-          "duration_s": 36.1
-        },
-        {
-          "youtube_id": "jpn9-_YQdTQ",
-          "publish_at": null,
-          "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.mp4",
-          "review_score": 10.0,
-          "duration_s": 37.1
-        },
-        {
-          "youtube_id": "NRqvUQDQfWw",
-          "publish_at": null,
-          "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.mp4",
-          "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.jpg",
-          "review_score": 10.0,
-          "duration_s": 37.8
-        },
-        {
-          "youtube_id": "qC9qTivwINE",
-          "publish_at": null,
-          "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.mp4",
-          "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.jpg",
-          "review_score": 10.0,
-          "duration_s": 37.6
-        },
-        {
-          "youtube_id": "8wh9beCAGVM",
-          "publish_at": null,
-          "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.mp4",
-          "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.jpg",
-          "review_score": 10.0,
-          "duration_s": 36.3
-        },
-        {
-          "youtube_id": "125sXG9nz6M",
-          "publish_at": null,
-          "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.mp4",
-          "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-002/CM-L2-002.jpg",
-          "review_score": 10.0,
-          "duration_s": 38.0
-        },
-        {
-          "id": "CM-L1-005",
-          "level": 1,
-          "slot": "Week 3 Mon",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "🍎 + 🍎 = 12",
-            "🍌 + 🍌 = 8",
-            "🍎 + 🍌 = ?"
-          ],
-          "puzzle": "Two apples make twelve. Two bananas make eight. So what is an apple plus a banana?",
-          "answer": "10",
-          "reason": "Apple = 6, banana = 4, so 6 + 4 = 10.",
-          "title": "FRUIT MATHS",
-          "publish_date": "2026-12-21",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L2-005",
-          "level": 2,
-          "slot": "Week 3 Tue",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "🍎 + 🍎 + 🍎 = 30",
-            "🍌x4 + 🍌x4 = 8",
-            "🍎 + 🍌x4 = 14",
-            "🍎 + 🍌x3 × 🍎 = ?"
-          ],
-          "puzzle": "Each picture has a value. Count every piece carefully, then solve the last line.",
-          "answer": "40",
-          "reason": "Apple = 10, each banana = 1. The last bunch has 3 bananas, and multiply first: 10 + 3 × 10 = 40.",
-          "title": "COUNT THE BANANAS",
-          "publish_date": "2026-12-22",
-          "test_runs": [
-            {
-              "preview_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-005-preview/CM-L2-005.mp4",
-              "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-005-preview/CM-L2-005.jpg",
-              "review_score": 9.0,
-              "duration_s": 42.2
-            }
-          ],
-          "last_built": "2026-12-04 21:12",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L3-003",
-          "level": 3,
-          "slot": "Week 3 Wed",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "🚚 + 🚚 = $800",
-            "📦x3 + 📦x3 = $60",
-            "🚚 + 📦x5 × 2 = ?"
-          ],
-          "puzzle": "Delivery costs. Two trucks cost 800 dollars a day. Two packs of three boxes cost 60. What does the last line cost?",
-          "answer": "$500",
-          "reason": "Truck = $400, each box = $10. Five boxes = $50, times 2 first: 400 + 100 = $500.",
-          "title": "DELIVERY BILL",
-          "publish_date": "2026-12-23",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L1-006",
-          "level": 1,
-          "slot": "Week 3 Thu",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "📕 + 📕 = 40",
-            "✏️ + ✏️ = 12",
-            "📕 − ✏️ = ?"
-          ],
-          "puzzle": "Two books make forty. Two pencils make twelve. What is a book minus a pencil?",
-          "answer": "14",
-          "reason": "Book = 20, pencil = 6, so 20 − 6 = 14.",
-          "title": "BOOKS AND PENCILS",
-          "publish_date": "2026-12-24",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L2-006",
-          "level": 2,
-          "slot": "Week 3 Fri",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "🍕 + 🍕 + 🍕 = 24",
-            "🍔 + 🍔 + 🍕 = 20",
-            "🍟 + 🍔 = 10",
-            "🍕 + 🍔 × 🍟 = ?"
-          ],
-          "puzzle": "Pizza, burger and fries each have a value. Work them out, then solve the last line. Careful with the order.",
-          "answer": "32",
-          "reason": "Pizza = 8, burger = 6, fries = 4. Multiply first: 8 + 6 × 4 = 32. Most people say 56.",
-          "title": "FAST FOOD MATHS",
-          "publish_date": "2026-12-25",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L3-004",
-          "level": 3,
-          "slot": "Week 4 Mon",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "📦 + 📦 = $200",
-            "📦 × 🏷️ = $80",
-            "📦x5 × 🏷️ = ?"
-          ],
-          "puzzle": "Two boxes cost 200 dollars. One box with the discount tag costs 80. What do five boxes cost with the tag?",
-          "answer": "$400",
-          "reason": "Box = $100. The tag means 20% off (× 0.8). 5 × $100 × 0.8 = $400.",
-          "title": "THE DISCOUNT TAG",
-          "publish_date": "2026-12-28",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L1-007",
-          "level": 1,
-          "slot": "Week 4 Tue",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "⭐ + ⭐ + ⭐ = 15",
-            "⭐ + 🌙 = 9",
-            "🌙 × ⭐ = ?"
-          ],
-          "puzzle": "Three stars make fifteen. A star and a moon make nine. What is a moon times a star?",
-          "answer": "20",
-          "reason": "Star = 5, moon = 4, so 4 × 5 = 20.",
-          "title": "STARS AND MOONS",
-          "publish_date": "2026-12-29",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L2-007",
-          "level": 2,
-          "slot": "Week 4 Wed",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "📕x3 + 📕x3 = 30",
-            "✏️x2 + ✏️x2 = 8",
-            "📕x2 − ✏️ = ?"
-          ],
-          "puzzle": "Stacks of books and pairs of pencils. Count carefully. What does the last line make?",
-          "answer": "8",
-          "reason": "Each book = 5, each pencil = 2. The last stack has only 2 books: 10 − 2 = 8.",
-          "title": "COUNT THE STACK",
-          "publish_date": "2026-12-30",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L3-005",
-          "level": 3,
-          "slot": "Week 4 Thu",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "⛽ + ⛽ + ⛽ = $90",
-            "🚚 × ⛽ = $120",
-            "🚚x3 × ⛽ = ?"
-          ],
-          "puzzle": "Fleet fuel. Three fill-ups cost 90 dollars. One truck's weekly fuel is 120. What does the whole fleet cost?",
-          "answer": "$360",
-          "reason": "One fill-up = $30, so each truck uses 4 a week. Three trucks: 3 × 4 × $30 = $360.",
-          "title": "FLEET FUEL BILL",
-          "publish_date": "2026-12-31",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L1-008",
-          "level": 1,
-          "slot": "Week 4 Fri",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "🍩 + 🍩 = 10",
-            "🍩 + 🍪 = 8",
-            "🍪 + 🍪 + 🍩 = ?"
-          ],
-          "puzzle": "Two donuts make ten. A donut and a cookie make eight. What do two cookies and a donut make?",
-          "answer": "11",
-          "reason": "Donut = 5, cookie = 3, so 3 + 3 + 5 = 11.",
-          "title": "SNACK MATHS",
-          "publish_date": "2027-01-01",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L2-008",
-          "level": 2,
-          "slot": "Week 5 Mon",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "🧁 × 🧁 = 36",
-            "🧁 + 🍪 = 10",
-            "🍪 × 🍩 = 8",
-            "🧁 + 🍪 × 🍩 = ?"
-          ],
-          "puzzle": "A cupcake, a cookie and a donut. Find each value, then solve the last line.",
-          "answer": "14",
-          "reason": "Cupcake = 6, cookie = 4, donut = 2. Multiply first: 6 + 4 × 2 = 14. Most people say 20.",
-          "title": "SWEET ORDER",
-          "publish_date": "2027-01-04",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L3-006",
-          "level": 3,
-          "slot": "Week 5 Tue",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "📦x2 + 📦x2 = $40",
-            "🚚 − 📦x2 = $80",
-            "🚚 × ⏰ = $300",
-            "📦x3 + 🚚 × ⏰ = ?"
-          ],
-          "puzzle": "Boxes, a truck and hours of hire. Find each value, then work out the total on the last line.",
-          "answer": "$330",
-          "reason": "Box = $10, truck = $100, hire = 3 hours. 3 boxes = $30, then 30 + 100 × 3 = $330.",
-          "title": "HIRE COST",
-          "publish_date": "2027-01-05",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L1-009",
-          "level": 1,
-          "slot": "Week 5 Wed",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "⚽ + ⚽ = 16",
-            "⚽ − 🏀 = 3",
-            "🏀 + ⚽ = ?"
-          ],
-          "puzzle": "Two footballs make sixteen. A football minus a basketball is three. What is a basketball plus a football?",
-          "answer": "13",
-          "reason": "Football = 8, basketball = 5, so 5 + 8 = 13.",
-          "title": "BALL GAME",
-          "publish_date": "2027-01-06",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L2-009",
-          "level": 2,
-          "slot": "Week 5 Thu",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "⭐x3 + ⭐x3 = 12",
-            "🌙 + 🌙 + 🌙 = 15",
-            "☀️ − 🌙 = 4",
-            "☀️ + ⭐x2 × 🌙 = ?"
-          ],
-          "puzzle": "Stars, moons and a sun. Count every star, then solve the last line.",
-          "answer": "29",
-          "reason": "Each star = 2, moon = 5, sun = 9. Two stars = 4, then 9 + 4 × 5 = 29.",
-          "title": "SKY MATHS",
-          "publish_date": "2027-01-07",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L3-007",
-          "level": 3,
-          "slot": "Week 5 Fri",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "💵 + 💵 = $200",
-            "💵 × 📈 = $110",
-            "💵 × 📈 × 📈 = ?"
-          ],
-          "puzzle": "Two cash piles make 200 dollars. One pile with one year of growth makes 110. What about two years of growth?",
-          "answer": "$121",
-          "reason": "Each pile = $100 and growth = × 1.1. Two years: 100 × 1.1 × 1.1 = $121, not $120.",
-          "title": "TWO YEARS OF GROWTH",
-          "publish_date": "2027-01-08",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L1-010",
-          "level": 1,
-          "slot": "Week 6 Mon",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "🐱 + 🐱 + 🐱 = 30",
-            "🐶 + 🐶 = 14",
-            "🐱 − 🐶 = ?"
-          ],
-          "puzzle": "Three cats make thirty. Two dogs make fourteen. What is a cat minus a dog?",
-          "answer": "3",
-          "reason": "Cat = 10, dog = 7, so 10 − 7 = 3.",
-          "title": "CATS VS DOGS",
-          "publish_date": "2027-01-11",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L2-010",
-          "level": 2,
-          "slot": "Week 6 Tue",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "🚗 + 🚗 = 20",
-            "🚗 + 🚲 = 13",
-            "🚲 + 🛴 = 5",
-            "🚗 ÷ 🛴 + 🚲 = ?"
-          ],
-          "puzzle": "A car, a bike and a scooter. Find each value. What does the last line make?",
-          "answer": "8",
-          "reason": "Car = 10, bike = 3, scooter = 2. Divide first: 10 ÷ 2 + 3 = 8.",
-          "title": "ON THE ROAD",
-          "publish_date": "2027-01-12",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L3-008",
-          "level": 3,
-          "slot": "Week 6 Wed",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "🏭 + 🏭 = 1,000",
-            "🏭 × 📉 = 450",
-            "🏭x2 × 📉 × 📉 = ?"
-          ],
-          "puzzle": "Two factories make 1,000 units a day. One factory after a drop makes 450. What do both make after two drops?",
-          "answer": "810",
-          "reason": "Each factory = 500 and a drop = × 0.9. Both: 1,000 × 0.9 × 0.9 = 810, not 800.",
-          "title": "OUTPUT DROP",
-          "publish_date": "2027-01-13",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L1-011",
-          "level": 1,
-          "slot": "Week 6 Thu",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "🍓 + 🍓 = 18",
-            "🍒 + 🍒 = 6",
-            "🍓 ÷ 🍒 = ?"
-          ],
-          "puzzle": "Two strawberries make eighteen. Two cherries make six. What is a strawberry divided by a cherry?",
-          "answer": "3",
-          "reason": "Strawberry = 9, cherries = 3, so 9 ÷ 3 = 3.",
-          "title": "BERRY SPLIT",
-          "publish_date": "2027-01-14",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L2-011",
-          "level": 2,
-          "slot": "Week 6 Fri",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "🎁x2 + 🎁x2 = 20",
-            "🎈 + 🎈 + 🎈 = 9",
-            "🎁 − 🎈 = 2",
-            "🎁x3 + 🎈 × 🎁 = ?"
-          ],
-          "puzzle": "Gifts and balloons. Count the gifts in every row, then solve the last line.",
-          "answer": "30",
-          "reason": "Each gift = 5, balloon = 3. Three gifts = 15, then 15 + 3 × 5 = 30.",
-          "title": "PARTY MATHS",
-          "publish_date": "2027-01-15",
-          "answer_emoji": "🎯"
-        },
-        {
-          "id": "CM-L3-009",
-          "level": 3,
-          "slot": "Week 7 Mon",
-          "status": "Draft",
-          "type": "picture_equation",
-          "rows": [
-            "🧾 + 🧾 + 🧾 = $1,500",
-            "🧾 + 🚚 = $620",
-            "🧾x3 + 🚚 = ?"
-          ],
-          "puzzle": "An order of three invoices totals 1,500 dollars. One invoice plus shipping is 620. What does the full order cost with shipping?",
-          "answer": "$1,620",
-          "reason": "Each invoice = $500, shipping = $120, charged once per order: 1,500 + 120 = $1,620.",
-          "title": "THE SHIPPING CHARGE",
-          "publish_date": "2027-01-18",
-          "answer_emoji": "🎯"
-        }
-      ],
-      "last_built": "2026-12-04 21:07",
-      "social_posted": "2026-12-04 20:31 (test)",
-      "image_posted": "2026-12-04 20:32 (test)",
-      "source": "Original",
-      "publish_date": "2026-12-25",
-      "publish_time": "14:00",
-      "old_render_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L2-002.mp4",
-      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L2-002.jpg",
-      "archived": "archive-tests (2026-12-05)"
-    },
-    {
-      "id": "CM-L2-003",
-      "level": 2,
-      "slot": "Day 21 · 19:00",
-      "status": "Ready to build",
-      "puzzle": "A climber on a 10 m wall gains 3 m each hour, then slides back 2 m while resting. How many hours to reach the top?",
-      "answer": "8 hours",
-      "reason": "After 7 hours the climber is at 7 m; in hour 8 they climb 3 m and reach the top before sliding back. Most people say 10.",
-      "source": "Original",
-      "publish_date": "2026-12-25",
-      "publish_time": "19:00"
-    },
-    {
       "id": "CM-L2-004",
       "level": 2,
-      "slot": "Day 22 · 19:00",
+      "slot": "2026-12-24 · 19:00",
       "status": "Ready to build",
       "puzzle": "In 12 hours, how many times do a clock's hour and minute hands overlap?",
       "answer": "11",
       "reason": "They overlap about every 65.5 minutes, not every hour, so there is no overlap between 11:00 and 1:00 except at 12:00.",
       "source": "Original",
-      "publish_date": "2026-12-26",
+      "publish_date": "2026-12-24",
       "publish_time": "19:00"
     },
     {
       "id": "CM-L2-005",
       "level": 2,
-      "slot": "Day 23 · 19:00",
+      "slot": "2026-12-25 · 14:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -1576,15 +1077,15 @@
       "reason": "Apple = 10, each banana = 1. The last bunch has 3 bananas, and multiply first: 10 + 3 × 10 = 40.",
       "title": "COUNT THE BANANAS",
       "source": "Original",
-      "publish_date": "2026-12-27",
-      "publish_time": "19:00",
+      "publish_date": "2026-12-25",
+      "publish_time": "14:00",
       "last_built": "2026-12-04 21:12",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-006",
       "level": 2,
-      "slot": "Day 24 · 19:00",
+      "slot": "2026-12-25 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -1598,14 +1099,14 @@
       "reason": "Pizza = 8, burger = 6, fries = 4. Multiply first: 8 + 6 × 4 = 32. Most people say 56.",
       "title": "FAST FOOD MATHS",
       "source": "Original",
-      "publish_date": "2026-12-28",
+      "publish_date": "2026-12-25",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-007",
       "level": 2,
-      "slot": "Day 25 · 19:00",
+      "slot": "2026-12-26 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -1618,14 +1119,14 @@
       "reason": "Each book = 5, each pencil = 2. The last stack has only 2 books: 10 − 2 = 8.",
       "title": "COUNT THE STACK",
       "source": "Original",
-      "publish_date": "2026-12-29",
+      "publish_date": "2026-12-26",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-008",
       "level": 2,
-      "slot": "Day 26 · 19:00",
+      "slot": "2026-12-27 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -1639,14 +1140,14 @@
       "reason": "Cupcake = 6, cookie = 4, donut = 2. Multiply first: 6 + 4 × 2 = 14. Most people say 20.",
       "title": "SWEET ORDER",
       "source": "Original",
-      "publish_date": "2026-12-30",
+      "publish_date": "2026-12-27",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-009",
       "level": 2,
-      "slot": "Day 27 · 19:00",
+      "slot": "2026-12-28 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -1660,14 +1161,14 @@
       "reason": "Each star = 2, moon = 5, sun = 9. Two stars = 4, then 9 + 4 × 5 = 29.",
       "title": "SKY MATHS",
       "source": "Original",
-      "publish_date": "2026-12-31",
+      "publish_date": "2026-12-28",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-010",
       "level": 2,
-      "slot": "Day 28 · 19:00",
+      "slot": "2026-12-29 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -1681,14 +1182,14 @@
       "reason": "Car = 10, bike = 3, scooter = 2. Divide first: 10 ÷ 2 + 3 = 8.",
       "title": "ON THE ROAD",
       "source": "Original",
-      "publish_date": "2027-01-01",
+      "publish_date": "2026-12-29",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L2-011",
       "level": 2,
-      "slot": "Day 29 · 19:00",
+      "slot": "2026-12-30 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -1702,14 +1203,14 @@
       "reason": "Each gift = 5, balloon = 3. Three gifts = 15, then 15 + 3 × 5 = 30.",
       "title": "PARTY MATHS",
       "source": "Original",
-      "publish_date": "2027-01-02",
+      "publish_date": "2026-12-30",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-007",
       "level": 1,
-      "slot": "Day 30 · 19:00",
+      "slot": "2026-12-31 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -1722,14 +1223,14 @@
       "reason": "Star = 5, moon = 4, so 4 × 5 = 20.",
       "title": "STARS AND MOONS",
       "source": "Original",
-      "publish_date": "2027-01-03",
+      "publish_date": "2026-12-31",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-008",
       "level": 1,
-      "slot": "Day 31 · 19:00",
+      "slot": "2027-01-01 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -1742,14 +1243,14 @@
       "reason": "Donut = 5, cookie = 3, so 3 + 3 + 5 = 11.",
       "title": "SNACK MATHS",
       "source": "Original",
-      "publish_date": "2027-01-04",
+      "publish_date": "2027-01-01",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-009",
       "level": 1,
-      "slot": "Day 32 · 19:00",
+      "slot": "2027-01-02 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -1762,14 +1263,14 @@
       "reason": "Football = 8, basketball = 5, so 5 + 8 = 13.",
       "title": "BALL GAME",
       "source": "Original",
-      "publish_date": "2027-01-05",
+      "publish_date": "2027-01-02",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
     {
       "id": "CM-L1-010",
       "level": 1,
-      "slot": "Day 33 · 19:00",
+      "slot": "2027-01-03 · 19:00",
       "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
@@ -1782,27 +1283,7 @@
       "reason": "Cat = 10, dog = 7, so 10 − 7 = 3.",
       "title": "CATS VS DOGS",
       "source": "Original",
-      "publish_date": "2027-01-06",
-      "publish_time": "19:00",
-      "answer_emoji": "🎯"
-    },
-    {
-      "id": "CM-L1-011",
-      "level": 1,
-      "slot": "Day 34 · 19:00",
-      "status": "Ready to build",
-      "type": "picture_equation",
-      "rows": [
-        "🍓 + 🍓 = 18",
-        "🍒 + 🍒 = 6",
-        "🍓 ÷ 🍒 = ?"
-      ],
-      "puzzle": "Two strawberries make eighteen. Two cherries make six. What is a strawberry divided by a cherry?",
-      "answer": "3",
-      "reason": "Strawberry = 9, cherries = 3, so 9 ÷ 3 = 3.",
-      "title": "BERRY SPLIT",
-      "source": "Original",
-      "publish_date": "2027-01-07",
+      "publish_date": "2027-01-03",
       "publish_time": "19:00",
       "answer_emoji": "🎯"
     },
@@ -1811,8 +1292,8 @@
       "level": 2,
       "status": "Ready to build",
       "puzzle": "6 + 4 = 4 is made of matchsticks. Move one match to make it true.",
-      "answer": "0 + 4 = 4",
-      "reason": "Move the 6's middle match to its top right and it becomes 0.",
+      "answer": "0 + 4 = 4 (or 8 − 4 = 4)",
+      "reason": "Move the 6's middle match to its top right: 0 + 4 = 4. Or move the plus sign's upright onto the 6: 8 − 4 = 4.",
       "type": "Visual",
       "title_hint": "Matchstick fix",
       "source": "Classic (tracker #46)",
@@ -1824,9 +1305,9 @@
         "type": "matchsticks",
         "text": "0+4=4"
       },
-      "publish_date": "2027-01-08",
+      "publish_date": "2027-01-04",
       "publish_time": "19:00",
-      "slot": "2027-01-08 · 19:00"
+      "slot": "2027-01-04 · 19:00"
     },
     {
       "id": "CM-L2-033",
@@ -1842,9 +1323,9 @@
         "type": "triangle_lines",
         "lines": 2
       },
-      "publish_date": "2027-01-09",
+      "publish_date": "2027-01-05",
       "publish_time": "19:00",
-      "slot": "2027-01-09 · 19:00"
+      "slot": "2027-01-05 · 19:00"
     },
     {
       "id": "CM-L2-034",
@@ -1886,9 +1367,9 @@
           ]
         ]
       },
-      "publish_date": "2027-01-10",
+      "publish_date": "2027-01-06",
       "publish_time": "19:00",
-      "slot": "2027-01-10 · 19:00"
+      "slot": "2027-01-06 · 19:00"
     },
     {
       "id": "CM-L2-035",
@@ -1906,9 +1387,9 @@
         "cols": 8,
         "checker": true
       },
-      "publish_date": "2027-01-11",
+      "publish_date": "2027-01-07",
       "publish_time": "19:00",
-      "slot": "2027-01-11 · 19:00"
+      "slot": "2027-01-07 · 19:00"
     },
     {
       "id": "CM-L2-036",
@@ -1966,9 +1447,43 @@
           ]
         ]
       },
-      "publish_date": "2027-01-12",
+      "publish_date": "2027-01-08",
       "publish_time": "19:00",
-      "slot": "2027-01-12 · 19:00"
+      "slot": "2027-01-08 · 19:00"
+    }
+  ],
+  "removed_in_review": [
+    {
+      "id": "CM-L2-002",
+      "puzzle": "A notebook and a pen cost $11 together. The notebook costs $10 more than the pen. How much is the pen?",
+      "answer": "$0.50",
+      "why": "Same trick as CM-L2-012 (bat and ball, 5 Dec); a repeat 3 weeks later feels recycled.",
+      "date": "2026-12-05",
+      "by": "Claude review"
+    },
+    {
+      "id": "CM-L2-003",
+      "puzzle": "A climber on a 10 m wall gains 3 m each hour, then slides back 2 m while resting. How many hours to reach the top?",
+      "answer": "8 hours",
+      "why": "Same puzzle as CM-L2-028 (snail in a 10 m well, 3 up 2 down, 8 days).",
+      "date": "2026-12-05",
+      "by": "Claude review"
+    },
+    {
+      "id": "CM-L3-002",
+      "puzzle": "You need 10,000 units. Supplier X: $100/unit, 5% defects, pays in 60 days. Supplier Y: $104/unit, 0.5% defects, pays in 30 days. Each defect costs the unit price again plus $20 handling. Your cost of money is 6% a year. Which supplier is cheaper?",
+      "answer": "Supplier Y, by about $8,900",
+      "why": "Too dense for a Short: 4 numbers per supplier plus cost of money; viewers can't hold it in their head during a 15 s countdown.",
+      "date": "2026-12-05",
+      "by": "Claude review"
+    },
+    {
+      "id": "CM-L1-011",
+      "puzzle": "Two strawberries make eighteen. Two cherries make six. What is a strawberry divided by a cherry?",
+      "answer": "3",
+      "why": "Ambiguous: the cherry emoji shows TWO cherries, so 'two cherries make six' can be read as four cherries.",
+      "date": "2026-12-05",
+      "by": "Claude review"
     }
   ]
 }

@@ -116,12 +116,26 @@ def main():
     s["A1"] = "Status counts"
     s["A1"].font = Font(name=F, bold=True, size=13)
     for i, st in enumerate(["Ready to build", "Rendered", "Uploaded", "Failed", "Needs visual template",
-                            "Answer mismatch"], 3):
+                            "Answer mismatch", "Needs review"], 3):
         s.cell(i, 1, st).font = Font(name=F)
         s.cell(i, 2, f'=COUNTIF(Tracker!R5:R{last},A{i})').font = Font(name=F, bold=True)
-    s.cell(10, 1, "Total puzzles").font = Font(name=F, bold=True)
-    s.cell(10, 2, f"=COUNTA(Tracker!D5:D{last})").font = Font(name=F, bold=True)
+    s.cell(11, 1, "Total puzzles").font = Font(name=F, bold=True)
+    s.cell(11, 2, f"=COUNTA(Tracker!D5:D{last})").font = Font(name=F, bold=True)
     s.column_dimensions["A"].width = 26
+
+    rv = wb.create_sheet("Removed in review")
+    for i, h in enumerate(["Date", "ID", "Puzzle", "Answer", "Why it was removed"], 1):
+        c = rv.cell(1, i, h)
+        c.font = Font(name=F, bold=True, color="FFFFFF")
+        c.fill = PatternFill("solid", fgColor="1F2A44")
+    for k, it in enumerate(bank.get("removed_in_review", []), 2):
+        for i, v in enumerate([it.get("date", ""), it.get("id", ""), it.get("puzzle", ""), it.get("answer", ""),
+                               it.get("why", "")], 1):
+            c = rv.cell(k, i, v)
+            c.font = Font(name=F, size=10)
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+    for col, wd in zip("ABCDE", (12, 12, 60, 24, 70)):
+        rv.column_dimensions[col].width = wd
 
     fb = wb.create_sheet("Feedback log")
     for i, h in enumerate(["Date", "Area", "Decision / feedback"], 1):
