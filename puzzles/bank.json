@@ -96,7 +96,7 @@
     {
       "id": "CM-L2-013",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "\"Brothers and sisters I have none, but that man's father is my father's son.\" Who is in the portrait?",
       "answer": "The speaker's son",
       "reason": "\"My father's son\" is the speaker himself, so the man in the portrait is the speaker's son.",
@@ -106,21 +106,14 @@
       "publish_date": "2026-12-06",
       "slot": "Day 2 · 14:00",
       "publish_time": "14:00",
-      "review_score": 9.0,
-      "duration_s": 39.9,
-      "audio_script": "Only 34 percent solve this.\n\"Brothers and sisters I have none, but that man's father is my father's son.\" Who is in the portrait?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nHis son! <break time='400ms'/> \"My father's son\" is the speaker himself, so the man's father is the speaker.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 11:48",
-      "audio_review": 6.0,
+      "review_score": 10.0,
+      "duration_s": 41.1,
+      "audio_script": "Only 34 percent solve this.\n\"Brothers and sisters I have none, but that man's father is my father's son.\" Who is in the portrait?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: The speaker's son. <break time='800ms'/> My father's son is the speaker himself, so the man in the portrait is the speaker's son.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 12:26",
+      "audio_review": 10.0,
       "video": "/home/runner/work/curiousminds-puzzles./curiousminds-puzzles./out/CM-L2-013.mp4",
-      "note": "Audio review 6.0: The script says 'Brothers and sisters I have none, but that man's father is my father's son.' The audio says 'Brothers and sisters I have none, but that man's father is my father's -> auto-fix #2 queued",
-      "fix": {
-        "kind": "audio",
-        "score": 6.0,
-        "issues": [
-          "The script says 'Brothers and sisters I have none, but that man's father is my father's son.' The audio says 'Brothers and sisters I have none, but that man's father is my father's son.'",
-          "The script says 'The answer is: The speaker's son. My father's son is the speaker himself, so the man in the portrait is the speaker's son.' The audio says 'The answer is: The speaker's son. My father's son is the speaker himself, so the man in the portrait is the speaker's son.'"
-        ]
-      },
+      "note": "",
+      "fix": null,
       "fix_attempts": 2,
       "old_render_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L2-013.mp4",
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L2-013.jpg",
@@ -129,7 +122,36 @@
       "answer_check": "OK",
       "gemini_answer": "The speaker's son",
       "answer_check_hash": "28976f53cef9",
-      "answer_checked_at": "2026-12-05 11:48"
+      "answer_checked_at": "2026-12-05 11:48",
+      "timeline": {
+        "hook": [
+          0.0,
+          2.936
+        ],
+        "puzzle": [
+          2.936,
+          11.821
+        ],
+        "timer": [
+          11.821,
+          25.778
+        ],
+        "reveal": [
+          25.778,
+          37.522
+        ],
+        "outro": [
+          37.522,
+          41.122
+        ],
+        "total": 41.122,
+        "cd_delay": 3.556,
+        "ans_t": 27.767,
+        "puzzle_voice": 8.385,
+        "template": 2
+      },
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-013/CM-L2-013.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-013/CM-L2-013.jpg"
     },
     {
       "id": "CM-L3-011",
@@ -240,7 +262,7 @@
     {
       "id": "CM-L2-015",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "Two doors, two guards. One always lies, one always tells the truth. One question to find the safe door?",
       "answer": "Ask: \"Which door would the other guard say is safe?\" Then take the other door.",
       "reason": "The liar and the truth-teller both end up pointing to the unsafe door, so the opposite door is safe.",
@@ -251,17 +273,48 @@
       "slot": "Day 4 · 14:00",
       "publish_time": "14:00",
       "video": "/home/runner/work/curiousminds-puzzles./curiousminds-puzzles./out/CM-L2-015.mp4",
-      "last_built": "2026-12-05 00:42",
-      "note": "Audio review 6.0: The script says 'Ask: \"Which door would the other guard say is safe?\" Then take the other door.!', but the audio says 'Ask: \"Which door would  -> auto-fix #1 queued",
-      "audio_review": 6.0,
-      "fix": {
-        "kind": "audio",
-        "score": 6.0,
-        "issues": [
-          "Audio review 6.0: The script says 'Ask: \"Which door would the other guard say is safe?\" Then take the other door.!', but the audio says 'Ask: \"Which door would the other guard say "
-        ]
+      "last_built": "2026-12-05 12:26",
+      "note": "",
+      "audio_review": 10.0,
+      "fix": null,
+      "fix_attempts": 1,
+      "plain_reveal": true,
+      "answer_check": "OK",
+      "gemini_answer": "\"If I were to ask the other guard which door leads to safety, which door would they point to?\" (Then choose the other door).",
+      "answer_check_hash": "51025aa787eb",
+      "answer_checked_at": "2026-12-05 12:31",
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          10.881
+        ],
+        "timer": [
+          10.881,
+          24.837
+        ],
+        "reveal": [
+          24.837,
+          41.597
+        ],
+        "outro": [
+          41.597,
+          45.197
+        ],
+        "total": 45.197,
+        "cd_delay": 3.556,
+        "ans_t": 26.826,
+        "puzzle_voice": 7.758,
+        "template": 2
       },
-      "fix_attempts": 1
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-015/CM-L2-015.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-015/CM-L2-015.jpg",
+      "review_score": 9.0,
+      "duration_s": 45.2,
+      "audio_script": "Only 42 percent solve this.\nTwo doors, two guards. One always lies, one always tells the truth. One question to find the safe door?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: Ask: Which door would the other guard say is safe? Then take the other door. <break time='800ms'/> The liar and the truth-teller both end up pointing to the unsafe door, so the opposite door is safe.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L3-013",
@@ -368,7 +421,7 @@
     {
       "id": "CM-L2-017",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A farmer has 17 sheep. All but 9 run away. How many are left?",
       "answer": "9",
       "reason": "'All but 9' means 9 stay.",
@@ -378,18 +431,49 @@
       "publish_date": "2026-12-10",
       "slot": "Day 6 · 14:00",
       "publish_time": "14:00",
-      "note": "Audio review 6.0: The audio says 'All but nine means nine stay' instead of 'Nine! All but nine means nine stay'. -> auto-fix #1 queued",
-      "audio_review": 6.0,
-      "last_built": "2026-12-05 00:49",
-      "fix": {
-        "kind": "audio",
-        "score": 6.0,
-        "issues": [
-          "Audio review 6.0: The audio says 'All but nine means nine stay' instead of 'Nine! All but nine means nine stay'."
-        ]
-      },
+      "note": "",
+      "audio_review": 10.0,
+      "last_built": "2026-12-05 12:26",
+      "fix": null,
       "fix_attempts": 1,
-      "trap": "8"
+      "trap": "8",
+      "plain_reveal": true,
+      "answer_check": "OK",
+      "gemini_answer": "9",
+      "answer_check_hash": "9341ca41f135",
+      "answer_checked_at": "2026-12-05 12:36",
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          8.739
+        ],
+        "timer": [
+          8.739,
+          22.695
+        ],
+        "reveal": [
+          22.695,
+          31.018
+        ],
+        "outro": [
+          31.018,
+          34.618
+        ],
+        "total": 34.618,
+        "cd_delay": 3.556,
+        "ans_t": 24.684,
+        "puzzle_voice": 5.616,
+        "template": 2
+      },
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-017/CM-L2-017.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-017/CM-L2-017.jpg",
+      "review_score": 10.0,
+      "duration_s": 34.6,
+      "audio_script": "Only 31 percent solve this.\nA farmer has 17 sheep. All but 9 run away. How many are left?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: 9. <break time='800ms'/> All but 9 means 9 stay.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L3-015",
@@ -476,7 +560,7 @@
     {
       "id": "CM-L1-019",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What has a neck but no head?",
       "answer": "A bottle",
       "reason": "The narrow top is its neck.",
@@ -485,12 +569,52 @@
       "source": "Classic (tracker #8)",
       "publish_date": "2026-12-12",
       "slot": "2026-12-12 · 09:00",
-      "publish_time": "09:00"
+      "publish_time": "09:00",
+      "answer_check": "OK",
+      "gemini_answer": "A bottle",
+      "answer_check_hash": "c5d08b964abc",
+      "answer_checked_at": "2026-12-05 12:40",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.119
+        ],
+        "puzzle": [
+          3.119,
+          5.604
+        ],
+        "timer": [
+          5.604,
+          14.561
+        ],
+        "reveal": [
+          14.561,
+          20.95
+        ],
+        "outro": [
+          20.95,
+          24.55
+        ],
+        "total": 24.55,
+        "cd_delay": 3.556,
+        "ans_t": 16.576,
+        "puzzle_voice": 1.985,
+        "template": 2
+      },
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.jpg",
+      "review_score": 8.0,
+      "duration_s": 24.6,
+      "audio_script": "Only 62 percent get this right.\nWhat has a neck but no head?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA bottle! <break time='400ms'/> The narrow top is its neck.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 12:26"
     },
     {
       "id": "CM-L2-019",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A patch of lily pads doubles every day and covers the lake on day 48. When is it half covered?",
       "answer": "Day 47",
       "reason": "It doubles from half to full on the last day.",
@@ -500,7 +624,47 @@
       "publish_date": "2026-12-12",
       "slot": "2026-12-12 · 14:00",
       "publish_time": "14:00",
-      "trap": "Day 24"
+      "trap": "Day 24",
+      "answer_check": "OK",
+      "gemini_answer": "Day 47",
+      "answer_check_hash": "94a274975f7c",
+      "answer_checked_at": "2026-12-05 12:43",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.335
+        ],
+        "puzzle": [
+          2.335,
+          8.817
+        ],
+        "timer": [
+          8.817,
+          22.774
+        ],
+        "reveal": [
+          22.774,
+          30.339
+        ],
+        "outro": [
+          30.339,
+          33.939
+        ],
+        "total": 33.939,
+        "cd_delay": 3.556,
+        "ans_t": 24.763,
+        "puzzle_voice": 5.982,
+        "template": 2
+      },
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-019/CM-L2-019.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-019/CM-L2-019.jpg",
+      "review_score": 10.0,
+      "duration_s": 33.9,
+      "audio_script": "Only 38 percent solve this.\nA patch of lily pads doubles every day and covers the lake on day 48. When is it half covered?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nDay 47! <break time='400ms'/> It doubles from half to full on the last day.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 12:26"
     },
     {
       "id": "CM-L3-017",
