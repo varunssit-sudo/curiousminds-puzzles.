@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
 from common import ROOT, config, load_bank, save_bank  # noqa: E402
+from comments import comment_for  # noqa: E402
 from hashtags import pick  # noqa: E402
 
 DUBAI = ZoneInfo("Asia/Dubai")
@@ -110,7 +111,8 @@ def main():
             payload = {"kind": kind, "id": p["id"], "video_url": latest(p, "video_url"),
                        "image_url": latest(p, "image_url"), "caption": caption(p, cfg, kind),
                        "youtube_url": (f"https://youtu.be/{latest(p, 'youtube_id')}" if latest(p, "youtube_id") else ""),
-                       "level": p["level"], "only": "" if a.platform == "both" else a.platform}
+                       "level": p["level"], "only": "" if a.platform == "both" else a.platform,
+                       "comment": comment_for(p) if kind == "reel" else ""}   # Make comments right after posting
             if a.dry_run:
                 print(f"WOULD POST {kind} {p['id']} at {now:%Y-%m-%d %H:%M}: {url}\n  caption: {payload['caption'][:140]!r}")
                 continue

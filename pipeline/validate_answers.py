@@ -95,6 +95,8 @@ def run_batch(batch):
             p["title"] = r["title"]
         if r["emojis"] and not p.get("visual_emojis") and not p.get("diagram") and p.get("type") != "picture_equation":
             p["visual_emojis"] = r["emojis"]
+        if r.get("trap") and not p.get("trap") and r["trap"].lower() != p["answer"].lower():
+            p["trap"] = r["trap"]                  # the common wrong answer: used for the first comment
         if r["answer_emoji"] and not p.get("answer_emoji"):
             p["answer_emoji"] = r["answer_emoji"]
         out.append(p["answer_check"])

@@ -60,6 +60,18 @@ def update(bank, today):
     for p in uploaded:
         if live.get(p["youtube_id"]) == "public":
             p["made_public"] = now
+    # the first comment goes up as soon as a video is public (YouTube refuses comments on Private videos)
+    from comments import comment_for, youtube_comment
+    for p in bank["puzzles"] + bank.get("compilations", []):
+        if (p.get("made_public") or live.get(p.get("youtube_id")) == "public") and p.get("youtube_id") \
+                and not p.get("yt_comment") and p.get("yt_comment_tries", 0) < 3:
+            try:
+                p["yt_comment"] = youtube_comment(p["youtube_id"], comment_for(p, compilation=p["id"].startswith("COMP-")))
+                p.pop("yt_comment_error", None)
+            except Exception as e:
+                p["yt_comment_tries"] = p.get("yt_comment_tries", 0) + 1
+                p["yt_comment_error"] = str(e)[:200]
+                print(f"{p['id']}: YouTube comment failed: {p['yt_comment_error']}")
     private = sorted((p for p in uploaded if not p.get("made_public")), key=slot)
     refused = sorted((p for p in bank["puzzles"] if p.get("status") == "Rendered" and p.get("youtube_error")
                       and (p.get("publish_date") or "9999") <= today), key=slot)

@@ -73,9 +73,10 @@ def check_batch(items):
         "Solve each puzzle below on its own. Reason briefly in your head, then give the final answer only. "
         "Also give, for a vertical video: a catchy 2-4 word title that teases the puzzle WITHOUT giving the answer "
         "(like 'KEYS BUT NO LOCKS'); 2 or 3 common emoji that picture the objects in the puzzle, never one that "
-        "gives the answer away; and one common emoji that pictures the answer. "
+        "gives the answer away; one common emoji that pictures the answer; and the most common WRONG answer people "
+        "give at first (the trap), or an empty string if there is no typical wrong answer. "
         'Reply as JSON: {"results": [{"n": 1, "answer": "...", "title": "...", "emojis": ["..", ".."], '
-        '"answer_emoji": ".."}, ...]} with one entry per puzzle, in order.\n\n' + listing)}],
+        '"answer_emoji": "..", "trap": "..."}, ...]} with one entry per puzzle, in order.\n\n' + listing)}],
         max_tokens=250 * len(items) + 200, json_mode=True)
     solved = {int(r.get("n", i + 1)): r for i, r in enumerate(json.loads(raw).get("results", []))}
     pairs = "\n".join(
@@ -97,7 +98,8 @@ def check_batch(items):
                     "gemini_answer": str(r.get("answer", ""))[:200],
                     "title": str(r.get("title", "")).strip()[:40] or None,
                     "emojis": [("📒" if e == "📓" else e) for e in em],
-                    "answer_emoji": ae if isinstance(ae, str) and 0 < len(ae) <= 8 else None})
+                    "answer_emoji": ae if isinstance(ae, str) and 0 < len(ae) <= 8 else None,
+                    "trap": str(r.get("trap") or "").strip()[:40] or None})
     return out
 
 
