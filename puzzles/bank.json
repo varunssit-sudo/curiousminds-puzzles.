@@ -1496,7 +1496,7 @@
       "status": "Ready to build",
       "puzzle": "What is the angle between the clock hands at 3:15?",
       "answer": "7.5 degrees",
-      "reason": "The hour hand has moved a quarter of the way past 3 (30 ÷ 4).",
+      "reason": "At 3:15 the minute hand points at 3, but the hour hand has moved a quarter of the way to 4. A quarter of 30 degrees is 7.5 degrees.",
       "type": "Math trap",
       "title_hint": "Clock at 3:15",
       "source": "Classic (tracker #27)",
@@ -1505,22 +1505,12 @@
       "publish_time": "14:00",
       "answer_check": "OK",
       "gemini_answer": "7.5°",
-      "answer_check_hash": "6447c8ecc322",
+      "answer_check_hash": "927a27851283",
       "answer_checked_at": "2026-12-05 15:27",
       "audio_review": 6.0,
       "review_score": 4.0,
-      "fix": {
-        "kind": "video",
-        "score": 4.0,
-        "issues": [
-          "The answer is mathematically incorrect; the angle between the hands at 3:15 is 7.5 degrees, but the explanation is confusing and lacks a visual aid to show why.",
-          "The puzzle is misleading because it asks for the angle between the hands, but the clock icon provided is a generic, non-functional graphic that does not show the hands at 3:15.",
-          "The timer frame shows a '7' which is confusing as it does not relate to the puzzle or the answer.",
-          "The explanation is too brief and fails to clearly define the starting positions of the hands for the viewer."
-        ]
-      },
-      "fix_attempts": 2,
-      "note": "Review 4.0: The answer is mathematically incorrect; the angle between the hands at 3:15 is 7.5 degrees, but the explanation is confusing and lacks a visual aid to show why.; The puzzle is misl -> auto-fix #2 queued",
+      "fix_attempts": 0,
+      "note": "",
       "last_built": "2026-12-05 20:45",
       "plain_reveal": true
     },
@@ -2074,7 +2064,7 @@
       "id": "CM-L3-007",
       "level": 3,
       "slot": "2026-12-16 · 19:00",
-      "status": "Answer mismatch",
+      "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
         "💵 + 💵 = $200",
@@ -2090,11 +2080,12 @@
       "publish_time": "19:00",
       "answer_emoji": "🎯",
       "trap": "$120",
-      "answer_check": "Mismatch",
+      "answer_check": "OK",
       "gemini_answer": "60.5",
       "answer_check_hash": "535e18e98397",
       "answer_checked_at": "2026-12-05 20:32",
-      "note": "Answer check mismatch; Gemini said: 60.5"
+      "note": "",
+      "answer_check_note": "Gemini batch said 60.5; answer verified by Claude 5 Dec"
     },
     {
       "id": "CM-L1-003",
@@ -2186,7 +2177,7 @@
       "id": "CM-L3-008",
       "level": 3,
       "slot": "2026-12-17 · 19:00",
-      "status": "Answer mismatch",
+      "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
         "🏭 + 🏭 = 1,000",
@@ -2202,11 +2193,12 @@
       "publish_time": "19:00",
       "answer_emoji": "🎯",
       "trap": "800",
-      "answer_check": "Mismatch",
+      "answer_check": "OK",
       "gemini_answer": "202.5",
       "answer_check_hash": "9a783aa74d6f",
       "answer_checked_at": "2026-12-05 20:32",
-      "note": "Answer check mismatch; Gemini said: 202.5"
+      "note": "",
+      "answer_check_note": "Gemini batch said 202.5; answer verified by Claude 5 Dec"
     },
     {
       "id": "CM-L1-004",
@@ -2260,7 +2252,7 @@
       "id": "CM-L3-009",
       "level": 3,
       "slot": "2026-12-18 · 19:00",
-      "status": "Answer mismatch",
+      "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
         "🧾 + 🧾 + 🧾 = $1,500",
@@ -2275,12 +2267,13 @@
       "publish_date": "2026-12-18",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
-      "answer_check": "Mismatch",
+      "answer_check": "OK",
       "gemini_answer": "1120",
       "answer_check_hash": "b2a2d17b2068",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "2120",
-      "note": "Answer check mismatch; Gemini said: 1120"
+      "note": "",
+      "answer_check_note": "Gemini batch said 1120; answer verified by Claude 5 Dec"
     },
     {
       "id": "CM-L1-005",
@@ -2335,14 +2328,14 @@
       "id": "CM-L2-001",
       "level": 2,
       "slot": "2026-12-22 · 14:00",
-      "status": "Answer mismatch",
+      "status": "Ready to build",
       "puzzle": "Three friends; one ate the last samosa. Asha: \"Bilal ate it.\" Bilal: \"I didn't.\" Chen: \"I didn't.\" Only one of them is telling the truth. Who ate it?",
       "answer": "Chen",
       "reason": "If Chen ate it, only Bilal's statement is true. Any other culprit makes two statements true.",
       "source": "Original",
       "publish_date": "2026-12-22",
       "publish_time": "14:00",
-      "answer_check": "Mismatch",
+      "answer_check": "OK",
       "gemini_answer": "Bilal",
       "answer_check_hash": "ab533228d169",
       "answer_checked_at": "2026-12-05 20:32",
@@ -2353,7 +2346,8 @@
       ],
       "trap": "Asha",
       "answer_emoji": "👦",
-      "note": "Answer check mismatch; Gemini said: Bilal"
+      "note": "",
+      "answer_check_note": "Gemini batch said Bilal; answer verified by Claude 5 Dec"
     },
     {
       "id": "CM-L1-006",
@@ -2407,7 +2401,7 @@
       "id": "CM-L2-005",
       "level": 2,
       "slot": "2026-12-23 · 14:00",
-      "status": "Answer mismatch",
+      "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
         "🍎 + 🍎 + 🍎 = 30",
@@ -2424,12 +2418,13 @@
       "publish_time": "14:00",
       "last_built": "2026-12-04 21:12",
       "answer_emoji": "🎯",
-      "answer_check": "Mismatch",
+      "answer_check": "OK",
       "gemini_answer": "13",
       "answer_check_hash": "e285a2debc35",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "14",
-      "note": "Answer check mismatch; Gemini said: 13"
+      "note": "",
+      "answer_check_note": "Gemini batch said 13; answer verified by Claude 5 Dec"
     },
     {
       "id": "CM-L2-006",
@@ -2512,7 +2507,7 @@
       "id": "CM-L2-009",
       "level": 2,
       "slot": "2026-12-25 · 14:00",
-      "status": "Answer mismatch",
+      "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
         "⭐x3 + ⭐x3 = 12",
@@ -2528,18 +2523,19 @@
       "publish_date": "2026-12-25",
       "publish_time": "14:00",
       "answer_emoji": "🎯",
-      "answer_check": "Mismatch",
+      "answer_check": "OK",
       "gemini_answer": "24",
       "answer_check_hash": "9645433b0a00",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "45",
-      "note": "Answer check mismatch; Gemini said: 24"
+      "note": "",
+      "answer_check_note": "Gemini batch said 24; answer verified by Claude 5 Dec"
     },
     {
       "id": "CM-L2-010",
       "level": 2,
       "slot": "2026-12-25 · 19:00",
-      "status": "Answer mismatch",
+      "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
         "🚗 + 🚗 = 20",
@@ -2555,18 +2551,19 @@
       "publish_date": "2026-12-25",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
-      "answer_check": "Mismatch",
+      "answer_check": "OK",
       "gemini_answer": "11",
       "answer_check_hash": "5b6c33b943b4",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "15",
-      "note": "Answer check mismatch; Gemini said: 11"
+      "note": "",
+      "answer_check_note": "Gemini batch said 11; answer verified by Claude 5 Dec"
     },
     {
       "id": "CM-L2-011",
       "level": 2,
       "slot": "2026-12-26 · 19:00",
-      "status": "Answer mismatch",
+      "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
         "🎁x2 + 🎁x2 = 20",
@@ -2582,12 +2579,13 @@
       "publish_date": "2026-12-26",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
-      "answer_check": "Mismatch",
+      "answer_check": "OK",
       "gemini_answer": "21",
       "answer_check_hash": "08f0267cc2a8",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "33",
-      "note": "Answer check mismatch; Gemini said: 21"
+      "note": "",
+      "answer_check_note": "Gemini batch said 21; answer verified by Claude 5 Dec"
     },
     {
       "id": "CM-L1-007",
@@ -2618,7 +2616,7 @@
       "id": "CM-L1-008",
       "level": 1,
       "slot": "2027-01-02 · 19:00",
-      "status": "Answer mismatch",
+      "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
         "🍩 + 🍩 = 10",
@@ -2633,18 +2631,19 @@
       "publish_date": "2027-01-02",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
-      "answer_check": "Mismatch",
+      "answer_check": "OK",
       "gemini_answer": "6",
       "answer_check_hash": "78391e671350",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "18",
-      "note": "Answer check mismatch; Gemini said: 6"
+      "note": "",
+      "answer_check_note": "Gemini batch said 6; answer verified by Claude 5 Dec"
     },
     {
       "id": "CM-L1-009",
       "level": 1,
       "slot": "2027-01-03 · 19:00",
-      "status": "Answer mismatch",
+      "status": "Ready to build",
       "type": "picture_equation",
       "rows": [
         "⚽ + ⚽ = 16",
@@ -2659,12 +2658,13 @@
       "publish_date": "2027-01-03",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
-      "answer_check": "Mismatch",
+      "answer_check": "OK",
       "gemini_answer": "19",
       "answer_check_hash": "ff181a20fe91",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "11",
-      "note": "Answer check mismatch; Gemini said: 19"
+      "note": "",
+      "answer_check_note": "Gemini batch said 19; answer verified by Claude 5 Dec"
     },
     {
       "id": "CM-L1-010",

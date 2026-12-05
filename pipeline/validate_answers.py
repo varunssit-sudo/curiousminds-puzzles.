@@ -91,6 +91,10 @@ def run_batch(batch):
     for p, r in zip(batch, res):
         p.update({"answer_check": "OK" if r["ok"] else "Mismatch", "gemini_answer": r["gemini_answer"],
                   "answer_check_hash": check_hash(p), "answer_checked_at": now})
+        if not r["ok"]:                            # the batch solve makes careless slips (5 Dec: 10 false alarms);
+            second = run_check(p)                  # confirm one by one before blocking a puzzle
+            if second != "Mismatch":
+                p["answer_check_note"] = f"batch said {r['gemini_answer'][:60]}; one-by-one check: {second}"
         if r["title"] and not p.get("title"):
             p["title"] = r["title"]
         if r["emojis"] and not p.get("visual_emojis") and not p.get("diagram") and p.get("type") != "picture_equation":
