@@ -1,80 +1,86 @@
-CM-L2-013 (level 2)
-  answer check: OK (Gemini: The speaker's son)
-  voice: hook 2.6s, puzzle 7.2s, prompt 3.1s, reveal_intro 1.5s, reveal 7.8s, outro 1.7s
-  visuals: 🖼️ 👤 | answer 👦 | title WHO IS HE?
-  render: 39.8s -> CM-L2-013.mp4
-  image post: CM-L2-013.jpg
-  review: 9.0/10 ["The riddle phrasing 'that man's father is my father's son' is a classic but can be confusing for some viewers to parse quickly in a short format.", 'The explanation in the reveal is slightly wordy for a fast-paced video.']
-  audio review: 6.0/10 ["The speaker says 'Brothers and sisters I have none, but that man's father is my father's son.' The script says 'Brothers and sisters I have none, but that man's father is my father's son.'", 'The speaker says \'The speaker\'s son! My father\'s son is the speaker himself, so the man in the portrait is the speaker\'s son.\' The script says \'The speaker\'s son! "My father\'s son" is the speaker himself, so the man in the portrait is the speaker\'s son.\'']
 CM-L2-014 (level 2)
-  answer check: MISMATCH (Gemini: Turn the first switch on for a few minutes, turn it off, turn the second switch )
-CM-L2-015 (level 2)
-  answer check: OK (Gemini: "If I were to ask the other guard which door is the safe one, which door would t)
-  voice: hook 2.3s, puzzle 9.0s, prompt 3.1s, reveal_intro 1.5s, reveal 11.7s, outro 1.7s
-  visuals: 🚪 🛡️ 🤔 | answer 🚪 | title THE TRUTH TRAP
-  render: 45.2s -> CM-L2-015.mp4
-  image post: CM-L2-015.jpg
-  review: 9.0/10 ['The explanation text in the reveal frame is slightly dense for a short video', 'The puzzle phrasing is a classic riddle but could be slightly more concise for better readability']
-  audio review: 6.0/10 ['The script says \'Ask: "Which door would the other guard say is safe?" Then take the other door.!\', but the audio says \'Ask: "Which door would the other guard say is safe?" Then, take the other door.\'']
-CM-L2-016 (level 2)
-  answer check: OK (Gemini: Take the goat over, return alone, take the wolf over, return with the goat, take)
-  voice: hook 2.5s, puzzle 6.7s, prompt 3.1s, reveal_intro 1.5s, reveal 13.0s, outro 2.4s
-  visuals: 🐺 🐐 🥬 | answer 🐐 | title RIVER CROSSING CHALLENGE
-  render: 44.8s -> CM-L2-016.mp4
-  image post: CM-L2-016.jpg
-  review: 8.0/10 ["The reveal text is slightly cut off at the bottom, making 'goat' hard to read.", 'The puzzle text is clear, but the visual presentation of the answer is a bit cramped.', 'The pacing of the reveal is slightly fast for the amount of text provided.']
+  answer check: OK, checked 2026-12-05 20:32 (Gemini: Turn on the first switch for a few minutes, turn it off, turn on the second, the)
+  visuals: 🎚️ | answer 🌡️ | title ONE ROOM MYSTERY
+  picture review (silent draft, before voicing): 8.0/10 ['The answer text is slightly dense and could be formatted for better readability', 'The explanation of the answer is a bit rushed and could be clearer for a general audience']
+  voice: hook 2.0s, puzzle 7.4s, prompt 3.1s, reveal_intro 1.5s, reveal 11.5s, outro 2.4s
+  render: 42.2s -> CM-L2-014.mp4
+  image post: CM-L2-014.jpg
   audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-016/CM-L2-016.mp4
-CM-L1-017 (level 1)
-  answer check: OK (Gemini: A clock)
-  voice: hook 2.3s, puzzle 1.9s, prompt 3.1s, reveal_intro 1.5s, reveal 2.9s, outro 2.4s
-  visuals: 🕰️ ⌚ | answer ⏰ | title HANDS WITHOUT CLAPS
-  render: 24.7s -> CM-L1-017.mp4
-  image post: CM-L1-017.jpg
-  review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-014/CM-L2-014.mp4
+CM-L2-022 (level 2)
+  answer check: OK, checked 2026-12-05 15:11 (Gemini: 12)
+  visuals: 🗓️ | answer 📅 | title THE MONTH TRAP
+  picture review (silent draft, before voicing): 9.0/10 ["The calendar icon in the reveal frame shows 'JUL 17', which is irrelevant and potentially confusing to the viewer."]
+  voice: hook 2.3s, puzzle 1.9s, prompt 3.1s, reveal_intro 1.5s, reveal 4.5s, outro 2.4s
+  render: 29.9s -> CM-L2-022.mp4
+  image post: CM-L2-022.jpg
   audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.mp4
-CM-L2-017 (level 2)
-  answer check: OK (Gemini: 9)
-  voice: hook 2.3s, puzzle 4.9s, prompt 3.1s, reveal_intro 1.5s, reveal 3.1s, outro 1.7s
-  visuals: 🐑 🌾 | answer 🐑 | title THE REMAINING FLOCK
-  render: 32.5s -> CM-L2-017.mp4
-  image post: CM-L2-017.jpg
-  review: 10.0/10 []
-  audio review: 6.0/10 ["The audio says 'All but nine means nine stay' instead of 'Nine! All but nine means nine stay'."]
-CM-L3-015 (level 3)
-  answer check: OK (Gemini: No)
-  voice: hook 2.4s, puzzle 5.0s, prompt 3.1s, reveal_intro 1.5s, reveal 6.3s, outro 2.4s
-  visuals: 🏷️ 🧮 | answer 📉 | title Double Discount Trap
-  render: 41.3s -> CM-L3-015.mp4
-  image post: CM-L3-015.jpg
-  review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.mp4
+CM-L1-023 (level 1)
+  answer check: OK, checked 2026-12-05 15:23 (Gemini: A cold)
+  visuals: 🎣 🤔 | answer 🤒 | title CATCH IT, CAN'T THROW IT
+  picture review (silent draft, before voicing): 9.0/10 ['The fishing emoji in the puzzle frame is slightly misleading as it suggests a literal fishing-related answer rather than a wordplay riddle.']
+  voice: hook 2.7s, puzzle 2.2s, prompt 3.1s, reveal_intro 1.5s, reveal 3.9s, outro 2.4s
+  render: 25.1s -> CM-L1-023.mp4
+  image post: CM-L1-023.jpg
   audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-015/CM-L3-015.mp4
-CM-L1-018 (level 1)
-  answer check: OK (Gemini: A stamp)
-  voice: hook 2.7s, puzzle 3.3s, prompt 3.1s, reveal_intro 1.5s, reveal 4.2s, outro 1.7s
-  visuals: ✉️ 🌍 | answer ✉️ | title WORLD IN CORNERS
-  render: 27.4s -> CM-L1-018.mp4
-  image post: CM-L1-018.jpg
-  review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.mp4
+CM-L2-023 (level 2)
+  fix #1: audio, re-voicing with a plain reveal
+  answer check: OK, checked 2026-12-05 15:27 (Gemini: 7.5°)
+  visuals: 🕒 | answer 📐 | title The Narrow Gap
+  picture review (silent draft, before voicing): 4.0/10 ['The answer is mathematically incorrect; the angle between the hands at 3:15 is 7.5 degrees, but the explanation is confusing and lacks a visual aid to show why.', 'The puzzle is misleading because it asks for the angle between the hands, but the clock icon provided is a generic, non-functional graphic that does not show the hands at 3:15.', "The timer frame shows a '7' which is confusing as it does not relate to the puzzle or the answer.", 'The explanation is too brief and fails to clearly define the starting positions of the hands for the viewer.']
+CM-L1-025 (level 1)
+  answer check: OK, checked 2026-12-05 15:43 (Gemini: A coin)
+  visuals: ✨ | answer 🪙 | title NO BODY AT ALL
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.6s, puzzle 2.4s, prompt 3.1s, reveal_intro 1.5s, reveal 3.9s, outro 2.4s
+  render: 25.1s -> CM-L1-025.mp4
+  image post: CM-L1-025.jpg
   audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.mp4
-CM-L2-018 (level 2)
-  answer check: OK (Gemini: 5 minutes)
-  voice: hook 2.6s, puzzle 7.0s, prompt 3.1s, reveal_intro 1.5s, reveal 4.4s, outro 2.4s
-  visuals: ⚙️ ⏱️ | answer 5️⃣ | title THE WIDGET TRAP
-  render: 36.6s -> CM-L2-018.mp4
-  image post: CM-L2-018.jpg
-  review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-025/CM-L1-025.mp4
+CM-L2-025 (level 2)
+  answer check: OK, checked 2026-12-05 15:46 (Gemini: Second place)
+  visuals: 🏃 🏁 | answer 🥈 | title THE RACE TRAP
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.3s, puzzle 4.6s, prompt 3.1s, reveal_intro 1.5s, reveal 3.1s, outro 1.7s
+  render: 31.3s -> CM-L2-025.mp4
+  image post: CM-L2-025.jpg
   audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-018/CM-L2-018.mp4
-CM-L3-016 (level 3)
-  answer check: OK (Gemini: Yes)
-  voice: hook 2.2s, puzzle 8.9s, prompt 3.1s, reveal_intro 1.5s, reveal 5.6s, outro 1.7s
-  visuals: 💰 📅 📉 | answer ✅ | title Early Payment Profit
-  render: 43.8s -> CM-L3-016.mp4
-  image post: CM-L3-016.jpg
-  review: 9.0/10 ['The explanation of the 37% calculation is simplified and lacks the context of compounding, which might confuse viewers looking for a precise mathematical breakdown.', "The 'Pause & Comment' button appears on the same frame as the puzzle text, which is slightly cluttered."]
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-025/CM-L2-025.mp4
+CM-L2-027 (level 2)
+  answer check: OK, checked 2026-12-05 20:32 (Gemini: 45)
+  visuals: 🤝 👥 | answer 🖐️ | title HANDSHAKE COUNT CHALLENGE
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.3s, puzzle 5.8s, prompt 3.1s, reveal_intro 1.5s, reveal 3.7s, outro 1.7s
+  render: 33.1s -> CM-L2-027.mp4
+  image post: CM-L2-027.jpg
   audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-016/CM-L3-016.mp4
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-027/CM-L2-027.mp4
+CM-L1-001 (level 1)
+  answer check: OK, checked 2026-12-05 20:32 (Gemini: 42)
+  visuals: 🔢 📈 | answer 🎯 | title NUMBER PATTERN PUZZLE
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.3s, puzzle 4.6s, prompt 3.1s, reveal_intro 1.5s, reveal 6.8s, outro 2.4s
+  render: 30.0s -> CM-L1-001.mp4
+  image post: CM-L1-001.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-001/CM-L1-001.mp4
+CM-L2-028 (level 2)
+  answer check: OK, checked 2026-12-05 20:32 (Gemini: 8)
+  visuals: 🐌 🕳️ | answer 📅 | title SLIPPERY SNAIL CLIMB
+  picture review (silent draft, before voicing): 8.0/10 ["The calendar icon showing 'JUL 17' is confusing and irrelevant to the puzzle answer.", "The '7' in the brain icon during the timer phase could be misinterpreted as the answer rather than a countdown timer."]
+  voice: hook 2.6s, puzzle 7.8s, prompt 3.1s, reveal_intro 1.5s, reveal 7.8s, outro 1.7s
+  render: 39.5s -> CM-L2-028.mp4
+  image post: CM-L2-028.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-028/CM-L2-028.mp4
+CM-L2-029 (level 2)
+  answer check: OK, checked 2026-12-05 20:32 (Gemini: They weigh the same)
+  visuals: 🪶 ⛓️ | answer ⚖️ | title HEAVY WEIGHT DEBATE
+  picture review (silent draft, before voicing): 9.0/10 ['The puzzle is a very common riddle, which may lack novelty for experienced viewers.', "The visual representation of 'iron' as a chain link is slightly ambiguous compared to a solid block or weight."]
+  voice: hook 2.0s, puzzle 4.0s, prompt 3.1s, reveal_intro 1.5s, reveal 3.0s, outro 2.4s
+  render: 30.3s -> CM-L2-029.mp4
+  image post: CM-L2-029.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-029/CM-L2-029.mp4

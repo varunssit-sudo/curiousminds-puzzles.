@@ -257,7 +257,7 @@
     {
       "id": "CM-L2-014",
       "level": 2,
-      "status": "Failed",
+      "status": "Rendered",
       "puzzle": "Three switches outside a room, one bulb inside. You may enter only once. Which switch works the bulb?",
       "answer": "Use the bulb's heat",
       "reason": "Turn switch 1 on for a few minutes, off, then switch 2 on. On = 2, warm and off = 1, cold = 3.",
@@ -267,14 +267,57 @@
       "publish_date": "2026-12-07",
       "slot": "Day 3 · 14:00",
       "publish_time": "14:00",
-      "review_score": 9.0,
-      "duration_s": 43.4,
-      "audio_script": "Only 38 percent solve this.\nThree switches outside a room, one bulb inside. You may enter only once. Which switch works the bulb?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nUse heat! <break time='400ms'/> Turn switch 1 on for a few minutes, off, then switch 2 on. On = 2, warm and off = 1, cold = 3.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 00:39",
-      "note": "Answer check mismatch; Gemini said: Turn the first switch on for a few minutes, turn it off, turn the second switch on, then enter the room to check if the bulb is lit (second switch), w",
+      "review_score": 8.0,
+      "duration_s": 42.2,
+      "audio_script": "Only 38 percent solve this.\nThree switches outside a room, one bulb inside. You may enter only once. Which switch works the bulb?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nUse the bulb's heat! <break time='400ms'/> Turn switch 1 on for a few minutes, off, then switch 2 on. On equals 2, warm and off equals 1, cold equals 3.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 20:37",
+      "note": "",
       "old_render_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L2-014.mp4",
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L2-014.jpg",
-      "archived": "archive-tests (2026-12-05)"
+      "archived": "archive-tests (2026-12-05)",
+      "answer_check": "OK",
+      "gemini_answer": "Turn on the first switch for a few minutes, turn it off, turn on the second, then enter. The warm bulb is the first, the lit bulb is the second, and the cold/off bulb is the third.",
+      "answer_check_hash": "cbd8ad9b0d97",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "ONE ROOM MYSTERY",
+      "visual_emojis": [
+        "🎚️",
+        "💡"
+      ],
+      "trap": "You can't know",
+      "answer_emoji": "🌡️",
+      "fix": null,
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.335
+        ],
+        "puzzle": [
+          2.335,
+          10.254
+        ],
+        "timer": [
+          10.254,
+          24.21
+        ],
+        "reveal": [
+          24.21,
+          38.567
+        ],
+        "outro": [
+          38.567,
+          42.167
+        ],
+        "total": 42.167,
+        "cd_delay": 3.556,
+        "ans_t": 26.199,
+        "puzzle_voice": 7.419,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-014/CM-L2-014.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-014/CM-L2-014.jpg"
     },
     {
       "id": "CM-L3-012",
@@ -1276,7 +1319,7 @@
     {
       "id": "CM-L2-022",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "How many months have 28 days?",
       "answer": "All 12",
       "reason": "Every month has at least 28 days.",
@@ -1292,7 +1335,7 @@
       "answer_check_hash": "e6b845e81579",
       "answer_checked_at": "2026-12-05 15:11",
       "fix": null,
-      "note": "Rebuild 5 Dec: the title or picture gave the answer away",
+      "note": "",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
@@ -1301,33 +1344,36 @@
         ],
         "puzzle": [
           2.623,
-          5.03
+          4.977
         ],
         "timer": [
-          5.03,
-          18.986
+          4.977,
+          18.934
         ],
         "reveal": [
-          18.986,
-          26.081
+          18.934,
+          26.316
         ],
         "outro": [
-          26.081,
-          29.681
+          26.316,
+          29.916
         ],
-        "total": 29.681,
+        "total": 29.916,
         "cd_delay": 3.556,
-        "ans_t": 20.975,
-        "puzzle_voice": 1.907,
+        "ans_t": 20.923,
+        "puzzle_voice": 1.855,
         "template": 2
       },
-      "review_score": 10.0,
-      "duration_s": 29.7,
+      "review_score": 9.0,
+      "duration_s": 29.9,
       "audio_script": "Only 31 percent solve this.\nHow many months have 28 days?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nAll 12! <break time='400ms'/> Every month has at least 28 days.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 15:06",
+      "last_built": "2026-12-05 20:40",
       "title": "THE MONTH TRAP",
       "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.mp4",
-      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.jpg"
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.jpg",
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.jpg"
     },
     {
       "id": "CM-L3-001",
@@ -1385,7 +1431,7 @@
     {
       "id": "CM-L1-023",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What can you catch but never throw?",
       "answer": "A cold",
       "reason": "You catch a cold, you can't throw it.",
@@ -1400,7 +1446,7 @@
       "answer_check_hash": "ac1be0eed98e",
       "answer_checked_at": "2026-12-05 15:23",
       "fix": null,
-      "note": "Rebuild 5 Dec: the title or picture gave the answer away",
+      "note": "",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
@@ -1409,37 +1455,40 @@
         ],
         "puzzle": [
           3.041,
-          5.866
+          5.709
         ],
         "timer": [
-          5.866,
-          14.822
+          5.709,
+          14.665
         ],
         "reveal": [
-          14.822,
-          21.681
+          14.665,
+          21.525
         ],
         "outro": [
-          21.681,
-          25.281
+          21.525,
+          25.125
         ],
-        "total": 25.281,
+        "total": 25.125,
         "cd_delay": 3.556,
-        "ans_t": 16.837,
-        "puzzle_voice": 2.325,
+        "ans_t": 16.68,
+        "puzzle_voice": 2.168,
         "template": 2
       },
-      "review_score": 10.0,
-      "duration_s": 25.3,
+      "review_score": 9.0,
+      "duration_s": 25.1,
       "audio_script": "Only 58 percent get this right.\nWhat can you catch but never throw?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA cold! <break time='400ms'/> You catch a cold, you can't throw it.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 15:06",
+      "last_built": "2026-12-05 20:43",
       "visual_emojis": [
         "🎣",
         "🤔"
       ],
       "title": "CATCH IT, CAN'T THROW IT",
       "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.mp4",
-      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.jpg"
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.jpg",
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.jpg"
     },
     {
       "id": "CM-L2-023",
@@ -1459,18 +1508,21 @@
       "answer_check_hash": "6447c8ecc322",
       "answer_checked_at": "2026-12-05 15:27",
       "audio_review": 6.0,
-      "review_score": 9.0,
+      "review_score": 4.0,
       "fix": {
-        "kind": "audio",
-        "score": 6.0,
+        "kind": "video",
+        "score": 4.0,
         "issues": [
-          "7.5 degrees",
-          "30 divided by 4"
+          "The answer is mathematically incorrect; the angle between the hands at 3:15 is 7.5 degrees, but the explanation is confusing and lacks a visual aid to show why.",
+          "The puzzle is misleading because it asks for the angle between the hands, but the clock icon provided is a generic, non-functional graphic that does not show the hands at 3:15.",
+          "The timer frame shows a '7' which is confusing as it does not relate to the puzzle or the answer.",
+          "The explanation is too brief and fails to clearly define the starting positions of the hands for the viewer."
         ]
       },
-      "fix_attempts": 1,
-      "note": "Audio review 6.0: 7.5 degrees; 30 divided by 4 -> auto-fix #1 queued",
-      "last_built": "2026-12-05 15:06"
+      "fix_attempts": 2,
+      "note": "Review 4.0: The answer is mathematically incorrect; the angle between the hands at 3:15 is 7.5 degrees, but the explanation is confusing and lacks a visual aid to show why.; The puzzle is misl -> auto-fix #2 queued",
+      "last_built": "2026-12-05 20:45",
+      "plain_reveal": true
     },
     {
       "id": "CM-L1-024",
@@ -1586,7 +1638,7 @@
     {
       "id": "CM-L1-025",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What has a head and a tail but no body?",
       "answer": "A coin",
       "reason": "Heads on one side, tails on the other.",
@@ -1601,7 +1653,7 @@
       "answer_check_hash": "f875c15de545",
       "answer_checked_at": "2026-12-05 15:43",
       "fix": null,
-      "note": "Rebuild 5 Dec: the title or picture gave the answer away",
+      "note": "",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
@@ -1610,38 +1662,41 @@
         ],
         "puzzle": [
           2.936,
-          5.709
+          5.787
         ],
         "timer": [
-          5.709,
-          14.665
+          5.787,
+          14.743
         ],
         "reveal": [
-          14.665,
-          21.629
+          14.743,
+          21.525
         ],
         "outro": [
-          21.629,
-          25.229
+          21.525,
+          25.125
         ],
-        "total": 25.229,
+        "total": 25.125,
         "cd_delay": 3.556,
-        "ans_t": 16.654,
-        "puzzle_voice": 2.273,
+        "ans_t": 16.732,
+        "puzzle_voice": 2.351,
         "template": 2
       },
       "review_score": 10.0,
-      "duration_s": 25.2,
-      "audio_script": "Only 67 percent get this right.\nWhat has a head and a tail but no body?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nA coin! <break time='400ms'/> Heads on one side, tails on the other.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 15:06",
+      "duration_s": 25.1,
+      "audio_script": "Only 67 percent get this right.\nWhat has a head and a tail but no body?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nA coin! <break time='400ms'/> Heads on one side, tails on the other.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 20:48",
       "title": "NO BODY AT ALL",
       "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-025/CM-L1-025.mp4",
-      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-025/CM-L1-025.jpg"
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-025/CM-L1-025.jpg",
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-025/CM-L1-025.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-025/CM-L1-025.jpg"
     },
     {
       "id": "CM-L2-025",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "In a race you overtake the person in second place. What place are you in?",
       "answer": "Second",
       "reason": "You take their place, not first.",
@@ -1657,7 +1712,7 @@
       "answer_check_hash": "975c5086ddbb",
       "answer_checked_at": "2026-12-05 15:46",
       "fix": null,
-      "note": "Rebuild 5 Dec: the title or picture gave the answer away",
+      "note": "",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
@@ -1666,33 +1721,36 @@
         ],
         "puzzle": [
           2.623,
-          7.616
+          7.72
         ],
         "timer": [
-          7.616,
-          21.572
+          7.72,
+          21.677
         ],
         "reveal": [
-          21.572,
-          27.543
+          21.677,
+          27.674
         ],
         "outro": [
-          27.543,
-          31.143
+          27.674,
+          31.274
         ],
-        "total": 31.143,
+        "total": 31.274,
         "cd_delay": 3.556,
-        "ans_t": 23.587,
-        "puzzle_voice": 4.493,
+        "ans_t": 23.666,
+        "puzzle_voice": 4.598,
         "template": 2
       },
       "review_score": 10.0,
-      "duration_s": 31.1,
-      "audio_script": "Only 42 percent solve this.\nIn a race you overtake the person in second place. What place are you in?\nPause the video, and drop your answer in the comments.\nThe answer is...\nSecond! <break time='400ms'/> You take their place, not first.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 15:06",
+      "duration_s": 31.3,
+      "audio_script": "Only 42 percent solve this.\nIn a race you overtake the person in second place. What place are you in?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nSecond! <break time='400ms'/> You take their place, not first.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 20:51",
       "title": "THE RACE TRAP",
       "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-025/CM-L2-025.mp4",
-      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-025/CM-L2-025.jpg"
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-025/CM-L2-025.jpg",
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-025/CM-L2-025.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-025/CM-L2-025.jpg"
     },
     {
       "id": "CM-L1-026",
@@ -1809,18 +1867,66 @@
       "id": "CM-L1-001",
       "level": 1,
       "slot": "2026-12-20 · 09:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What comes next? 2, 6, 12, 20, 30, ?",
       "answer": "42",
       "reason": "The gaps grow by 2 each time: 4, 6, 8, 10, 12.",
       "source": "Original",
       "publish_date": "2026-12-20",
-      "publish_time": "09:00"
+      "publish_time": "09:00",
+      "answer_check": "OK",
+      "gemini_answer": "42",
+      "answer_check_hash": "d2e88a755075",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "NUMBER PATTERN PUZZLE",
+      "visual_emojis": [
+        "🔢",
+        "📈"
+      ],
+      "trap": "40",
+      "answer_emoji": "4️⃣",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.675
+        ],
+        "puzzle": [
+          2.675,
+          7.799
+        ],
+        "timer": [
+          7.799,
+          16.755
+        ],
+        "reveal": [
+          16.755,
+          26.41
+        ],
+        "outro": [
+          26.41,
+          30.01
+        ],
+        "total": 30.01,
+        "cd_delay": 3.556,
+        "ans_t": 18.744,
+        "puzzle_voice": 4.624,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-001/CM-L1-001.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-001/CM-L1-001.jpg",
+      "review_score": 10.0,
+      "duration_s": 30.0,
+      "audio_script": "Only 54 percent get this right.\nWhat comes next? 2, 6, 12, 20, 30, ?\nPause the video, and drop your answer in the comments.\nHere's the answer.\n42! <break time='400ms'/> The gaps grow by 2 each time: 4, 6, 8, 10, 12.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 20:58"
     },
     {
       "id": "CM-L2-027",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "10 people meet and everyone shakes hands with everyone once. How many handshakes?",
       "answer": "45",
       "reason": "10 × 9 ÷ 2.",
@@ -1829,7 +1935,55 @@
       "source": "Classic (tracker #31)",
       "publish_date": "2026-12-19",
       "slot": "2026-12-19 · 19:00",
-      "publish_time": "19:00"
+      "publish_time": "19:00",
+      "answer_check": "OK",
+      "gemini_answer": "45",
+      "answer_check_hash": "a0e7992481b2",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "HANDSHAKE COUNT CHALLENGE",
+      "visual_emojis": [
+        "🤝",
+        "👥"
+      ],
+      "trap": "100",
+      "answer_emoji": "🖐️",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          8.922
+        ],
+        "timer": [
+          8.922,
+          22.878
+        ],
+        "reveal": [
+          22.878,
+          29.45
+        ],
+        "outro": [
+          29.45,
+          33.05
+        ],
+        "total": 33.05,
+        "cd_delay": 3.556,
+        "ans_t": 24.893,
+        "puzzle_voice": 5.799,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-027/CM-L2-027.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-027/CM-L2-027.jpg",
+      "review_score": 10.0,
+      "duration_s": 33.1,
+      "audio_script": "Only 31 percent solve this.\n10 people meet and everyone shakes hands with everyone once. How many handshakes?\nPause the video, and drop your answer in the comments.\nThe answer is...\n45! <break time='400ms'/> 10 times 9 divided by 2.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 20:55"
     },
     {
       "id": "CM-L1-002",
@@ -1841,12 +1995,23 @@
       "reason": "All the others are perfect squares: 4², 5², 6², 7².",
       "source": "Original",
       "publish_date": "2026-12-21",
-      "publish_time": "09:00"
+      "publish_time": "09:00",
+      "answer_check": "OK",
+      "gemini_answer": "45",
+      "answer_check_hash": "d28779c414c8",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "SPOT THE ODDITY",
+      "visual_emojis": [
+        "🔢",
+        "🔍"
+      ],
+      "trap": "16",
+      "answer_emoji": "🚫"
     },
     {
       "id": "CM-L2-028",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A snail climbs 3 m up a 10 m well each day and slips 2 m each night. How many days to get out?",
       "answer": "8 days",
       "reason": "After 7 days it is at 7 m; on day 8 it climbs 3 m and is out.",
@@ -1856,13 +2021,60 @@
       "publish_date": "2026-12-20",
       "slot": "2026-12-20 · 14:00",
       "publish_time": "14:00",
-      "trap": "10 days"
+      "trap": "10 days",
+      "answer_check": "OK",
+      "gemini_answer": "8",
+      "answer_check_hash": "6812a69e0fa5",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "SLIPPERY SNAIL CLIMB",
+      "visual_emojis": [
+        "🐌",
+        "🕳️"
+      ],
+      "answer_emoji": "📅",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.936
+        ],
+        "puzzle": [
+          2.936,
+          11.194
+        ],
+        "timer": [
+          11.194,
+          25.151
+        ],
+        "reveal": [
+          25.151,
+          35.877
+        ],
+        "outro": [
+          35.877,
+          39.477
+        ],
+        "total": 39.477,
+        "cd_delay": 3.556,
+        "ans_t": 27.14,
+        "puzzle_voice": 7.758,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-028/CM-L2-028.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-028/CM-L2-028.jpg",
+      "review_score": 8.0,
+      "duration_s": 39.5,
+      "audio_script": "Only 34 percent solve this.\nA snail climbs 3 metres up a 10 metres well each day and slips 2 metres each night. How many days to get out?\nPause the video, and drop your answer in the comments.\nHere's the answer.\n8 days! <break time='400ms'/> After 7 days it is at 7 metres; on day 8 it climbs 3 metres and is out.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 21:02"
     },
     {
       "id": "CM-L3-007",
       "level": 3,
       "slot": "2026-12-16 · 19:00",
-      "status": "Ready to build",
+      "status": "Answer mismatch",
       "type": "picture_equation",
       "rows": [
         "💵 + 💵 = $200",
@@ -1877,7 +2089,12 @@
       "publish_date": "2026-12-16",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
-      "trap": "$120"
+      "trap": "$120",
+      "answer_check": "Mismatch",
+      "gemini_answer": "60.5",
+      "answer_check_hash": "535e18e98397",
+      "answer_checked_at": "2026-12-05 20:32",
+      "note": "Answer check mismatch; Gemini said: 60.5"
     },
     {
       "id": "CM-L1-003",
@@ -1889,12 +2106,24 @@
       "reason": "Fireball, firefighter, fireworks.",
       "source": "Original",
       "publish_date": "2026-12-22",
-      "publish_time": "09:00"
+      "publish_time": "09:00",
+      "answer_check": "OK",
+      "gemini_answer": "FIRE",
+      "answer_check_hash": "49f4a202ffd0",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "ONE WORD BEFORE",
+      "visual_emojis": [
+        "⚽",
+        "🥊",
+        "🏗️"
+      ],
+      "trap": "WATER",
+      "answer_emoji": "🔥"
     },
     {
       "id": "CM-L2-029",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "Which is heavier: a kilo of feathers or a kilo of iron?",
       "answer": "Same",
       "reason": "Both weigh one kilo.",
@@ -1904,13 +2133,60 @@
       "publish_date": "2026-12-20",
       "slot": "2026-12-20 · 19:00",
       "publish_time": "19:00",
-      "trap": "The iron"
+      "trap": "The iron",
+      "answer_check": "OK",
+      "gemini_answer": "They weigh the same",
+      "answer_check_hash": "1364d98ecb5d",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "HEAVY WEIGHT DEBATE",
+      "visual_emojis": [
+        "🪶",
+        "⛓️"
+      ],
+      "answer_emoji": "⚖️",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.335
+        ],
+        "puzzle": [
+          2.335,
+          6.858
+        ],
+        "timer": [
+          6.858,
+          20.814
+        ],
+        "reveal": [
+          20.814,
+          26.655
+        ],
+        "outro": [
+          26.655,
+          30.255
+        ],
+        "total": 30.255,
+        "cd_delay": 3.556,
+        "ans_t": 22.803,
+        "puzzle_voice": 4.023,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-029/CM-L2-029.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-029/CM-L2-029.jpg",
+      "review_score": 9.0,
+      "duration_s": 30.3,
+      "audio_script": "Only 38 percent solve this.\nWhich is heavier: a kilo of feathers or a kilo of iron?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nSame! <break time='400ms'/> Both weigh one kilo.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 21:05"
     },
     {
       "id": "CM-L3-008",
       "level": 3,
       "slot": "2026-12-17 · 19:00",
-      "status": "Ready to build",
+      "status": "Answer mismatch",
       "type": "picture_equation",
       "rows": [
         "🏭 + 🏭 = 1,000",
@@ -1925,7 +2201,12 @@
       "publish_date": "2026-12-17",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
-      "trap": "800"
+      "trap": "800",
+      "answer_check": "Mismatch",
+      "gemini_answer": "202.5",
+      "answer_check_hash": "9a783aa74d6f",
+      "answer_checked_at": "2026-12-05 20:32",
+      "note": "Answer check mismatch; Gemini said: 202.5"
     },
     {
       "id": "CM-L1-004",
@@ -1937,7 +2218,18 @@
       "reason": "The gaps grow by one each time: +2, +3, +4, +5, +6.",
       "source": "Original",
       "publish_date": "2026-12-23",
-      "publish_time": "09:00"
+      "publish_time": "09:00",
+      "answer_check": "OK",
+      "gemini_answer": "U",
+      "answer_check_hash": "31cdc7c306b5",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "FOLLOW THE PATTERN",
+      "visual_emojis": [
+        "🔤",
+        "📈"
+      ],
+      "trap": "T",
+      "answer_emoji": "🔠"
     },
     {
       "id": "CM-L2-030",
@@ -1951,13 +2243,24 @@
       "source": "Classic (tracker #34)",
       "publish_date": "2026-12-21",
       "slot": "2026-12-21 · 14:00",
-      "publish_time": "14:00"
+      "publish_time": "14:00",
+      "answer_check": "OK",
+      "gemini_answer": "A is a knave, B is a knight",
+      "answer_check_hash": "b89533b5c13b",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "KNIGHTS AND KNAVES",
+      "visual_emojis": [
+        "🛡️",
+        "🎭"
+      ],
+      "trap": "Both are knaves",
+      "answer_emoji": "🤥"
     },
     {
       "id": "CM-L3-009",
       "level": 3,
       "slot": "2026-12-18 · 19:00",
-      "status": "Ready to build",
+      "status": "Answer mismatch",
       "type": "picture_equation",
       "rows": [
         "🧾 + 🧾 + 🧾 = $1,500",
@@ -1971,7 +2274,13 @@
       "source": "Original",
       "publish_date": "2026-12-18",
       "publish_time": "19:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "Mismatch",
+      "gemini_answer": "1120",
+      "answer_check_hash": "b2a2d17b2068",
+      "answer_checked_at": "2026-12-05 20:32",
+      "trap": "2120",
+      "note": "Answer check mismatch; Gemini said: 1120"
     },
     {
       "id": "CM-L1-005",
@@ -1991,7 +2300,11 @@
       "source": "Original",
       "publish_date": "2026-12-24",
       "publish_time": "09:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "OK",
+      "gemini_answer": "10",
+      "answer_check_hash": "206fba4e973c",
+      "answer_checked_at": "2026-12-05 20:32"
     },
     {
       "id": "CM-L2-031",
@@ -2005,19 +2318,42 @@
       "source": "Classic (tracker #35)",
       "publish_date": "2026-12-21",
       "slot": "2026-12-21 · 19:00",
-      "publish_time": "19:00"
+      "publish_time": "19:00",
+      "answer_check": "OK",
+      "gemini_answer": "Divide into 3, 3, 2. Weigh 3 vs 3. If equal, weigh the remaining 2. If not, take the heavier 3, weigh 1 vs 1.",
+      "answer_check_hash": "bcad2f3c5dd8",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "HEAVIER THAN REST",
+      "visual_emojis": [
+        "⚪",
+        "⚖️"
+      ],
+      "trap": "3 weighings",
+      "answer_emoji": "⚖️"
     },
     {
       "id": "CM-L2-001",
       "level": 2,
       "slot": "2026-12-22 · 14:00",
-      "status": "Ready to build",
+      "status": "Answer mismatch",
       "puzzle": "Three friends; one ate the last samosa. Asha: \"Bilal ate it.\" Bilal: \"I didn't.\" Chen: \"I didn't.\" Only one of them is telling the truth. Who ate it?",
       "answer": "Chen",
       "reason": "If Chen ate it, only Bilal's statement is true. Any other culprit makes two statements true.",
       "source": "Original",
       "publish_date": "2026-12-22",
-      "publish_time": "14:00"
+      "publish_time": "14:00",
+      "answer_check": "Mismatch",
+      "gemini_answer": "Bilal",
+      "answer_check_hash": "ab533228d169",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "WHO ATE IT",
+      "visual_emojis": [
+        "👤",
+        "🥟"
+      ],
+      "trap": "Asha",
+      "answer_emoji": "👦",
+      "note": "Answer check mismatch; Gemini said: Bilal"
     },
     {
       "id": "CM-L1-006",
@@ -2037,7 +2373,12 @@
       "source": "Original",
       "publish_date": "2026-12-25",
       "publish_time": "09:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "OK",
+      "gemini_answer": "14",
+      "answer_check_hash": "3aff1af5235e",
+      "answer_checked_at": "2026-12-05 20:32",
+      "trap": "28"
     },
     {
       "id": "CM-L2-004",
@@ -2049,13 +2390,24 @@
       "reason": "They overlap about every 65.5 minutes, not every hour, so there is no overlap between 11:00 and 1:00 except at 12:00.",
       "source": "Original",
       "publish_date": "2026-12-22",
-      "publish_time": "19:00"
+      "publish_time": "19:00",
+      "answer_check": "OK",
+      "gemini_answer": "11",
+      "answer_check_hash": "d7192c362c02",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "CLOCK HAND DANCE",
+      "visual_emojis": [
+        "⏰",
+        "🕛"
+      ],
+      "trap": "12",
+      "answer_emoji": "🕚"
     },
     {
       "id": "CM-L2-005",
       "level": 2,
       "slot": "2026-12-23 · 14:00",
-      "status": "Ready to build",
+      "status": "Answer mismatch",
       "type": "picture_equation",
       "rows": [
         "🍎 + 🍎 + 🍎 = 30",
@@ -2071,7 +2423,13 @@
       "publish_date": "2026-12-23",
       "publish_time": "14:00",
       "last_built": "2026-12-04 21:12",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "Mismatch",
+      "gemini_answer": "13",
+      "answer_check_hash": "e285a2debc35",
+      "answer_checked_at": "2026-12-05 20:32",
+      "trap": "14",
+      "note": "Answer check mismatch; Gemini said: 13"
     },
     {
       "id": "CM-L2-006",
@@ -2093,7 +2451,11 @@
       "publish_date": "2026-12-23",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
-      "trap": "56"
+      "trap": "56",
+      "answer_check": "OK",
+      "gemini_answer": "32",
+      "answer_check_hash": "34358a642d26",
+      "answer_checked_at": "2026-12-05 20:32"
     },
     {
       "id": "CM-L2-007",
@@ -2113,7 +2475,12 @@
       "source": "Original",
       "publish_date": "2026-12-24",
       "publish_time": "14:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "OK",
+      "gemini_answer": "8",
+      "answer_check_hash": "9b3cf08d57cd",
+      "answer_checked_at": "2026-12-05 20:32",
+      "trap": "12"
     },
     {
       "id": "CM-L2-008",
@@ -2135,13 +2502,17 @@
       "publish_date": "2026-12-24",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
-      "trap": "20"
+      "trap": "20",
+      "answer_check": "OK",
+      "gemini_answer": "14",
+      "answer_check_hash": "08e3caaf08fe",
+      "answer_checked_at": "2026-12-05 20:32"
     },
     {
       "id": "CM-L2-009",
       "level": 2,
       "slot": "2026-12-25 · 14:00",
-      "status": "Ready to build",
+      "status": "Answer mismatch",
       "type": "picture_equation",
       "rows": [
         "⭐x3 + ⭐x3 = 12",
@@ -2156,13 +2527,19 @@
       "source": "Original",
       "publish_date": "2026-12-25",
       "publish_time": "14:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "Mismatch",
+      "gemini_answer": "24",
+      "answer_check_hash": "9645433b0a00",
+      "answer_checked_at": "2026-12-05 20:32",
+      "trap": "45",
+      "note": "Answer check mismatch; Gemini said: 24"
     },
     {
       "id": "CM-L2-010",
       "level": 2,
       "slot": "2026-12-25 · 19:00",
-      "status": "Ready to build",
+      "status": "Answer mismatch",
       "type": "picture_equation",
       "rows": [
         "🚗 + 🚗 = 20",
@@ -2177,13 +2554,19 @@
       "source": "Original",
       "publish_date": "2026-12-25",
       "publish_time": "19:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "Mismatch",
+      "gemini_answer": "11",
+      "answer_check_hash": "5b6c33b943b4",
+      "answer_checked_at": "2026-12-05 20:32",
+      "trap": "15",
+      "note": "Answer check mismatch; Gemini said: 11"
     },
     {
       "id": "CM-L2-011",
       "level": 2,
       "slot": "2026-12-26 · 19:00",
-      "status": "Ready to build",
+      "status": "Answer mismatch",
       "type": "picture_equation",
       "rows": [
         "🎁x2 + 🎁x2 = 20",
@@ -2198,7 +2581,13 @@
       "source": "Original",
       "publish_date": "2026-12-26",
       "publish_time": "19:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "Mismatch",
+      "gemini_answer": "21",
+      "answer_check_hash": "08f0267cc2a8",
+      "answer_checked_at": "2026-12-05 20:32",
+      "trap": "33",
+      "note": "Answer check mismatch; Gemini said: 21"
     },
     {
       "id": "CM-L1-007",
@@ -2218,13 +2607,18 @@
       "source": "Original",
       "publish_date": "2027-01-01",
       "publish_time": "19:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "OK",
+      "gemini_answer": "20",
+      "answer_check_hash": "fee89e87eb20",
+      "answer_checked_at": "2026-12-05 20:32",
+      "trap": "24"
     },
     {
       "id": "CM-L1-008",
       "level": 1,
       "slot": "2027-01-02 · 19:00",
-      "status": "Ready to build",
+      "status": "Answer mismatch",
       "type": "picture_equation",
       "rows": [
         "🍩 + 🍩 = 10",
@@ -2238,13 +2632,19 @@
       "source": "Original",
       "publish_date": "2027-01-02",
       "publish_time": "19:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "Mismatch",
+      "gemini_answer": "6",
+      "answer_check_hash": "78391e671350",
+      "answer_checked_at": "2026-12-05 20:32",
+      "trap": "18",
+      "note": "Answer check mismatch; Gemini said: 6"
     },
     {
       "id": "CM-L1-009",
       "level": 1,
       "slot": "2027-01-03 · 19:00",
-      "status": "Ready to build",
+      "status": "Answer mismatch",
       "type": "picture_equation",
       "rows": [
         "⚽ + ⚽ = 16",
@@ -2258,7 +2658,13 @@
       "source": "Original",
       "publish_date": "2027-01-03",
       "publish_time": "19:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "Mismatch",
+      "gemini_answer": "19",
+      "answer_check_hash": "ff181a20fe91",
+      "answer_checked_at": "2026-12-05 20:32",
+      "trap": "11",
+      "note": "Answer check mismatch; Gemini said: 19"
     },
     {
       "id": "CM-L1-010",
@@ -2278,7 +2684,12 @@
       "source": "Original",
       "publish_date": "2027-01-04",
       "publish_time": "19:00",
-      "answer_emoji": "🎯"
+      "answer_emoji": "🎯",
+      "answer_check": "OK",
+      "gemini_answer": "3",
+      "answer_check_hash": "3ec775678d92",
+      "answer_checked_at": "2026-12-05 20:32",
+      "trap": "8"
     },
     {
       "id": "CM-L2-032",
@@ -2300,7 +2711,14 @@
       },
       "publish_date": "2026-12-27",
       "publish_time": "19:00",
-      "slot": "2026-12-27 · 19:00"
+      "slot": "2026-12-27 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "0 + 4 = 4",
+      "answer_check_hash": "dbffafb95c9d",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "MATCHSTICK LOGIC TEST",
+      "trap": "8-4=4",
+      "answer_emoji": "0️⃣"
     },
     {
       "id": "CM-L2-033",
@@ -2318,7 +2736,14 @@
       },
       "publish_date": "2026-12-28",
       "publish_time": "19:00",
-      "slot": "2026-12-28 · 19:00"
+      "slot": "2026-12-28 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "6",
+      "answer_check_hash": "4ee4e6c9f673",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "HIDDEN TRIANGLE COUNT",
+      "trap": "3",
+      "answer_emoji": "6️⃣"
     },
     {
       "id": "CM-L2-034",
@@ -2362,7 +2787,14 @@
       },
       "publish_date": "2026-12-29",
       "publish_time": "19:00",
-      "slot": "2026-12-29 · 19:00"
+      "slot": "2026-12-29 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "Extend lines outside the grid",
+      "answer_check_hash": "2b02a12dc6f1",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "CONNECT THE DOTS",
+      "trap": "Staying inside the box",
+      "answer_emoji": "〰️"
     },
     {
       "id": "CM-L2-035",
@@ -2382,7 +2814,14 @@
       },
       "publish_date": "2026-12-30",
       "publish_time": "19:00",
-      "slot": "2026-12-30 · 19:00"
+      "slot": "2026-12-30 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "204",
+      "answer_check_hash": "6eb2970a9395",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "CHESSBOARD SQUARE COUNT",
+      "trap": "64",
+      "answer_emoji": "2️⃣"
     },
     {
       "id": "CM-L2-036",
@@ -2442,7 +2881,14 @@
       },
       "publish_date": "2026-12-31",
       "publish_time": "19:00",
-      "slot": "2026-12-31 · 19:00"
+      "slot": "2026-12-31 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "Move the three corner coins",
+      "answer_check_hash": "885ce8ff3071",
+      "answer_checked_at": "2026-12-05 20:32",
+      "title": "FLIP THE TRIANGLE",
+      "trap": "Moving all coins",
+      "answer_emoji": "🔻"
     }
   ],
   "removed_in_review": [
