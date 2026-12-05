@@ -1506,7 +1506,7 @@
     {
       "id": "CM-L2-023",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What is the angle between the clock hands at 3:15?",
       "answer": "7.5 degrees",
       "reason": "At 3:15 the minute hand points at 3, but the hour hand has moved a quarter of the way to 4. A quarter of 30 degrees is 7.5 degrees.",
@@ -1520,13 +1520,46 @@
       "gemini_answer": "7.5°",
       "answer_check_hash": "927a27851283",
       "answer_checked_at": "2026-12-05 15:27",
-      "audio_review": 6.0,
-      "review_score": 6.0,
+      "audio_review": 10.0,
+      "review_score": 9.0,
       "fix_attempts": 0,
       "note": "",
-      "last_built": "2026-12-05 23:07",
+      "last_built": "2026-12-06 01:01",
       "plain_reveal": true,
-      "review_override": "Answer verified by Claude 5 Dec; Gemini's picture check wrongly calls it incorrect"
+      "review_override": "Answer verified by Claude 5 Dec; Gemini's picture check wrongly calls it incorrect",
+      "fix": null,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.936
+        ],
+        "puzzle": [
+          2.936,
+          6.597
+        ],
+        "timer": [
+          6.597,
+          20.553
+        ],
+        "reveal": [
+          20.553,
+          37.47
+        ],
+        "outro": [
+          37.47,
+          41.07
+        ],
+        "total": 41.07,
+        "cd_delay": 3.556,
+        "ans_t": 22.542,
+        "puzzle_voice": 3.161,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-023/CM-L2-023.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-023/CM-L2-023.jpg",
+      "duration_s": 41.1,
+      "audio_script": "Only 34 percent solve this.\nWhat is the angle between the clock hands at three fifteen?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: 7.5 degrees. <break time='800ms'/> At three fifteen the minute hand points at 3, but the hour hand has moved a quarter of the way to 4. A quarter of 30 degrees is 7.5 degrees.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L1-024",
@@ -2115,7 +2148,7 @@
       "id": "CM-L3-007",
       "level": 3,
       "slot": "2026-12-16 · 19:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "💵 + 💵 = $200",
@@ -2137,10 +2170,43 @@
       "answer_checked_at": "2026-12-05 20:32",
       "note": "",
       "answer_check_note": "Gemini batch said 60.5; answer verified by Claude 5 Dec",
-      "audio_review": 6.0,
+      "audio_review": 10.0,
       "review_score": 9.0,
       "fix_attempts": 0,
-      "last_built": "2026-12-05 23:07"
+      "last_built": "2026-12-06 01:01",
+      "fix": null,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.518
+        ],
+        "puzzle": [
+          2.518,
+          11.221
+        ],
+        "timer": [
+          11.221,
+          30.177
+        ],
+        "reveal": [
+          30.177,
+          49.758
+        ],
+        "outro": [
+          49.758,
+          53.358
+        ],
+        "total": 53.358,
+        "cd_delay": 3.556,
+        "ans_t": 32.192,
+        "puzzle_voice": 8.202,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-007/CM-L3-007.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-007/CM-L3-007.jpg",
+      "duration_s": 53.4,
+      "audio_script": "Only 3 percent can crack this.\nTwo cash piles make 200 dollars. One pile with one year of growth makes 110 dollars. What about two years of growth?\nPause the video, and drop your answer in the comments.\nThe answer is...\none hundred twenty-one dollars! <break time='400ms'/> Each pile equals one hundred dollars and growth equals times 1.1. Two years: 100 times 1.1 times 1.1 equals one hundred twenty-one dollars not one hundred twenty dollars.\nGot it right? Follow for tomorrow's puzzle."
     },
     {
       "id": "CM-L1-003",
@@ -2276,7 +2342,7 @@
         "🏭 × 📉 = 450",
         "🏭x2 × 📉 × 📉 = ?"
       ],
-      "puzzle": "Two factories make 1,000 units a day. One factory after a drop makes 450. What do both make after two drops?",
+      "puzzle": "Two factories produce 1,000 units total. Each factory's output drops by 10% daily. How many units do both produce after two days?",
       "answer": "810",
       "reason": "Each factory = 500 and a drop = × 0.9. Both: 1,000 × 0.9 × 0.9 = 810, not 800.",
       "title": "OUTPUT DROP",
@@ -2286,23 +2352,28 @@
       "answer_emoji": "🎯",
       "trap": "800",
       "answer_check": "OK",
-      "gemini_answer": "202.5",
-      "answer_check_hash": "9a783aa74d6f",
-      "answer_checked_at": "2026-12-05 20:32",
-      "note": "Review 7.0: The puzzle logic is ambiguous; the 'drop' value is not explicitly defined, forcing the viewer to reverse-engineer the math.; The visual representation of the 'drop' icon is inconsi -> auto-fix #1 queued",
+      "gemini_answer": "810",
+      "answer_check_hash": "285010d0cd05",
+      "answer_checked_at": "2026-12-06 01:11",
+      "note": "Review 6.0: The puzzle logic is ambiguous; the visual representation of the final equation is mathematically inconsistent with the provided answer.; The visual equation uses two factory icons  -> auto-fix #2 queued",
       "answer_check_note": "Gemini batch said 202.5; answer verified by Claude 5 Dec",
-      "review_score": 7.0,
+      "review_score": 6.0,
       "fix": {
         "kind": "video",
-        "score": 7.0,
+        "score": 6.0,
         "issues": [
-          "The puzzle logic is ambiguous; the 'drop' value is not explicitly defined, forcing the viewer to reverse-engineer the math.",
-          "The visual representation of the 'drop' icon is inconsistent with the mathematical operation (multiplication by 0.9).",
-          "The explanation in the reveal is slightly rushed and could be clearer for a general audience."
+          "The puzzle logic is ambiguous; the visual representation of the final equation is mathematically inconsistent with the provided answer.",
+          "The visual equation uses two factory icons in the final step, but the math implies a single total output calculation, which is confusing.",
+          "The '4 percent' hook is a common clickbait trope that may alienate some viewers.",
+          "The explanation in the reveal is too brief to clarify the underlying logic for those who got it wrong."
         ]
       },
-      "fix_attempts": 1,
-      "last_built": "2026-12-05 23:07"
+      "fix_attempts": 2,
+      "last_built": "2026-12-06 01:01",
+      "original_text": {
+        "puzzle": "Two factories make 1,000 units a day. One factory after a drop makes 450. What do both make after two drops?",
+        "reason": "Each factory = 500 and a drop = × 0.9. Both: 1,000 × 0.9 × 0.9 = 810, not 800."
+      }
     },
     {
       "id": "CM-L1-004",
@@ -2325,12 +2396,24 @@
         "📈"
       ],
       "trap": "T",
-      "answer_emoji": "🔠"
+      "answer_emoji": "🔠",
+      "audio_review": 6.0,
+      "review_score": 9.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "The audio says 'plus two slash three plus three four slash five slash six' instead of '+2, +3, +4, +5, +6.'"
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Audio review 6.0: The audio says 'plus two slash three plus three four slash five slash six' instead of '+2, +3, +4, +5, +6.' -> auto-fix #1 queued",
+      "last_built": "2026-12-06 01:01"
     },
     {
       "id": "CM-L2-030",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "Truth-tellers always tell the truth, liars always lie. A says: \"We are both liars.\" What are A and B?",
       "answer": "A is a liar, B tells the truth",
       "reason": "A truth-teller could never say it, so A lies. Then they are not both liars, so B tells the truth.",
@@ -2351,17 +2434,50 @@
       ],
       "trap": "Both are knaves",
       "answer_emoji": "🤥",
-      "audio_review": 6.0,
-      "review_score": 8.0,
+      "audio_review": 10.0,
+      "review_score": 9.0,
       "fix_attempts": 0,
       "note": "",
-      "last_built": "2026-12-05 23:07"
+      "last_built": "2026-12-06 01:01",
+      "fix": null,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          11.795
+        ],
+        "timer": [
+          11.795,
+          25.752
+        ],
+        "reveal": [
+          25.752,
+          39.116
+        ],
+        "outro": [
+          39.116,
+          42.716
+        ],
+        "total": 42.716,
+        "cd_delay": 3.556,
+        "ans_t": 27.741,
+        "puzzle_voice": 8.673,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-030/CM-L2-030.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-030/CM-L2-030.jpg",
+      "duration_s": 42.7,
+      "audio_script": "Only 42 percent solve this.\nTruth-tellers always tell the truth, liars always lie. A says: \"We are both liars.\" What are A and B?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nA is a liar, B tells the truth! <break time='400ms'/> A truth-teller could never say it, so A lies. Then they are not both liars, so B tells the truth.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L3-009",
       "level": 3,
       "slot": "2026-12-18 · 19:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "🧾 + 🧾 + 🧾 = $1,500",
@@ -2383,10 +2499,43 @@
       "trap": "2120",
       "note": "",
       "answer_check_note": "Gemini batch said 1120; answer verified by Claude 5 Dec",
-      "audio_review": 6.0,
-      "review_score": 8.0,
+      "audio_review": 10.0,
+      "review_score": 9.0,
       "fix_attempts": 0,
-      "last_built": "2026-12-05 23:07"
+      "last_built": "2026-12-06 01:01",
+      "fix": null,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.675
+        ],
+        "puzzle": [
+          2.675,
+          13.702
+        ],
+        "timer": [
+          13.702,
+          32.659
+        ],
+        "reveal": [
+          32.659,
+          52.527
+        ],
+        "outro": [
+          52.527,
+          56.127
+        ],
+        "total": 56.127,
+        "cd_delay": 3.556,
+        "ans_t": 34.674,
+        "puzzle_voice": 10.527,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-009/CM-L3-009.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-009/CM-L3-009.jpg",
+      "duration_s": 56.1,
+      "audio_script": "Only 6 percent can crack this.\nAn order of three invoices totals one thousand five hundred dollars. One invoice plus shipping is 620. What does the full order cost with shipping?\nPause the video, and drop your answer in the comments.\nThe answer is...\none thousand six hundred twenty dollars! <break time='400ms'/> Each invoice equals five hundred dollars shipping equals one hundred twenty dollars charged once per order: one thousand five hundred plus 120 equals one thousand six hundred twenty dollars.\nGot it right? Follow for tomorrow's puzzle."
     },
     {
       "id": "CM-L1-005",
@@ -2410,12 +2559,26 @@
       "answer_check": "OK",
       "gemini_answer": "10",
       "answer_check_hash": "206fba4e973c",
-      "answer_checked_at": "2026-12-05 20:32"
+      "answer_checked_at": "2026-12-05 20:32",
+      "review_score": 6.0,
+      "fix": {
+        "kind": "video",
+        "score": 6.0,
+        "issues": [
+          "The puzzle is mathematically ambiguous and potentially misleading",
+          "The logic assumes a single banana equals 4, but the visual shows a bunch of bananas, which is a common trope that often leads to different answers",
+          "The puzzle lacks clear visual cues to distinguish between a single fruit and a group/bunch",
+          "The answer explanation is too brief to address the potential ambiguity"
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Review 6.0: The puzzle is mathematically ambiguous and potentially misleading; The logic assumes a single banana equals 4, but the visual shows a bunch of bananas, which is a common trope that -> auto-fix #1 queued",
+      "last_built": "2026-12-06 01:01"
     },
     {
       "id": "CM-L2-031",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "8 identical balls, one slightly heavier. Find it with just 2 weighings on a balance.",
       "answer": "Weigh 3 v 3. If level, weigh the other 2. If not, take the heavy 3 and weigh 1 v 1.",
       "reason": "Splitting 3-3-2 covers every case.",
@@ -2439,8 +2602,42 @@
       "review_score": 6.0,
       "fix_attempts": 0,
       "note": "",
-      "last_built": "2026-12-05 23:07",
-      "review_override": "Answer verified by Claude 5 Dec; Gemini's picture check wrongly calls it incorrect"
+      "last_built": "2026-12-06 01:01",
+      "review_override": "Answer verified by Claude 5 Dec; Gemini's picture check wrongly calls it incorrect",
+      "fix": null,
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.858
+        ],
+        "puzzle": [
+          2.858,
+          9.288
+        ],
+        "timer": [
+          9.288,
+          23.244
+        ],
+        "reveal": [
+          23.244,
+          37.836
+        ],
+        "outro": [
+          37.836,
+          41.436
+        ],
+        "total": 41.436,
+        "cd_delay": 3.556,
+        "ans_t": 25.233,
+        "puzzle_voice": 5.93,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-031/CM-L2-031.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-031/CM-L2-031.jpg",
+      "duration_s": 41.4,
+      "audio_script": "Only 46 percent solve this.\n8 identical balls, one slightly heavier. Find it with just 2 weighings on a balance.\nPause the video, and drop your answer in the comments.\nHere's the answer.\nWeigh 3 versus 3. If level, weigh the other 2. If not, take the heavy 3 and weigh 1 versus 1! <break time='400ms'/> Splitting 3-3-2 covers every case.\nGot it right? Follow for tomorrow's puzzle."
     },
     {
       "id": "CM-L2-001",
@@ -2507,7 +2704,7 @@
       "id": "CM-L1-006",
       "level": 1,
       "slot": "2026-12-25 · 09:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "📕 + 📕 = 40",
@@ -2526,13 +2723,50 @@
       "gemini_answer": "14",
       "answer_check_hash": "3aff1af5235e",
       "answer_checked_at": "2026-12-05 20:32",
-      "trap": "28"
+      "trap": "28",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.675
+        ],
+        "puzzle": [
+          2.675,
+          8.426
+        ],
+        "timer": [
+          8.426,
+          17.382
+        ],
+        "reveal": [
+          17.382,
+          27.219
+        ],
+        "outro": [
+          27.219,
+          30.819
+        ],
+        "total": 30.819,
+        "cd_delay": 3.556,
+        "ans_t": 19.371,
+        "puzzle_voice": 5.251,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-006/CM-L1-006.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-006/CM-L1-006.jpg",
+      "review_score": 9.0,
+      "duration_s": 30.8,
+      "audio_script": "Only 54 percent get this right.\nTwo books make forty. Two pencils make twelve. What is a book minus a pencil?\nPause the video, and drop your answer in the comments.\nAnd the answer...\n14! <break time='400ms'/> Book equals 20, pencil equals 6, so 20 minus 6 equals 14.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 01:01"
     },
     {
       "id": "CM-L2-004",
       "level": 2,
       "slot": "2026-12-22 · 19:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "In 12 hours, how many times do a clock's hour and minute hands overlap?",
       "answer": "11",
       "reason": "They overlap about every 65.5 minutes, not every hour, so there is no overlap between 11:00 and 1:00 except at 12:00.",
@@ -2550,17 +2784,50 @@
       ],
       "trap": "12",
       "answer_emoji": "🕚",
-      "audio_review": 6.0,
+      "audio_review": 10.0,
       "review_score": 10.0,
       "fix_attempts": 0,
       "note": "",
-      "last_built": "2026-12-05 23:07"
+      "last_built": "2026-12-06 01:01",
+      "fix": null,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.936
+        ],
+        "puzzle": [
+          2.936,
+          8.478
+        ],
+        "timer": [
+          8.478,
+          22.434
+        ],
+        "reveal": [
+          22.434,
+          37.627
+        ],
+        "outro": [
+          37.627,
+          41.227
+        ],
+        "total": 41.227,
+        "cd_delay": 3.556,
+        "ans_t": 24.423,
+        "puzzle_voice": 5.042,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-004/CM-L2-004.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-004/CM-L2-004.jpg",
+      "duration_s": 41.2,
+      "audio_script": "Only 34 percent solve this.\nIn 12 hours, how many times do a clock's hour and minute hands overlap?\nPause the video, and drop your answer in the comments.\nHere's the answer.\n11! <break time='400ms'/> They overlap about every 65.5 minutes, not every hour, so there is no overlap between eleven o'clock and one o'clock except at twelve o'clock.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L2-005",
       "level": 2,
       "slot": "2026-12-23 · 14:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "🍎 + 🍎 + 🍎 = 30",
@@ -2575,7 +2842,7 @@
       "source": "Original",
       "publish_date": "2026-12-23",
       "publish_time": "14:00",
-      "last_built": "2026-12-04 21:12",
+      "last_built": "2026-12-06 01:01",
       "answer_emoji": "🎯",
       "answer_check": "OK",
       "gemini_answer": "13",
@@ -2583,7 +2850,42 @@
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "14",
       "note": "",
-      "answer_check_note": "Gemini batch said 13; answer verified by Claude 5 Dec"
+      "answer_check_note": "Gemini batch said 13; answer verified by Claude 5 Dec",
+      "fix": null,
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.335
+        ],
+        "puzzle": [
+          2.335,
+          8.034
+        ],
+        "timer": [
+          8.034,
+          21.99
+        ],
+        "reveal": [
+          21.99,
+          36.138
+        ],
+        "outro": [
+          36.138,
+          39.738
+        ],
+        "total": 39.738,
+        "cd_delay": 3.556,
+        "ans_t": 24.005,
+        "puzzle_voice": 5.198,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-005/CM-L2-005.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-005/CM-L2-005.jpg",
+      "review_score": 9.0,
+      "duration_s": 39.7,
+      "audio_script": "Only 38 percent solve this.\nEach picture has a value. Count every piece carefully, then solve the last line.\nPause the video, and drop your answer in the comments.\nThe answer is...\n40! <break time='400ms'/> Apple equals 10, each banana equals 1. The last bunch has 3 bananas, and multiply first: 10 plus 3 times 10 equals 40.\nGot it right? Follow for tomorrow's puzzle."
     },
     {
       "id": "CM-L2-006",
@@ -2609,13 +2911,26 @@
       "answer_check": "OK",
       "gemini_answer": "32",
       "answer_check_hash": "34358a642d26",
-      "answer_checked_at": "2026-12-05 20:32"
+      "answer_checked_at": "2026-12-05 20:32",
+      "review_score": 6.0,
+      "fix": {
+        "kind": "video",
+        "score": 6.0,
+        "issues": [
+          "The puzzle is mathematically inconsistent: the third line implies a burger is 6 and fries are 4, but the second line implies a burger is 7 and pizza is 6, which contradicts the first line where pizza is 8.",
+          "The visual representation of the items is inconsistent (e.g., the number of fries or slices of pizza change between lines), which is a common 'trick' in these puzzles, but it is not explained or acknowledged in the solution.",
+          "The solution provided in the video ignores the visual differences in the items, making the logic flawed for viewers who notice the details."
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Review 6.0: The puzzle is mathematically inconsistent: the third line implies a burger is 6 and fries are 4, but the second line implies a burger is 7 and pizza is 6, which contradicts the fir -> auto-fix #1 queued",
+      "last_built": "2026-12-06 01:01"
     },
     {
       "id": "CM-L2-007",
       "level": 2,
       "slot": "2026-12-24 · 14:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "📕x3 + 📕x3 = 30",
@@ -2634,13 +2949,50 @@
       "gemini_answer": "8",
       "answer_check_hash": "9b3cf08d57cd",
       "answer_checked_at": "2026-12-05 20:32",
-      "trap": "12"
+      "trap": "12",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.858
+        ],
+        "puzzle": [
+          2.858,
+          8.974
+        ],
+        "timer": [
+          8.974,
+          22.93
+        ],
+        "reveal": [
+          22.93,
+          35.25
+        ],
+        "outro": [
+          35.25,
+          38.85
+        ],
+        "total": 38.85,
+        "cd_delay": 3.556,
+        "ans_t": 24.919,
+        "puzzle_voice": 5.616,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-007/CM-L2-007.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-007/CM-L2-007.jpg",
+      "review_score": 8.0,
+      "duration_s": 38.8,
+      "audio_script": "Only 46 percent solve this.\nStacks of books and pairs of pencils. Count carefully. What does the last line make?\nPause the video, and drop your answer in the comments.\nHere's the answer.\n8! <break time='400ms'/> Each book equals 5, each pencil equals 2. The last stack has only 2 books: 10 minus 2 equals 8.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 01:01"
     },
     {
       "id": "CM-L2-008",
       "level": 2,
       "slot": "2026-12-24 · 19:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "🧁 × 🧁 = 36",
@@ -2660,7 +3012,44 @@
       "answer_check": "OK",
       "gemini_answer": "14",
       "answer_check_hash": "08e3caaf08fe",
-      "answer_checked_at": "2026-12-05 20:32"
+      "answer_checked_at": "2026-12-05 20:32",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          8.922
+        ],
+        "timer": [
+          8.922,
+          22.878
+        ],
+        "reveal": [
+          22.878,
+          38.881
+        ],
+        "outro": [
+          38.881,
+          42.481
+        ],
+        "total": 42.481,
+        "cd_delay": 3.556,
+        "ans_t": 24.893,
+        "puzzle_voice": 5.799,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-008/CM-L2-008.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-008/CM-L2-008.jpg",
+      "review_score": 9.0,
+      "duration_s": 42.5,
+      "audio_script": "Only 31 percent solve this.\nA cupcake, a cookie and a donut. Find each value, then solve the last line.\nPause the video, and drop your answer in the comments.\nThe answer is...\n14! <break time='400ms'/> Cupcake equals 6, cookie equals 4, donut equals 2. Multiply first: 6 plus 4 times 2 equals 14. Most people say 20.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 01:01"
     },
     {
       "id": "CM-L2-009",
@@ -2687,8 +3076,20 @@
       "answer_check_hash": "9645433b0a00",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "45",
-      "note": "",
-      "answer_check_note": "Gemini batch said 24; answer verified by Claude 5 Dec"
+      "note": "Review 6.0: The puzzle is mathematically ambiguous because the number of stars in the final line is visually different from the previous lines, which is a common 'trick' that can be perceived  -> auto-fix #1 queued",
+      "answer_check_note": "Gemini batch said 24; answer verified by Claude 5 Dec",
+      "review_score": 6.0,
+      "fix": {
+        "kind": "video",
+        "score": 6.0,
+        "issues": [
+          "The puzzle is mathematically ambiguous because the number of stars in the final line is visually different from the previous lines, which is a common 'trick' that can be perceived as misleading.",
+          "The logic relies on counting individual icons, but the visual representation of the stars in the final equation is inconsistent with the first equation, potentially confusing viewers.",
+          "The puzzle relies on a subjective interpretation of visual elements rather than pure logic."
+        ]
+      },
+      "fix_attempts": 1,
+      "last_built": "2026-12-06 01:01"
     },
     {
       "id": "CM-L2-010",
