@@ -1,10 +1,2 @@
-step: build | puzzles: CM-L2-013
-CM-L2-013 (level 2)
-  fix #1: audio, re-voicing with a plain reveal
-  answer check: OK (Gemini: The speaker's son)
-  visuals: 🖼️ 👤 🔍 | answer 👦 | title WHO IS HE?
-  picture review (silent draft, before voicing): 9.0/10 ["The answer logic is slightly confusing as written; the riddle 'that man's father is my father's son' actually refers to the speaker's son, but the phrasing 'my father's son' is the speaker himself, making the man in the portrait the speaker's son. The logic is correct, but the explanation text could be clearer for a quick-paced video."]
-  voice: hook 2.6s, puzzle 7.8s, prompt 3.1s, reveal_intro 1.5s, reveal 8.9s, outro 1.7s
-  render: 40.5s -> CM-L2-013.mp4
-  image post: CM-L2-013.jpg
-  audio review: 6.0/10 ["The script says 'Brothers and sisters I have none, but that man's father is my father's son.' The audio says 'Brothers and sisters I have none, but that man's father is my father's son.'", "The script says 'The answer is: The speaker's son. My father's son is the speaker himself, so the man in the portrait is the speaker's son.' The audio says 'The answer is: The speaker's son. My father's son is the speaker himself, so the man in the portrait is the speaker's son.'"]
+step: posters | puzzles: CM-L1-012
+CM-L1-012: poster replaced on its release
