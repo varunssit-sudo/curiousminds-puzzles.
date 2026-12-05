@@ -1,10 +1,11 @@
 """Daily build: every puzzle with status "Ready to build" becomes a finished, uploaded Short.
 
 Steps per puzzle:
-  1. Answer check  - Gemini solves it independently; a mismatch stops that puzzle (status Failed).
-  2. Voice         - script template: shared lines reused, only puzzle + answer are new.
-  3. Render        - 1080x1920 Short from the asset templates.
-  4. Review        - Gemini scores key frames + script; below min_score stops the upload.
+  1. Answer check  - Gemini solves it independently (normally done earlier by validate_answers.py).
+  2. Picture check - a SILENT draft is rendered and Gemini reviews its key frames + script BEFORE any voice
+                     is bought; below min_score -> auto-fix and requeue, no ElevenLabs credits spent.
+  3. Voice         - only then: per-puzzle lines voiced with ElevenLabs; shared lines from the voice library.
+  4. Render + audio review - final render timed to the real voice; Gemini listens; below min_score -> auto-fix.
   5. Upload        - YouTube, scheduled for the puzzle's publish date at the posting time
                      (private if --test), added to its level playlist.
   6. Release       - the MP4 is attached to a GitHub release so Make.com can post it to
@@ -146,6 +147,26 @@ def release(p, *paths, tag=None):
     return [f"https://github.com/{repo}/releases/download/{tag}/{x.name}" for x in paths]
 
 
+def draft_line(key, text, shared):
+    """A voice line for the silent draft: a saved shared recording if one exists (free), otherwise
+    silence as long as the line will roughly take to say. Never calls a voice service."""
+    import hashlib
+    from voice import _provider
+    from common import VOICE_CACHE
+    provider, voice = _provider()
+    if shared:
+        cached = VOICE_CACHE / (hashlib.sha1(f"{provider}|{voice}|-3%|{text}".encode()).hexdigest()[:16] + ".mp3")
+        if cached.exists() and cached.stat().st_size > 2000:
+            return cached, duration(cached)
+    plain = re.sub(r"<[^>]+>", " ", text)
+    secs = max(1.0, len(plain) / 14.5 + 0.3 * plain.count(". ") + 0.4 * len(re.findall(r"<break", text)))
+    path = OUT / "voice" / f"draft_{key}_{abs(hash(text)) % 10**8}.wav"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t",
+                    f"{secs:.2f}", str(path)], check=True)
+    return path, duration(path)
+
+
 def apply_fix(p, log):
     """Before rebuilding a puzzle that failed a review, change what caused it."""
     fix = p.get("fix") or {}
@@ -189,12 +210,7 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
             return {"status": status, "note": f"Answer check {result.lower()}; Gemini said: {p.get('gemini_answer', '')[:150]}"}
 
     lines = script_for(p, n)
-    voices = {}
-    for k, (text, shared) in lines.items():
-        path = synth(text, shared=shared)
-        voices[k] = (path, duration(path))
-    log("  voice: " + ", ".join(f"{k} {v[1]:.1f}s" for k, v in voices.items()))
-
+    script = "\n".join(t for t, _ in lines.values())
     OUT.mkdir(exist_ok=True)
     mp4 = OUT / f"{p['id']}.mp4"
     from visuals import visual_plan
@@ -202,16 +218,30 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
     plan["hook_text"] = hook_for(p)[1]
     emojis = plan["emojis"]
     log(f"  visuals: {' '.join(emojis)} | answer {plan['answer_emoji']} | title {plan['title']}")
+
+    # 1. PICTURE FIRST: a silent draft (shared lines from the saved voice library, puzzle lines as timed
+    #    silence) is rendered and reviewed by Gemini before any ElevenLabs credits are spent.
+    draft_voices = {}
+    for k, (text, shared) in lines.items():
+        draft_voices[k] = draft_line(k, text, shared)
+    _, frames = render(p, level_cfg, p["level"], draft_voices, OUT / f"{p['id']}_draft.mp4", plan=plan)
+    score, issues = gemini.review(frames, script, level_cfg["name"])
+    log(f"  picture review (silent draft, before voicing): {score}/10 {issues}")
+    if score < cfg["review"]["min_score"]:
+        return review_failed(p, "video", score, issues, cfg, {"review_score": score})
+
+    # 2. VOICE: only now are the per-puzzle lines voiced with ElevenLabs (shared lines come from the library)
+    voices = {}
+    for k, (text, shared) in lines.items():
+        path = synth(text, shared=shared)
+        voices[k] = (path, duration(path))
+    log("  voice: " + ", ".join(f"{k} {v[1]:.1f}s" for k, v in voices.items()))
+
+    # 3. FINAL render timed to the real voice, then the audio review
     total, frames = render(p, level_cfg, p["level"], voices, mp4, plan=plan)
     log(f"  render: {total:.1f}s -> {mp4.name}")
     jpg = render_post(p, level_cfg, p["level"], OUT / f"{p['id']}.jpg", emojis=emojis)
     log(f"  image post: {jpg.name}")
-
-    script = "\n".join(t for t, _ in lines.values())
-    score, issues = gemini.review(frames, script, level_cfg["name"])
-    log(f"  review: {score}/10 {issues}")
-    if score < cfg["review"]["min_score"]:
-        return review_failed(p, "video", score, issues, cfg, {"video": str(mp4), "review_score": score})
     a_score, a_issues = gemini.review_audio(mp4, script)
     log(f"  audio review: {a_score}/10 {a_issues}")
     if a_score < cfg["review"]["min_score"]:
