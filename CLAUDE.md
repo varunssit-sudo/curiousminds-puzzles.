@@ -26,6 +26,7 @@ Claude, not just Gemini, decides what goes in the bank. Every puzzle in **Needs 
 4. **Fits a Short:** readable on a phone and solvable in the countdown (L1 5 s, L2 10 s, L3 15 s); short wording, few numbers.
 5. **Not a repeat** of a puzzle already in the bank or posted, even reworded.
 6. **Appropriate:** no ages, no real people, US dollars only, nothing that could offend.
+7. **Pictures never give the answer away:** the puzzle's pictures (`visual_emojis`) must set up the riddle, not show the answer or a synonym of it (no 🎹 for "a piano", 👣 for "footsteps", 🕰️ for "a clock"). `visuals.no_spoilers` drops obvious matches automatically, but only by word; check by eye and set `visual_emojis` yourself when needed.
 Keep → set status to Ready to build (fix wording first if needed; a changed puzzle is answer-checked again). Remove → delete it from `puzzles` and log it in the bank's `removed_in_review` list with a one-line reason. Then reschedule the waiting puzzles so no slot is empty (days 1-21: 09:00 L1, 14:00 L2, 19:00 L3).
 `claude-review.yml` (GitHub Actions, Claude Opus on Varun's Claude plan via the `CLAUDE_CODE_OAUTH_TOKEN` secret) does this review at 03:13 Dubai, right after every build, or on demand (Actions tab, option to review the whole waiting bank); it commits the result with a summary in the run page. With nothing waiting, Claude is not started at all.
 

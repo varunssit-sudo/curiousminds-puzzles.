@@ -145,7 +145,8 @@ class Puzzle:
             self.art = self.art.resize((int(self.art.width * min(1, 820 / self.art.height, 980 / self.art.width)),
                                         int(self.art.height * min(1, 820 / self.art.height, 980 / self.art.width))))
         else:
-            ems = [e for e in (p.get("visual_emojis") or []) if e][:3]
+            from visuals import no_spoilers
+            ems = no_spoilers([e for e in (p.get("visual_emojis") or []) if e], p)[:3]
             imgs = [x for x in (emoji_png(e, 170) for e in ems) if x is not None]
             if imgs:
                 self.art = Image.new("RGBA", (len(imgs) * 210, 190), (0, 0, 0, 0))

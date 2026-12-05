@@ -60,6 +60,24 @@ def emoji_png(ch, size):
     return Image.open(png).convert("RGBA")
 
 
+def no_spoilers(emojis, p):
+    """Drop any puzzle picture that shows the answer: the answer emoji itself, or an emoji whose
+    Unicode name shares a word with the answer (e.g. the bottle emoji for "A bottle")."""
+    import unicodedata
+    answer = re.sub(r"[^a-z ]", " ", str(p.get("answer", "")).lower())
+    words = {w[:-1] if w.endswith("s") else w for w in answer.split() if len(w) > 3}
+    out = []
+    for e in emojis or []:
+        if e == p.get("answer_emoji"):
+            continue
+        name = " ".join(unicodedata.name(c, "").lower() for c in e if unicodedata.name(c, ""))
+        names = {w[:-1] if w.endswith("s") else w for w in re.findall(r"[a-z]+", name)}
+        if words & names:
+            continue
+        out.append(e)
+    return out
+
+
 def pick_emojis(p, use_gemini=True):
     """1-3 emoji that picture the puzzle. Bank override: "visual_emojis": ["📓", "🖊️"]."""
     if p.get("visual_emojis"):
@@ -132,7 +150,8 @@ def strip_sequence(text):
 def visual_plan(p, use_gemini=True):
     """emojis for the puzzle, one emoji for the answer, and a 2-4 word title for the hook.
     Bank overrides: visual_emojis, answer_emoji, title."""
-    plan = {"emojis": pick_emojis(p, use_gemini), "answer_emoji": p.get("answer_emoji"), "title": p.get("title")}
+    plan = {"emojis": no_spoilers(pick_emojis(p, use_gemini), p) or ["🤔", "❓"],
+            "answer_emoji": p.get("answer_emoji"), "title": p.get("title")}
     if use_gemini and not (plan["answer_emoji"] and plan["title"]):
         try:
             import gemini

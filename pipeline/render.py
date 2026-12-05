@@ -570,7 +570,7 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
     frames_for_review = {}
     review_times = {"hook": (span["hook"][0] + span["hook"][1]) / 2, "puzzle": span["puzzle"][1] - 0.2,
                     "timer": (span["timer"][0] + span["timer"][1]) / 2, "reveal": span["reveal"][1] - 0.3,
-                    "outro": span["outro"][1] - 0.3}
+                    "outro": span["outro"][1] - LOOP - 0.3}
 
     OUT.mkdir(exist_ok=True)
     silent = OUT / f"{puzzle['id']}_video.mp4"
@@ -584,6 +584,7 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
         oy = 120 - 100 * (tt / total)
         frame = bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).copy()
         frame.alpha_composite(jig.overlay(tt, int(ox), int(oy)))
+        base = frame.copy() if tt > total - LOOP - 0.05 else None   # clean background, for the loop's dip
         if tt < span["puzzle"][0] + 0.4:                       # rays only behind the title hook
             rays(frame, W / 2, 900, tt * 0.6, accent, 0.45 * (1 - ease_out((tt - span["puzzle"][0]) / 0.4)))
         draw_dust(frame, dust, tt)
@@ -764,9 +765,12 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
             paste(frame, handle, W / 2 + 90, 1745, ease_out((o - 0.6) / 0.3))
         if first_frame is None:
             first_frame = frame.copy()                          # the opening frame, for the seamless loop
-        elif tt > total - LOOP:                                 # blend back into the opening frame
-            w_ = ease_out((tt - (total - LOOP)) / LOOP)
-            frame = Image.blend(frame, first_frame, min(1.0, w_ * 1.02))
+        elif tt > total - LOOP and base is not None:           # loop: outro fades to the clean background,
+            w_ = (tt - (total - LOOP)) / LOOP                   # then the opening frame fades in (no overlap)
+            if w_ < 0.5:
+                frame = Image.blend(frame, base, ease_out(w_ * 2))
+            else:
+                frame = Image.blend(base, first_frame, min(1.0, ease_out((w_ - 0.5) * 2) * 1.02))
 
         rgb = frame.convert("RGB")
         for name, rt in review_times.items():

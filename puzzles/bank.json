@@ -178,7 +178,7 @@
     {
       "id": "CM-L1-014",
       "level": 1,
-      "status": "Rendered",
+      "status": "Ready to build",
       "puzzle": "The more you take, the more you leave behind. What are they?",
       "answer": "Footsteps",
       "reason": "Every step you take leaves one behind.",
@@ -188,12 +188,17 @@
       "publish_date": "2026-12-07",
       "slot": "Day 3 · 09:00",
       "publish_time": "09:00",
-      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.jpg",
       "review_score": 10.0,
       "duration_s": 27.9,
       "audio_script": "Only 62 percent get this right.\nThe more you take, the more you leave behind. What are they?\nPause the video, and drop your answer in the comments.\nThe answer is...\nFootsteps! <break time='400ms'/> Every step you take leaves one behind.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-04 23:54"
+      "last_built": "2026-12-04 23:54",
+      "visual_emojis": [
+        "🔍",
+        "🤔"
+      ],
+      "note": "Rebuild 5 Dec: the old pictures showed the answer",
+      "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.mp4",
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.jpg"
     },
     {
       "id": "CM-L2-014",
@@ -401,7 +406,7 @@
     {
       "id": "CM-L1-017",
       "level": 1,
-      "status": "Rendered",
+      "status": "Ready to build",
       "puzzle": "What has hands but can't clap?",
       "answer": "A clock",
       "reason": "Hour and minute hands.",
@@ -411,12 +416,17 @@
       "publish_date": "2026-12-10",
       "slot": "Day 6 · 09:00",
       "publish_time": "09:00",
-      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.jpg",
       "review_score": 10.0,
       "duration_s": 24.7,
       "audio_script": "Only 54 percent get this right.\nWhat has hands but can't clap?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA clock! <break time='400ms'/> Hour and minute hands.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 00:47"
+      "last_built": "2026-12-05 00:47",
+      "visual_emojis": [
+        "👐",
+        "🤔"
+      ],
+      "note": "Rebuild 5 Dec: the old pictures showed the answer",
+      "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.mp4",
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.jpg"
     },
     {
       "id": "CM-L2-017",
@@ -499,7 +509,7 @@
     {
       "id": "CM-L1-018",
       "level": 1,
-      "status": "Rendered",
+      "status": "Ready to build",
       "puzzle": "What can travel around the world while staying in a corner?",
       "answer": "A stamp",
       "reason": "It sits in the corner of an envelope.",
@@ -509,12 +519,17 @@
       "publish_date": "2026-12-11",
       "slot": "Day 7 · 09:00",
       "publish_time": "09:00",
-      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.jpg",
       "review_score": 10.0,
       "duration_s": 27.4,
       "audio_script": "Only 58 percent get this right.\nWhat can travel around the world while staying in a corner?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA stamp! <break time='400ms'/> It sits in the corner of an envelope.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 00:53"
+      "last_built": "2026-12-05 00:53",
+      "visual_emojis": [
+        "🌍",
+        "📐"
+      ],
+      "note": "Rebuild 5 Dec: the old pictures showed the answer",
+      "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.mp4",
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.jpg"
     },
     {
       "id": "CM-L2-018",
@@ -560,10 +575,10 @@
     {
       "id": "CM-L1-019",
       "level": 1,
-      "status": "Rendered",
+      "status": "Ready to build",
       "puzzle": "What has a neck but no head?",
-      "answer": "A bottle",
-      "reason": "The narrow top is its neck.",
+      "answer": "A bottle (or a shirt, or a guitar)",
+      "reason": "A bottle has a neck and no head. Shirts and guitars have necks too!",
       "type": "Riddle",
       "title_hint": "Neck, no head",
       "source": "Classic (tracker #8)",
@@ -575,7 +590,7 @@
       "answer_check_hash": "c5d08b964abc",
       "answer_checked_at": "2026-12-05 12:40",
       "fix": null,
-      "note": "",
+      "note": "Rebuild 5 Dec: the old pictures showed the answer",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
@@ -604,12 +619,17 @@
         "puzzle_voice": 1.985,
         "template": 2
       },
-      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.jpg",
       "review_score": 8.0,
       "duration_s": 24.6,
       "audio_script": "Only 62 percent get this right.\nWhat has a neck but no head?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA bottle! <break time='400ms'/> The narrow top is its neck.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 12:26"
+      "last_built": "2026-12-05 12:26",
+      "visual_emojis": [
+        "🧣",
+        "🤔"
+      ],
+      "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.mp4",
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.jpg",
+      "trap": "A giraffe"
     },
     {
       "id": "CM-L2-019",
