@@ -178,7 +178,7 @@
     {
       "id": "CM-L1-014",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "The more you take, the more you leave behind. What are they?",
       "answer": "Footsteps",
       "reason": "Every step you take leaves one behind.",
@@ -189,16 +189,51 @@
       "slot": "Day 3 · 09:00",
       "publish_time": "09:00",
       "review_score": 10.0,
-      "duration_s": 27.9,
+      "duration_s": 26.9,
       "audio_script": "Only 62 percent get this right.\nThe more you take, the more you leave behind. What are they?\nPause the video, and drop your answer in the comments.\nThe answer is...\nFootsteps! <break time='400ms'/> Every step you take leaves one behind.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-04 23:54",
+      "last_built": "2026-12-05 12:53",
       "visual_emojis": [
         "🔍",
         "🤔"
       ],
-      "note": "Rebuild 5 Dec: the old pictures showed the answer",
+      "note": "",
       "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.mp4",
-      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.jpg"
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.jpg",
+      "answer_check": "OK",
+      "gemini_answer": "Footsteps",
+      "answer_check_hash": "9c1ad8610ef8",
+      "answer_checked_at": "2026-12-05 12:53",
+      "fix": null,
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.119
+        ],
+        "puzzle": [
+          3.119,
+          7.224
+        ],
+        "timer": [
+          7.224,
+          16.18
+        ],
+        "reveal": [
+          16.18,
+          23.301
+        ],
+        "outro": [
+          23.301,
+          26.901
+        ],
+        "total": 26.901,
+        "cd_delay": 3.556,
+        "ans_t": 18.195,
+        "puzzle_voice": 3.605,
+        "template": 2
+      },
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.jpg"
     },
     {
       "id": "CM-L2-014",
@@ -406,7 +441,7 @@
     {
       "id": "CM-L1-017",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What has hands but can't clap?",
       "answer": "A clock",
       "reason": "Hour and minute hands.",
@@ -417,16 +452,51 @@
       "slot": "Day 6 · 09:00",
       "publish_time": "09:00",
       "review_score": 10.0,
-      "duration_s": 24.7,
+      "duration_s": 24.2,
       "audio_script": "Only 54 percent get this right.\nWhat has hands but can't clap?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA clock! <break time='400ms'/> Hour and minute hands.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 00:47",
+      "last_built": "2026-12-05 12:53",
       "visual_emojis": [
         "👐",
         "🤔"
       ],
-      "note": "Rebuild 5 Dec: the old pictures showed the answer",
+      "note": "",
       "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.mp4",
-      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.jpg"
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.jpg",
+      "answer_check": "OK",
+      "gemini_answer": "A clock",
+      "answer_check_hash": "8a2439dc8414",
+      "answer_checked_at": "2026-12-05 12:57",
+      "fix": null,
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.675
+        ],
+        "puzzle": [
+          2.675,
+          5.291
+        ],
+        "timer": [
+          5.291,
+          14.247
+        ],
+        "reveal": [
+          14.247,
+          20.637
+        ],
+        "outro": [
+          20.637,
+          24.237
+        ],
+        "total": 24.237,
+        "cd_delay": 3.556,
+        "ans_t": 16.262,
+        "puzzle_voice": 2.116,
+        "template": 2
+      },
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.jpg"
     },
     {
       "id": "CM-L2-017",
@@ -509,7 +579,7 @@
     {
       "id": "CM-L1-018",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What can travel around the world while staying in a corner?",
       "answer": "A stamp",
       "reason": "It sits in the corner of an envelope.",
@@ -520,16 +590,51 @@
       "slot": "Day 7 · 09:00",
       "publish_time": "09:00",
       "review_score": 10.0,
-      "duration_s": 27.4,
+      "duration_s": 26.5,
       "audio_script": "Only 58 percent get this right.\nWhat can travel around the world while staying in a corner?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA stamp! <break time='400ms'/> It sits in the corner of an envelope.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 00:53",
+      "last_built": "2026-12-05 12:53",
       "visual_emojis": [
         "🌍",
         "📐"
       ],
-      "note": "Rebuild 5 Dec: the old pictures showed the answer",
+      "note": "",
       "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.mp4",
-      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.jpg"
+      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.jpg",
+      "answer_check": "OK",
+      "gemini_answer": "A stamp",
+      "answer_check_hash": "1aa82eb6a527",
+      "answer_checked_at": "2026-12-05 13:00",
+      "fix": null,
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.041
+        ],
+        "puzzle": [
+          3.041,
+          6.728
+        ],
+        "timer": [
+          6.728,
+          15.684
+        ],
+        "reveal": [
+          15.684,
+          22.909
+        ],
+        "outro": [
+          22.909,
+          26.509
+        ],
+        "total": 26.509,
+        "cd_delay": 3.556,
+        "ans_t": 17.699,
+        "puzzle_voice": 3.187,
+        "template": 2
+      },
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-018/CM-L1-018.jpg"
     },
     {
       "id": "CM-L2-018",
@@ -575,7 +680,7 @@
     {
       "id": "CM-L1-019",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What has a neck but no head?",
       "answer": "A bottle (or a shirt, or a guitar)",
       "reason": "A bottle has a neck and no head. Shirts and guitars have necks too!",
@@ -587,10 +692,10 @@
       "publish_time": "09:00",
       "answer_check": "OK",
       "gemini_answer": "A bottle",
-      "answer_check_hash": "c5d08b964abc",
-      "answer_checked_at": "2026-12-05 12:40",
+      "answer_check_hash": "8b47ce16eced",
+      "answer_checked_at": "2026-12-05 13:04",
       "fix": null,
-      "note": "Rebuild 5 Dec: the old pictures showed the answer",
+      "note": "",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
@@ -599,37 +704,39 @@
         ],
         "puzzle": [
           3.119,
-          5.604
+          5.421
         ],
         "timer": [
-          5.604,
-          14.561
+          5.421,
+          14.378
         ],
         "reveal": [
-          14.561,
-          20.95
+          14.378,
+          25.077
         ],
         "outro": [
-          20.95,
-          24.55
+          25.077,
+          28.677
         ],
-        "total": 24.55,
+        "total": 28.677,
         "cd_delay": 3.556,
-        "ans_t": 16.576,
-        "puzzle_voice": 1.985,
+        "ans_t": 16.393,
+        "puzzle_voice": 1.802,
         "template": 2
       },
-      "review_score": 8.0,
-      "duration_s": 24.6,
-      "audio_script": "Only 62 percent get this right.\nWhat has a neck but no head?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA bottle! <break time='400ms'/> The narrow top is its neck.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 12:26",
+      "review_score": 9.0,
+      "duration_s": 28.7,
+      "audio_script": "Only 62 percent get this right.\nWhat has a neck but no head?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA bottle (or a shirt, or a guitar)! <break time='400ms'/> A bottle has a neck and no head. Shirts and guitars have necks too!\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-05 12:53",
       "visual_emojis": [
         "🧣",
         "🤔"
       ],
       "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.mp4",
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.jpg",
-      "trap": "A giraffe"
+      "trap": "A giraffe",
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.jpg"
     },
     {
       "id": "CM-L2-019",
