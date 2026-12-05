@@ -1328,7 +1328,7 @@
     {
       "id": "CM-L2-022",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "How many months have 28 days?",
       "answer": "All 12",
       "reason": "Every month has at least 28 days.",
@@ -1344,7 +1344,7 @@
       "answer_check_hash": "e6b845e81579",
       "answer_checked_at": "2026-12-05 15:11",
       "fix": null,
-      "note": "Re-render: plain calendar picture instead of the dated 📅",
+      "note": "",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
@@ -1353,30 +1353,30 @@
         ],
         "puzzle": [
           2.623,
-          4.977
+          5.056
         ],
         "timer": [
-          4.977,
-          18.934
+          5.056,
+          19.012
         ],
         "reveal": [
-          18.934,
-          26.316
+          19.012,
+          26.577
         ],
         "outro": [
-          26.316,
-          29.916
+          26.577,
+          30.177
         ],
-        "total": 29.916,
+        "total": 30.177,
         "cd_delay": 3.556,
-        "ans_t": 20.923,
-        "puzzle_voice": 1.855,
+        "ans_t": 21.001,
+        "puzzle_voice": 1.933,
         "template": 2
       },
-      "review_score": 9.0,
-      "duration_s": 29.9,
+      "review_score": 10.0,
+      "duration_s": 30.2,
       "audio_script": "Only 31 percent solve this.\nHow many months have 28 days?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nAll 12! <break time='400ms'/> Every month has at least 28 days.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 20:40",
+      "last_built": "2026-12-06 00:50",
       "title": "THE MONTH TRAP",
       "old_video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.mp4",
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.jpg",
@@ -2052,7 +2052,7 @@
     {
       "id": "CM-L2-028",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A snail climbs 3 m up a 10 m well each day and slips 2 m each night. How many days to get out?",
       "answer": "8 days",
       "reason": "After 7 days it is at 7 m; on day 8 it climbs 3 m and is out.",
@@ -2074,7 +2074,7 @@
       ],
       "answer_emoji": "🗓️",
       "fix": null,
-      "note": "Re-render: plain calendar picture instead of the dated 📅",
+      "note": "",
       "audio_review": 10.0,
       "timeline": {
         "hook": [
@@ -2083,33 +2083,33 @@
         ],
         "puzzle": [
           2.936,
-          11.194
+          10.437
         ],
         "timer": [
-          11.194,
-          25.151
+          10.437,
+          24.393
         ],
         "reveal": [
-          25.151,
-          35.877
+          24.393,
+          34.414
         ],
         "outro": [
-          35.877,
-          39.477
+          34.414,
+          38.014
         ],
-        "total": 39.477,
+        "total": 38.014,
         "cd_delay": 3.556,
-        "ans_t": 27.14,
-        "puzzle_voice": 7.758,
+        "ans_t": 26.382,
+        "puzzle_voice": 7.001,
         "template": 2
       },
       "loop_polished": true,
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-028/CM-L2-028.mp4",
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-028/CM-L2-028.jpg",
-      "review_score": 8.0,
-      "duration_s": 39.5,
+      "review_score": 10.0,
+      "duration_s": 38.0,
       "audio_script": "Only 34 percent solve this.\nA snail climbs 3 metres up a 10 metres well each day and slips 2 metres each night. How many days to get out?\nPause the video, and drop your answer in the comments.\nHere's the answer.\n8 days! <break time='400ms'/> After 7 days it is at 7 metres; on day 8 it climbs 3 metres and is out.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 21:02"
+      "last_built": "2026-12-06 00:50"
     },
     {
       "id": "CM-L3-007",

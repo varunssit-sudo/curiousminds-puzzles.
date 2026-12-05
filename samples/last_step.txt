@@ -1,72 +1,19 @@
-step: build | puzzles: CM-L2-023, CM-L3-007, CM-L3-008, CM-L3-009, CM-L1-002, CM-L2-030, CM-L2-031, CM-L1-003, CM-L2-001, CM-L2-004
-CM-L2-023 (level 2)
-  answer check: OK, checked 2026-12-05 15:27 (Gemini: 7.5°)
-  visuals: 🕒 | answer 📐 | title Ticking Angle Mystery
-  picture review (silent draft, before voicing): 6.0/10 ['The answer is mathematically incorrect; at 3:15, the angle is 7.5 degrees, but the explanation is confusingly phrased and the visual representation of the clock is missing.', "The timer frame shows a large '7' which is misleading as it does not represent the answer (7.5 degrees) and lacks units.", 'The puzzle relies on a visual concept (clock hands) but fails to provide a visual aid, making it difficult for viewers to visualize the geometry.']
-CM-L3-007 (level 3)
-  answer check: OK, checked 2026-12-05 20:32 (Gemini: 60.5)
-  visuals: 💵 📈 | answer 🎯 | title TWO YEARS OF GROWTH
-  picture review (silent draft, before voicing): 9.0/10 ['The puzzle relies on an implicit assumption that the growth icon represents a 1.1 multiplier, which may be confusing without explicit instruction.', 'The visual representation of the final equation is slightly ambiguous regarding whether it implies multiplication or a sequence of operations.']
-  voice: hook 2.2s, puzzle 7.4s, prompt 3.1s, reveal_intro 1.5s, reveal 17.8s, outro 2.4s
-  render: 53.7s -> CM-L3-007.mp4
-  image post: CM-L3-007.jpg
-  audio review: 6.0/10 ["'a 110' instead of '110'"]
-CM-L3-008 (level 3)
-  answer check: OK, checked 2026-12-05 20:32 (Gemini: 202.5)
-  visuals: 🏭 📉 | answer 🎯 | title OUTPUT DROP
-  picture review (silent draft, before voicing): 7.0/10 ["The puzzle logic is ambiguous; the 'drop' value is not explicitly defined, forcing the viewer to reverse-engineer the math.", "The visual representation of the 'drop' icon is inconsistent with the mathematical operation (multiplication by 0.9).", 'The explanation in the reveal is slightly rushed and could be clearer for a general audience.']
-CM-L3-009 (level 3)
-  answer check: OK, checked 2026-12-05 20:32 (Gemini: 1120)
-  visuals: 🧾 🚚 | answer 🎯 | title THE SHIPPING CHARGE
-  picture review (silent draft, before voicing): 8.0/10 ['The puzzle is ambiguous because the second equation (invoice + shipping = 620) does not explicitly state that the shipping is a flat fee per order rather than per item.', 'The visual representation of the final equation (three invoices + truck) could be interpreted as three invoices plus three shipping charges by a viewer, leading to a different result.', 'The logic relies on an assumption not fully defined in the visual puzzle text.']
-  voice: hook 2.3s, puzzle 9.8s, prompt 3.1s, reveal_intro 1.5s, reveal 16.1s, outro 2.4s
-  render: 54.6s -> CM-L3-009.mp4
-  image post: CM-L3-009.jpg
-  audio review: 6.0/10 ["The speaker says 'totals way 500 dollars' instead of 'totals 1,500 dollars'."]
-CM-L1-002 (level 1)
-  answer check: OK, checked 2026-12-05 20:32 (Gemini: 45)
-  visuals: 🔢 🔍 | answer 🚫 | title SPOT THE ODDITY
+step: build | puzzles: CM-L2-022, CM-L2-028
+CM-L2-022 (level 2)
+  answer check: OK, checked 2026-12-05 15:11 (Gemini: 12)
+  visuals: ❓ | answer 🗓️ | title THE MONTH TRAP
   picture review (silent draft, before voicing): 10.0/10 []
-  voice: hook 2.7s, puzzle 6.5s, prompt 3.1s, reveal_intro 1.5s, reveal 8.4s, outro 2.4s
-  render: 33.9s -> CM-L1-002.mp4
-  image post: CM-L1-002.jpg
+  voice: hook 2.3s, puzzle 1.9s, prompt 3.1s, reveal_intro 1.5s, reveal 4.7s, outro 2.4s
+  render: 30.2s -> CM-L2-022.mp4
+  image post: CM-L2-022.jpg
   audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-002/CM-L1-002.mp4
-CM-L2-030 (level 2)
-  answer check: OK, checked 2026-12-05 20:32 (Gemini: A is a knave, B is a knight)
-  visuals: 🛡️ 🎭 | answer 🤥 | title None
-  picture review (silent draft, before voicing): 8.0/10 ['The puzzle is logically incomplete as it does not specify that there are only two people (A and B), which is required to definitively solve it.', 'The explanation is slightly rushed and could be clearer for a general audience.']
-  voice: hook 2.3s, puzzle 8.3s, prompt 3.1s, reveal_intro 1.5s, reveal 8.3s, outro 1.7s
-  render: 40.1s -> CM-L2-030.mp4
-  image post: CM-L2-030.jpg
-  audio review: 6.0/10 ["The script says 'knaves' but the audio says 'naves'"]
-CM-L2-031 (level 2)
-  answer check: OK, checked 2026-12-05 20:32 (Gemini: Divide into 3, 3, 2. Weigh 3 vs 3. If equal, weigh the remaining 2. If not, take)
-  visuals: ⚪ | answer ⚖️ | title HEAVIER THAN REST
-  picture review (silent draft, before voicing): 6.0/10 ['The solution provided is mathematically incorrect for 8 balls; 2 weighings can only identify the heavy ball among 3 balls (3^2=9, but you need to isolate one from the group).', "The logic 'weigh 3 versus 3. If not, take the heavy 3 and weigh 1 versus 1' fails to account for the case where the heavy ball is in the remaining 2 balls if the first weighing is uneven.", 'The explanation is confusing and does not clearly guide the viewer through the logic of the puzzle.', 'The text layout is clean and readable, but the core puzzle content is misleading.']
-CM-L1-003 (level 1)
-  answer check: OK, checked 2026-12-05 20:32 (Gemini: FIRE)
-  visuals: ⚽ 🥊 🏗️ | answer 🔥 | title ONE WORD BEFORE
-  picture review (silent draft, before voicing): 9.0/10 ["The puzzle text lists 'WORKS' but the answer provided is 'FIREWORKS', which is a compound word rather than a prefix word like the others.", "The visual representation of 'WORKS' is a construction crane, which is slightly ambiguous compared to the other clear icons."]
-  voice: hook 2.8s, puzzle 6.3s, prompt 3.1s, reveal_intro 1.5s, reveal 4.4s, outro 1.7s
-  render: 29.8s -> CM-L1-003.mp4
-  image post: CM-L1-003.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-003/CM-L1-003.mp4
-CM-L2-001 (level 2)
-  answer check: OK, checked 2026-12-05 20:32 (Gemini: Bilal)
-  visuals: 👤 🥟 | answer 👦 | title WHO ATE IT
-  picture review (silent draft, before voicing): 9.0/10 ['The logic explanation is slightly rushed for the viewer to verify in real-time', 'The puzzle text is dense, requiring a quick reading speed for the viewer']
-  voice: hook 2.3s, puzzle 13.2s, prompt 3.1s, reveal_intro 1.5s, reveal 7.3s, outro 1.7s
-  render: 44.2s -> CM-L2-001.mp4
-  image post: CM-L2-001.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-001/CM-L2-001.mp4
-CM-L2-004 (level 2)
-  answer check: OK, checked 2026-12-05 20:32 (Gemini: 11)
-  visuals: ⏰ 🕛 | answer 🕚 | title CLOCK HAND DANCE
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-022/CM-L2-022.mp4
+CM-L2-028 (level 2)
+  answer check: OK, checked 2026-12-05 20:32 (Gemini: 8)
+  visuals: 🐌 🕳️ | answer 🗓️ | title SLIPPERY SNAIL CLIMB
   picture review (silent draft, before voicing): 10.0/10 []
-  voice: hook 2.6s, puzzle 4.6s, prompt 3.1s, reveal_intro 1.5s, reveal 10.9s, outro 1.7s
-  render: 39.4s -> CM-L2-004.mp4
-  image post: CM-L2-004.jpg
-  audio review: 6.0/10 ["The speaker says '11-deen' instead of '11:00', '1-ar' instead of '1:00', and '12-yar' instead of '12:00'."]
+  voice: hook 2.6s, puzzle 7.0s, prompt 3.1s, reveal_intro 1.5s, reveal 7.1s, outro 1.7s
+  render: 38.0s -> CM-L2-028.mp4
+  image post: CM-L2-028.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-028/CM-L2-028.mp4
