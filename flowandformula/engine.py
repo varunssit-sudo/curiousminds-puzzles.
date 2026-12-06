@@ -200,7 +200,7 @@ def end_card(title, sub):
     d.rounded_rectangle([cx - 120, 470, cx + 120, 710], 52, fill=XLGREEN)
     d.text((cx, 590), "fx", font=F(130, "Black"), fill=WHITE, anchor="mm")
     d.text((cx, 800), "Flow & Formula", font=F(76, "Black"), fill=WHITE, anchor="mm")
-    d.text((cx, 870), "Excel, Word, PowerPoint + Power Automate", font=F(38, "SemiBold"), fill=(148, 163, 184), anchor="mm")
+    d.text((cx, 870), "Excel, Word, PowerPoint, Outlook + Power Automate", font=F(34, "SemiBold"), fill=(148, 163, 184), anchor="mm")
     d.text((cx, 1010), title, font=F(64, "ExtraBold"), fill=WHITE, anchor="mm")
     # save pill with bookmark
     f = F(66, "Black")

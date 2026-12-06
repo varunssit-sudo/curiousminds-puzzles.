@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 bank = json.load(open(os.path.join(HERE, "bank.json")))
 GREEN, DARK = "107C41", "0F172A"
 STATUS_FILL = {"Needs scene": "E5E7EB", "Ready to build": "FEF3C7", "Rendered": "DBEAFE", "Posted": "DCFCE7", "Failed": "FEE2E2"}
-TOPIC_FILL = {"Excel": "DCFCE7", "Word": "DBEAFE", "PowerPoint": "FFEDD5", "Power Automate": "EDE9FE"}
+TOPIC_FILL = {"Excel": "DCFCE7", "Word": "DBEAFE", "PowerPoint": "FFEDD5", "Outlook": "E0F2FE", "Power Automate": "EDE9FE"}
 thin = Side(style="thin", color="D1D5DB")
 B = Border(left=thin, right=thin, top=thin, bottom=thin)
 

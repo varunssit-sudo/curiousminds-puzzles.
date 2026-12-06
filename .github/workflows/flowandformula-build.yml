@@ -1,6 +1,6 @@
 name: Flow & Formula reels
 
-# Separate from the Curious Minds puzzle pipeline: renders Flow & Formula (Excel, Word, PowerPoint + Power Automate)
+# Separate from the Curious Minds puzzle pipeline: renders Flow & Formula (Excel, Word, PowerPoint, Outlook + Power Automate)
 # Instagram reels from flowandformula/bank.json, stores each on a release (ff-001 ...) and rebuilds
 # flowandformula/tracker/Flow and Formula Tracker.xlsx. Runs when flowandformula/ changes on main,
 # or by hand from the Actions tab (optionally with post IDs to re-render).

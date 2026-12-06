@@ -5,7 +5,7 @@
     "handle_status": "pending (Varun to claim)",
     "platform": "Instagram",
     "posting_plan": "1 reel a day from launch day; publish dates set once the handle is claimed",
-    "topics": "Excel, Word, PowerPoint + Power Automate"
+    "topics": "Excel, Word, PowerPoint, Outlook + Power Automate"
   },
   "statuses": [
     "Needs scene",
@@ -148,6 +148,20 @@
     {
       "id": "FF-009",
       "day": 9,
+      "title": "Ctrl + Shift + M: new email from anywhere",
+      "series": "Outlook Tip",
+      "topic": "Outlook",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
+      "id": "FF-010",
+      "day": 10,
       "title": "Ctrl + D duplicates any shape",
       "series": "PowerPoint Tip",
       "topic": "PowerPoint",
@@ -160,8 +174,8 @@
       "notes": ""
     },
     {
-      "id": "FF-010",
-      "day": 10,
+      "id": "FF-011",
+      "day": 11,
       "title": "Alt + = for instant AutoSum",
       "series": "Shortcut Monday",
       "topic": "Excel",
@@ -174,8 +188,8 @@
       "notes": ""
     },
     {
-      "id": "FF-011",
-      "day": 11,
+      "id": "FF-012",
+      "day": 12,
       "title": "Save Outlook attachments to OneDrive automatically",
       "series": "Flow Friday",
       "topic": "Power Automate",
@@ -188,8 +202,8 @@
       "notes": ""
     },
     {
-      "id": "FF-012",
-      "day": 12,
+      "id": "FF-013",
+      "day": 13,
       "title": "F4 repeats your last action",
       "series": "Word Tip",
       "topic": "Word",
@@ -202,8 +216,8 @@
       "notes": ""
     },
     {
-      "id": "FF-013",
-      "day": 13,
+      "id": "FF-014",
+      "day": 14,
       "title": "UNIQUE + SORT for a live dropdown list",
       "series": "Formula Fix",
       "topic": "Excel",
@@ -216,8 +230,22 @@
       "notes": ""
     },
     {
-      "id": "FF-014",
-      "day": 14,
+      "id": "FF-015",
+      "day": 15,
+      "title": "Ctrl + Enter sends your email",
+      "series": "Outlook Tip",
+      "topic": "Outlook",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
+      "id": "FF-016",
+      "day": 16,
       "title": "Freeze panes the right way",
       "series": "Shortcut Monday",
       "topic": "Excel",
@@ -230,8 +258,8 @@
       "notes": ""
     },
     {
-      "id": "FF-015",
-      "day": 15,
+      "id": "FF-017",
+      "day": 17,
       "title": "Shift + F5 starts from the current slide",
       "series": "PowerPoint Tip",
       "topic": "PowerPoint",
@@ -244,8 +272,8 @@
       "notes": ""
     },
     {
-      "id": "FF-016",
-      "day": 16,
+      "id": "FF-018",
+      "day": 18,
       "title": "FILTER formula vs manual filtering",
       "series": "Formula Fix",
       "topic": "Excel",
@@ -258,8 +286,8 @@
       "notes": ""
     },
     {
-      "id": "FF-017",
-      "day": 17,
+      "id": "FF-019",
+      "day": 19,
       "title": "Daily Teams reminder from an Excel list",
       "series": "Flow Friday",
       "topic": "Power Automate",
@@ -272,8 +300,8 @@
       "notes": ""
     },
     {
-      "id": "FF-018",
-      "day": 18,
+      "id": "FF-020",
+      "day": 20,
       "title": "Ctrl + Shift + C / V copies formatting only",
       "series": "Word Tip",
       "topic": "Word",
@@ -286,8 +314,22 @@
       "notes": ""
     },
     {
-      "id": "FF-019",
-      "day": 19,
+      "id": "FF-021",
+      "day": 21,
+      "title": "Ctrl + Shift + R: reply all",
+      "series": "Outlook Tip",
+      "topic": "Outlook",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
+      "id": "FF-022",
+      "day": 22,
       "title": "Ctrl + Shift + L to toggle filters",
       "series": "Shortcut Monday",
       "topic": "Excel",
@@ -300,8 +342,8 @@
       "notes": ""
     },
     {
-      "id": "FF-020",
-      "day": 20,
+      "id": "FF-023",
+      "day": 23,
       "title": "Pivot table in 15 seconds",
       "series": "Before/After",
       "topic": "Excel",
@@ -314,8 +356,8 @@
       "notes": ""
     },
     {
-      "id": "FF-021",
-      "day": 21,
+      "id": "FF-024",
+      "day": 24,
       "title": "Press B for a black screen mid-presentation",
       "series": "PowerPoint Tip",
       "topic": "PowerPoint",
@@ -328,8 +370,8 @@
       "notes": ""
     },
     {
-      "id": "FF-022",
-      "day": 22,
+      "id": "FF-025",
+      "day": 25,
       "title": "IFERROR to hide ugly errors",
       "series": "Formula Fix",
       "topic": "Excel",
@@ -342,8 +384,8 @@
       "notes": ""
     },
     {
-      "id": "FF-023",
-      "day": 23,
+      "id": "FF-026",
+      "day": 26,
       "title": "Approval flow: manager approves from their phone",
       "series": "Flow Friday",
       "topic": "Power Automate",
@@ -356,8 +398,22 @@
       "notes": ""
     },
     {
-      "id": "FF-024",
-      "day": 24,
+      "id": "FF-027",
+      "day": 27,
+      "title": "Ctrl + 1 / Ctrl + 2: jump between Mail and Calendar",
+      "series": "Outlook Tip",
+      "topic": "Outlook",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
+      "id": "FF-028",
+      "day": 28,
       "title": "Alt + Shift + Up/Down moves a whole paragraph",
       "series": "Word Tip",
       "topic": "Word",
@@ -370,8 +426,8 @@
       "notes": ""
     },
     {
-      "id": "FF-025",
-      "day": 25,
+      "id": "FF-029",
+      "day": 29,
       "title": "Go To Special: fill all blanks at once",
       "series": "Before/After",
       "topic": "Excel",
@@ -384,8 +440,8 @@
       "notes": ""
     },
     {
-      "id": "FF-026",
-      "day": 26,
+      "id": "FF-030",
+      "day": 30,
       "title": "Dynamic dropdown with data validation",
       "series": "Formula Fix",
       "topic": "Excel",
@@ -398,8 +454,8 @@
       "notes": ""
     },
     {
-      "id": "FF-027",
-      "day": 27,
+      "id": "FF-031",
+      "day": 31,
       "title": "Type a slide number + Enter to jump to it",
       "series": "PowerPoint Tip",
       "topic": "PowerPoint",
@@ -412,8 +468,8 @@
       "notes": ""
     },
     {
-      "id": "FF-028",
-      "day": 28,
+      "id": "FF-032",
+      "day": 32,
       "title": "Copy only visible cells (Alt + ;)",
       "series": "Shortcut Monday",
       "topic": "Excel",
@@ -426,8 +482,22 @@
       "notes": ""
     },
     {
-      "id": "FF-029",
-      "day": 29,
+      "id": "FF-033",
+      "day": 33,
+      "title": "Ctrl + Q marks as read, Ctrl + U as unread",
+      "series": "Outlook Tip",
+      "topic": "Outlook",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
+      "id": "FF-034",
+      "day": 34,
       "title": "Form responses auto-added to Excel",
       "series": "Flow Friday",
       "topic": "Power Automate",
@@ -440,8 +510,8 @@
       "notes": ""
     },
     {
-      "id": "FF-030",
-      "day": 30,
+      "id": "FF-035",
+      "day": 35,
       "title": "=rand() fills a page with sample text",
       "series": "Word Tip",
       "topic": "Word",
@@ -454,8 +524,8 @@
       "notes": ""
     },
     {
-      "id": "FF-031",
-      "day": 31,
+      "id": "FF-036",
+      "day": 36,
       "title": "LET makes long formulas readable",
       "series": "Formula Fix",
       "topic": "Excel",
@@ -468,79 +538,9 @@
       "notes": ""
     },
     {
-      "id": "FF-032",
-      "day": 32,
-      "title": "Sparklines: mini charts inside cells",
-      "series": "Before/After",
-      "topic": "Excel",
-      "status": "Needs scene",
-      "publish_date": "",
-      "caption": "",
-      "hashtags": [],
-      "video_url": "",
-      "instagram_url": "",
-      "notes": ""
-    },
-    {
-      "id": "FF-033",
-      "day": 33,
-      "title": "Ctrl + G groups shapes in one go",
-      "series": "PowerPoint Tip",
-      "topic": "PowerPoint",
-      "status": "Needs scene",
-      "publish_date": "",
-      "caption": "",
-      "hashtags": [],
-      "video_url": "",
-      "instagram_url": "",
-      "notes": ""
-    },
-    {
-      "id": "FF-034",
-      "day": 34,
-      "title": "Ctrl + [ jumps to a formula's source",
-      "series": "Shortcut Monday",
-      "topic": "Excel",
-      "status": "Needs scene",
-      "publish_date": "",
-      "caption": "",
-      "hashtags": [],
-      "video_url": "",
-      "instagram_url": "",
-      "notes": ""
-    },
-    {
-      "id": "FF-035",
-      "day": 35,
-      "title": "Auto-rename and file PDFs from email",
-      "series": "Flow Friday",
-      "topic": "Power Automate",
-      "status": "Needs scene",
-      "publish_date": "",
-      "caption": "",
-      "hashtags": [],
-      "video_url": "",
-      "instagram_url": "",
-      "notes": ""
-    },
-    {
-      "id": "FF-036",
-      "day": 36,
-      "title": "Ctrl + Space clears messy formatting",
-      "series": "Word Tip",
-      "topic": "Word",
-      "status": "Needs scene",
-      "publish_date": "",
-      "caption": "",
-      "hashtags": [],
-      "video_url": "",
-      "instagram_url": "",
-      "notes": ""
-    },
-    {
       "id": "FF-037",
       "day": 37,
-      "title": "Power Query: combine 10 files in one go",
+      "title": "Sparklines: mini charts inside cells",
       "series": "Before/After",
       "topic": "Excel",
       "status": "Needs scene",
@@ -554,21 +554,7 @@
     {
       "id": "FF-038",
       "day": 38,
-      "title": "Highlight a whole row based on one cell",
-      "series": "Before/After",
-      "topic": "Excel",
-      "status": "Needs scene",
-      "publish_date": "",
-      "caption": "",
-      "hashtags": [],
-      "video_url": "",
-      "instagram_url": "",
-      "notes": ""
-    },
-    {
-      "id": "FF-039",
-      "day": 39,
-      "title": "Alt + F10 opens the Selection Pane",
+      "title": "Ctrl + G groups shapes in one go",
       "series": "PowerPoint Tip",
       "topic": "PowerPoint",
       "status": "Needs scene",
@@ -580,10 +566,24 @@
       "notes": ""
     },
     {
+      "id": "FF-039",
+      "day": 39,
+      "title": "Ctrl + Shift + V moves an email to a folder",
+      "series": "Outlook Tip",
+      "topic": "Outlook",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
       "id": "FF-040",
       "day": 40,
-      "title": "COUNTIFS for multi-condition counts",
-      "series": "Formula Fix",
+      "title": "Ctrl + [ jumps to a formula's source",
+      "series": "Shortcut Monday",
       "topic": "Excel",
       "status": "Needs scene",
       "publish_date": "",
@@ -596,7 +596,7 @@
     {
       "id": "FF-041",
       "day": 41,
-      "title": "Supplier spend summary flow",
+      "title": "Auto-rename and file PDFs from email",
       "series": "Flow Friday",
       "topic": "Power Automate",
       "status": "Needs scene",
@@ -610,7 +610,7 @@
     {
       "id": "FF-042",
       "day": 42,
-      "title": "Ctrl + Enter: clean page break",
+      "title": "Ctrl + Space clears messy formatting",
       "series": "Word Tip",
       "topic": "Word",
       "status": "Needs scene",
@@ -624,8 +624,8 @@
     {
       "id": "FF-043",
       "day": 43,
-      "title": "5 shortcuts that save 1 hour a week",
-      "series": "Compilation",
+      "title": "Power Query: combine 10 files in one go",
+      "series": "Before/After",
       "topic": "Excel",
       "status": "Needs scene",
       "publish_date": "",
@@ -638,6 +638,118 @@
     {
       "id": "FF-044",
       "day": 44,
+      "title": "Highlight a whole row based on one cell",
+      "series": "Before/After",
+      "topic": "Excel",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
+      "id": "FF-045",
+      "day": 45,
+      "title": "Ctrl + Shift + A: new meeting in one press",
+      "series": "Outlook Tip",
+      "topic": "Outlook",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
+      "id": "FF-046",
+      "day": 46,
+      "title": "Alt + F10 opens the Selection Pane",
+      "series": "PowerPoint Tip",
+      "topic": "PowerPoint",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
+      "id": "FF-047",
+      "day": 47,
+      "title": "COUNTIFS for multi-condition counts",
+      "series": "Formula Fix",
+      "topic": "Excel",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
+      "id": "FF-048",
+      "day": 48,
+      "title": "Supplier spend summary flow",
+      "series": "Flow Friday",
+      "topic": "Power Automate",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
+      "id": "FF-049",
+      "day": 49,
+      "title": "Ctrl + Enter: clean page break",
+      "series": "Word Tip",
+      "topic": "Word",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
+      "id": "FF-050",
+      "day": 50,
+      "title": "5 shortcuts that save 1 hour a week",
+      "series": "Compilation",
+      "topic": "Excel",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
+      "id": "FF-051",
+      "day": 51,
+      "title": "Schedule send: write now, deliver later",
+      "series": "Outlook Tip",
+      "topic": "Outlook",
+      "status": "Needs scene",
+      "publish_date": "",
+      "caption": "",
+      "hashtags": [],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": ""
+    },
+    {
+      "id": "FF-052",
+      "day": 52,
       "title": "Shift + drag keeps shapes straight and in proportion",
       "series": "PowerPoint Tip",
       "topic": "PowerPoint",
@@ -650,8 +762,8 @@
       "notes": ""
     },
     {
-      "id": "FF-045",
-      "day": 45,
+      "id": "FF-053",
+      "day": 53,
       "title": "Ctrl + H: find and replace across the document",
       "series": "Word Tip",
       "topic": "Word",
@@ -664,8 +776,8 @@
       "notes": ""
     },
     {
-      "id": "FF-046",
-      "day": 46,
+      "id": "FF-054",
+      "day": 54,
       "title": "Morph transition: animation in one click",
       "series": "PowerPoint Tip",
       "topic": "PowerPoint",
