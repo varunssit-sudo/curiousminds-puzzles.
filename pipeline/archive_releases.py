@@ -2,8 +2,8 @@
 
 A puzzle's release (tag = puzzle id, holding <id>.mp4 + <id>.jpg) is KEPT while the puzzle is
   - Rendered (waiting for YouTube), or
-  - Uploaded but not finished posting (Instagram/Facebook Reel not sent yet, or its publish day not over,
-    since the noon image post and the Reel both read the file on that day).
+  - Uploaded but not finished posting (Instagram/Facebook Reel or its poster not sent yet, or its publish
+    day not over, since the noon poster and the Reel both read the file on that day).
 
 Everything else is moved into an archive release and the puzzle's own release is deleted:
   - posted puzzles          -> "archive-YYYY-MM" (by publish month), e.g. archive-2026-12
@@ -48,7 +48,8 @@ def releases():
 def finished(p, today):
     """All channels have used the files: on YouTube, Reel sent to Instagram/Facebook, publish day over."""
     posted = p.get("social_posted") and "(test)" not in str(p.get("social_posted"))
-    return p.get("status") == "Uploaded" and posted and (p.get("publish_date") or "9999") < today
+    poster = p.get("image_posted") or p.get("image_error_tries", 0) >= 5   # every reel's poster goes out too
+    return p.get("status") == "Uploaded" and posted and poster and (p.get("publish_date") or "9999") < today
 
 
 def ensure_archive(tag, existing, dry):

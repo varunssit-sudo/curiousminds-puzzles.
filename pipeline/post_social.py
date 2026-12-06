@@ -5,7 +5,9 @@ Runs every 30 minutes at :07 and :37 (after the watchdog). Each run handles both
          A reel that failed (Make unreachable or answered with an error) is skipped, the others still
          go, and it is tried again at the next run. One that missed its day is retried from 09:00 the
          next day. After MAX_TRIES failures it stops and is listed in the "needs your action" issue.
-  image  the evening puzzle's poster from 12:00 on its own day (a teaser, so not retried after that day).
+  image  every reel's poster (Varun, 6 Dec 2026): all of a day's posters go from 12:00 that day, and any
+         reel whose poster is missing (missed day, failed post) gets it from 09:00 the next day, retried
+         like reels, so every posted reel also has its poster.
 """
 import argparse
 import datetime as dt
@@ -30,8 +32,9 @@ def caption(p, cfg, kind="reel"):
     level = cfg["levels"][str(p["level"])]["name"]
     tags = " ".join(pick(p, kind))
     if kind == "image":
-        return (f"{p['puzzle']}\n\nCan you solve it? Comment your answer \U0001F447\n"
-                f"The answer drops in tonight's Reel at {p.get('publish_time', '19:00')} Dubai.\n\n"
+        when = ("The answer is in our Reel \U0001F3AC" if p.get("social_posted")
+                else f"The answer drops in today's Reel at {p.get('publish_time', '19:00')} Dubai.")
+        return (f"{p['puzzle']}\n\nCan you solve it? Comment your answer \U0001F447\n{when}\n\n"
                 f"Level {p['level']} · {level} · Follow @curiousmindspuzzle for a new puzzle every day.\n\n{tags}")
     return (f"{p['puzzle']}\n\nComment your answer \U0001F447 Answer in the video.\n\n"
             f"Level {p['level']} · {level} · Follow @curiousmindspuzzle for a new puzzle every day.\n\n{tags}")
@@ -77,7 +80,6 @@ def main():
     img_time = cfg.get("schedule", {}).get("image_post_time", "12:00")
     at = lambda t: now.replace(hour=int(t[:2]), minute=int(t[3:5]), second=0, microsecond=0)  # noqa: E731
     posted, failed = [], []
-    todays = [p for p in bank["puzzles"] if p.get("publish_date") == today]
     kinds = ["reel", "image"] if a.kind == "all" else [a.kind]
     for kind in kinds:
         flag = "social_posted" if kind == "reel" else "image_posted"
@@ -100,10 +102,11 @@ def main():
                         continue                  # its slot hasn't come yet
                     if day < today and now < at(FIRST_SLOT):
                         continue                  # missed its day: retried from the first slot
-                else:
-                    evening = max(todays, key=lambda x: x.get("publish_time", "19:00")) if todays else None
-                    if day != today or p is not evening or now < at(img_time):
-                        continue                  # one image a day: the evening puzzle, from noon, that day only
+                else:                             # every reel's poster: today's from noon, missed ones next day
+                    if day > today or (day == today and now < at(img_time)):
+                        continue
+                    if day < today and now < at(FIRST_SLOT):
+                        continue
             url = latest(p, media_key)
             if not url:
                 print(f"{p['id']}: no {kind} file yet; build it first.")
