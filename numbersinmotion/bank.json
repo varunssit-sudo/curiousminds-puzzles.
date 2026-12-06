@@ -20,47 +20,86 @@
     {
       "id": "NM-001",
       "day": 1,
-      "title": "Most populous countries, 1960 to today: India overtakes China",
+      "title": "Most populous countries, 1960 to today",
       "series": "World",
-      "source": "UN World Population Prospects",
+      "source": "World Bank (UN Population Division)",
       "status": "Needs data",
       "data_file": "",
       "publish_date": "",
-      "caption": "",
-      "hashtags": [],
+      "caption": "1960 to today: the world's 10 most populous countries 🌍 Watch the moment India passes China 👀\n💬 Which country should we race next?\nData: World Bank (UN Population Division)",
+      "hashtags": [
+        "#numbersinmotion",
+        "#datavisualization",
+        "#population",
+        "#india",
+        "#china"
+      ],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "Watch India overtake China",
+      "unit": "count",
+      "chart": {
+        "kind": "worldbank",
+        "indicator": "SP.POP.TOTL",
+        "start": 1960
+      }
     },
     {
       "id": "NM-002",
       "day": 2,
-      "title": "Biggest economies, 1980 to today",
-      "series": "World",
-      "source": "IMF World Economic Outlook",
-      "status": "Needs data",
-      "data_file": "",
-      "publish_date": "",
-      "caption": "",
-      "hashtags": [],
-      "video_url": "",
-      "instagram_url": "",
-      "notes": ""
-    },
-    {
-      "id": "NM-003",
-      "day": 3,
-      "title": "Richest countries per person (GDP per capita)",
+      "title": "Biggest economies (GDP), 1980 to today",
       "series": "World",
       "source": "World Bank",
       "status": "Needs data",
       "data_file": "",
       "publish_date": "",
-      "caption": "",
-      "hashtags": [],
+      "caption": "The 10 biggest economies by GDP (current US$), 1980 to today 💰 Who climbed fastest?\n💬 Guess #1 in 2040 👇\nData: World Bank",
+      "hashtags": [
+        "#numbersinmotion",
+        "#economy",
+        "#gdp",
+        "#datavisualization",
+        "#finance"
+      ],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "Who runs the world economy?",
+      "unit": "usd",
+      "chart": {
+        "kind": "worldbank",
+        "indicator": "NY.GDP.MKTP.CD",
+        "start": 1980
+      }
+    },
+    {
+      "id": "NM-003",
+      "day": 3,
+      "title": "Richest countries per person (GDP per capita), 1990 to today",
+      "series": "World",
+      "source": "World Bank",
+      "status": "Needs data",
+      "data_file": "",
+      "publish_date": "",
+      "caption": "GDP per person (current US$), 1990 to today 💎 Small countries, big numbers.\n💬 Surprised by #1?\nData: World Bank",
+      "hashtags": [
+        "#numbersinmotion",
+        "#gdppercapita",
+        "#economy",
+        "#datavisualization",
+        "#money"
+      ],
+      "video_url": "",
+      "instagram_url": "",
+      "notes": "",
+      "hook": "The richest countries aren't who you think",
+      "unit": "usd_pc",
+      "chart": {
+        "kind": "worldbank",
+        "indicator": "NY.GDP.PCAP.CD",
+        "start": 1990
+      }
     },
     {
       "id": "NM-004",
@@ -75,22 +114,46 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-005",
       "day": 5,
-      "title": "UAE population, 1971 to today",
+      "title": "Gulf populations race, 1971 to today",
       "series": "UAE & Gulf",
       "source": "World Bank",
       "status": "Needs data",
       "data_file": "",
       "publish_date": "",
-      "caption": "",
-      "hashtags": [],
+      "caption": "UAE, Saudi Arabia, Oman, Kuwait, Qatar and Bahrain: populations from 1971 to today 🇦🇪🇸🇦\n💬 Which Gulf city should we race next?\nData: World Bank",
+      "hashtags": [
+        "#numbersinmotion",
+        "#uae",
+        "#dubai",
+        "#gcc",
+        "#datavisualization"
+      ],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "How fast did the Gulf grow?",
+      "unit": "count",
+      "chart": {
+        "kind": "worldbank",
+        "indicator": "SP.POP.TOTL",
+        "start": 1971,
+        "countries": [
+          "SAU",
+          "ARE",
+          "OMN",
+          "KWT",
+          "QAT",
+          "BHR"
+        ]
+      }
     },
     {
       "id": "NM-006",
@@ -105,7 +168,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-007",
@@ -120,7 +186,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-008",
@@ -135,7 +204,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-009",
@@ -150,7 +222,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-010",
@@ -165,7 +240,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-011",
@@ -180,7 +258,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-012",
@@ -195,7 +276,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-013",
@@ -210,7 +294,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-014",
@@ -225,7 +312,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-015",
@@ -240,7 +330,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-016",
@@ -255,7 +348,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-017",
@@ -270,7 +366,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-018",
@@ -285,7 +384,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-019",
@@ -300,7 +402,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-020",
@@ -315,7 +420,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-021",
@@ -330,7 +438,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-022",
@@ -345,7 +456,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-023",
@@ -360,7 +474,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-024",
@@ -375,7 +492,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-025",
@@ -390,7 +510,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-026",
@@ -405,7 +528,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-027",
@@ -420,7 +546,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-028",
@@ -435,7 +564,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-029",
@@ -450,7 +582,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     },
     {
       "id": "NM-030",
@@ -465,7 +600,10 @@
       "hashtags": [],
       "video_url": "",
       "instagram_url": "",
-      "notes": ""
+      "notes": "",
+      "hook": "",
+      "unit": "count",
+      "chart": {}
     }
   ]
 }

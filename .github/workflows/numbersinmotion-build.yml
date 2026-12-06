@@ -1,0 +1,57 @@
+name: Numbers in Motion reels
+
+# Separate from Curious Minds and Flow & Formula: fetches real data (World Bank API) for posts marked
+# "Needs data", renders data-race reels from numbersinmotion/bank.json onto releases (nm-001 ...) and
+# rebuilds numbersinmotion/tracker/Numbers in Motion Tracker.xlsx. Runs when the bank or renderer changes
+# on main, or by hand from the Actions tab (optionally with post IDs to re-render).
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Post IDs to (re)render, comma-separated (e.g. NM-001). Empty = every 'Ready to build'."
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - "numbersinmotion/bank.json"
+      - "numbersinmotion/race.py"
+      - "numbersinmotion/data/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: numbersinmotion
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q "pillow>=11" openpyxl
+      - name: Fetch data
+        run: python numbersinmotion/fetch.py
+      - name: Render reels
+        env:
+          IDS: ${{ inputs.ids }}
+        run: python numbersinmotion/build.py "$IDS"
+      - name: Save bank, data and tracker
+        if: always()
+        run: |
+          python numbersinmotion/tracker.py || true
+          git config user.name "curiousminds-bot"
+          git config user.email "curiousmindpuzzle@gmail.com"
+          git add numbersinmotion/bank.json numbersinmotion/data numbersinmotion/tracker || true
+          git commit -m "Numbers in Motion build results [skip ci]" || echo "No change"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done
