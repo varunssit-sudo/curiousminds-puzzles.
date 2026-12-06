@@ -231,7 +231,7 @@
     {
       "id": "CM-L1-014",
       "level": 1,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "The more you take, the more you leave behind. What are they?",
       "answer": "Footsteps",
       "reason": "Every step you take leaves one behind.",
@@ -287,12 +287,15 @@
       },
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.mp4",
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.jpg",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "CI_Wm9G4te8",
+      "publish_at": "2026-12-07T05:00:00Z",
+      "youtube_uploaded": "2026-12-07 00:42"
     },
     {
       "id": "CM-L2-014",
       "level": 2,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "Three switches outside a room, one bulb inside. You may enter only once. Which switch works the bulb?",
       "answer": "Use the bulb's heat",
       "reason": "Turn switch 1 on for a few minutes, off, then switch 2 on. On = 2, warm and off = 1, cold = 3.",
@@ -352,12 +355,15 @@
       },
       "loop_polished": true,
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-014/CM-L2-014.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-014/CM-L2-014.jpg"
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-014/CM-L2-014.jpg",
+      "youtube_id": "BCpM29ao6FI",
+      "publish_at": "2026-12-07T10:00:00Z",
+      "youtube_uploaded": "2026-12-07 00:42"
     },
     {
       "id": "CM-L3-012",
       "level": 3,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "A customer buys $70 shoes with a fake $100. The owner breaks it at a neighbour's shop and gives $30 change. The neighbour returns the fake and is repaid $100. Shop's loss?",
       "answer": "$100",
       "reason": "$70 of shoes + $30 change; the neighbour is even.",
@@ -374,7 +380,10 @@
       "audio_script": "Only 4 percent can crack this.\nA customer buys seventy dollars shoes with a fake one hundred dollars. The owner breaks it at a neighbour's shop and gives thirty dollars change. The neighbour returns the fake and is repaid one hundred dollars. Shop's loss?\nPause the video, and drop your answer in the comments.\nHere's the answer.\none hundred dollars! <break time='400ms'/> seventy dollars of shoes plus thirty dollars change; the neighbour is even.\nFollow for tomorrow's puzzle.",
       "last_built": "2026-12-04 23:57",
       "trap": "$170",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "BQzIcJLWkyU",
+      "publish_at": "2026-12-07T15:00:00Z",
+      "youtube_uploaded": "2026-12-07 00:42"
     },
     {
       "id": "CM-L1-015",
