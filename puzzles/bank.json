@@ -122,7 +122,8 @@
       "youtube_uploaded": "2026-12-06 00:41",
       "made_public": "2026-12-06 02:47",
       "yt_comment_tries": 3,
-      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai",
+      "social_posted": "2026-12-06 17:13"
     },
     {
       "id": "CM-L2-013",
@@ -189,7 +190,8 @@
       "youtube_uploaded": "2026-12-06 00:41",
       "made_public": "2026-12-06 02:47",
       "yt_comment_tries": 3,
-      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai",
+      "social_posted": "2026-12-06 17:13"
     },
     {
       "id": "CM-L3-011",
@@ -218,7 +220,8 @@
       "youtube_uploaded": "2026-12-06 00:41",
       "made_public": "2026-12-06 02:47",
       "yt_comment_tries": 3,
-      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai",
+      "image_posted": "2026-12-06 17:13"
     },
     {
       "id": "CM-L1-014",
