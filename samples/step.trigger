@@ -1,1 +1,1 @@
-check --ids CM-L2-035,CM-L3-020
+build --ids CM-L2-011,CM-L2-034,CM-L2-035,CM-L1-008,CM-L3-020
