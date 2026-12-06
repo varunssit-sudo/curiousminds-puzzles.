@@ -1,4 +1,4 @@
-# Flow & Formula (Instagram): Excel, Word, PowerPoint + Power Automate reels
+# Flow & Formula (Instagram): Excel, Word, PowerPoint, Outlook + Power Automate reels
 
 A separate Instagram account from Curious Minds, built in this repo but kept apart from the puzzle pipeline:
 own bank, own tracker, own releases (`ff-001`, `ff-002`, ...), own workflow. The Curious Minds jobs never touch it
@@ -9,7 +9,7 @@ track in Instagram when posting.
 
 | Path | What it holds |
 |---|---|
-| `bank.json` | The post plan (Excel, Word, PowerPoint, Power Automate): day, series, status, caption, hashtags (max 5), links. Source of truth. |
+| `bank.json` | The post plan (Excel, Word, PowerPoint, Outlook, Power Automate): day, series, status, caption, hashtags (max 5), links. Source of truth. |
 | `tracker/Flow and Formula Tracker.xlsx` | Rebuilt from the bank after every run (Summary + Posts). |
 | `engine.py` | Shared look: Excel sheet, formula bar, step pill, keycaps, cursor, end card. |
 | `reels.py` | One scene function per post (FF-001 Flash Fill, FF-002 XLOOKUP, FF-003 Remove Duplicates). |
