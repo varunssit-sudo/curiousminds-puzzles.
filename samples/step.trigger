@@ -1,1 +1,1 @@
-check --ids CM-L3-020,CM-L1-027,CM-L3-021,CM-L1-028,CM-L3-022
+build --next 20
