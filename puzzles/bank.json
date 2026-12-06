@@ -3236,7 +3236,7 @@
       "id": "CM-L2-011",
       "level": 2,
       "slot": "2026-12-26 · 19:00",
-      "status": "Ready to build",
+      "status": "Answer mismatch",
       "type": "picture_equation",
       "rows": [
         "🎁x2 + 🎁x2 = 20",
@@ -3244,7 +3244,7 @@
         "🎁 − 🎈 = 2",
         "🎁x3 + 🎈 × 🎁 = ?"
       ],
-      "puzzle": "Gift + Gift = 10\nGift + Balloon = 8\nBalloon + Gift = ?\n(Each gift is 5, each balloon is 3)",
+      "puzzle": "Gift + Gift = 10\nGift + Balloon = 8\nBalloon + Gift = ?",
       "answer": "30",
       "reason": "Each gift is 5 and each balloon is 3, so 3 + 5 equals 8.",
       "title": "PARTY MATHS",
@@ -3252,12 +3252,12 @@
       "publish_date": "2026-12-26",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
-      "answer_check": "OK",
+      "answer_check": "Mismatch",
       "gemini_answer": "30",
-      "answer_check_hash": "0d8497ce92f0",
-      "answer_checked_at": "2026-12-06 13:39",
+      "answer_check_hash": "d6cf363b3d47",
+      "answer_checked_at": "2026-12-06 13:56",
       "trap": "33",
-      "note": "Gemini also said 30; mismatch flag was a false alarm (Claude, 6 Dec)",
+      "note": "Answer check mismatch; Gemini said: 30",
       "answer_check_note": "Gemini batch said 21; answer verified by Claude 5 Dec",
       "review_score": 4.0,
       "fix": {
@@ -3271,7 +3271,7 @@
         ]
       },
       "fix_attempts": 1,
-      "last_built": "2026-12-06 13:39",
+      "last_built": "2026-12-06 13:56",
       "original_text": {
         "puzzle": "Gifts and balloons. Count the gifts in every row, then solve the last line.",
         "reason": "Each gift = 5, balloon = 3. Three gifts = 15, then 15 + 3 × 5 = 30."
@@ -3343,43 +3343,71 @@
       "id": "CM-L1-008",
       "level": 1,
       "slot": "2027-01-02 · 19:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "🍩 + 🍩 = 10",
         "🍩 + 🍪 = 8",
         "🍪 + 🍪 + 🍩 = ?"
       ],
-      "puzzle": "Two donuts make ten. A donut and a cookie make eight. What do two cookies and a donut make?",
+      "puzzle": "Two donuts = 10. One donut + one cookie = 8. What is one donut + two cookies?",
       "answer": "11",
-      "reason": "Donut = 5, cookie = 3, so 3 + 3 + 5 = 11.",
+      "reason": "A donut is 5 and a cookie is 3, so 5 + 3 + 3 equals 11.",
       "title": "SNACK MATHS",
       "source": "Original",
       "publish_date": "2027-01-02",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
       "answer_check": "OK",
-      "gemini_answer": "6",
-      "answer_check_hash": "78391e671350",
-      "answer_checked_at": "2026-12-05 20:32",
+      "gemini_answer": "11",
+      "answer_check_hash": "2043dc879fcb",
+      "answer_checked_at": "2026-12-06 13:56",
       "trap": "18",
-      "note": "Review 6.0: The puzzle is mathematically ambiguous because the final equation uses two cookies, but the second line only defines one cookie.; The visual representation of the cookies is identi -> auto-fix #2 queued",
+      "note": "",
       "answer_check_note": "Gemini batch said 6; answer verified by Claude 5 Dec",
-      "audio_review": 6.0,
-      "review_score": 6.0,
-      "fix": {
-        "kind": "video",
-        "score": 6.0,
-        "issues": [
-          "The puzzle is mathematically ambiguous because the final equation uses two cookies, but the second line only defines one cookie.",
-          "The visual representation of the cookies is identical in both the second and third lines, making the assumption that two cookies equal 6 (3+3) confusing without explicit visual distinction.",
-          "The puzzle logic relies on an unstated assumption that the number of items corresponds to the value, which can be misleading for viewers."
-        ]
-      },
+      "audio_review": 10.0,
+      "review_score": 9.0,
+      "fix": null,
       "fix_attempts": 2,
-      "last_built": "2026-12-06 13:39",
+      "last_built": "2026-12-06 13:56",
       "plain_reveal": true,
-      "review_override": "Answer verified by Claude 6 Dec: donut 5, cookie 3, so 3 + 3 + 5 = 11"
+      "review_override": "Answer verified by Claude 6 Dec: donut 5, cookie 3, so 3 + 3 + 5 = 11",
+      "original_text": {
+        "puzzle": "Two donuts make ten. A donut and a cookie make eight. What do two cookies and a donut make?",
+        "reason": "Donut = 5, cookie = 3, so 3 + 3 + 5 = 11."
+      },
+      "timeline": {
+        "hook": [
+          0.0,
+          3.119
+        ],
+        "puzzle": [
+          3.119,
+          11.586
+        ],
+        "timer": [
+          11.586,
+          20.543
+        ],
+        "reveal": [
+          20.543,
+          31.817
+        ],
+        "outro": [
+          31.817,
+          35.417
+        ],
+        "total": 35.417,
+        "cd_delay": 3.556,
+        "ans_t": 22.532,
+        "puzzle_voice": 7.967,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-008/CM-L1-008.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-008/CM-L1-008.jpg",
+      "duration_s": 35.4,
+      "audio_script": "Only 62 percent get this right.\nTwo donuts equals 10. One donut plus one cookie equals 8. What is one donut plus two cookies?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: 11. <break time='800ms'/> A donut is 5 and a cookie is 3, so 5 plus 3 plus 3 equals 11.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L1-009",

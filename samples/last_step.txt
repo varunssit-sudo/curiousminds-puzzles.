@@ -1,42 +1,16 @@
-step: build | puzzles: CM-L2-011, CM-L1-008, CM-L2-034, CM-L2-035, CM-L3-020
+step: build | puzzles: CM-L2-011, CM-L1-008
 CM-L2-011 (level 2)
   fix #1: video, wording tightened: Gift + Gift = 10
 Gift + Balloon = 8
-Balloon + Gift = ?
-(Each gift is 5 | Each gift is 5 and each balloon is 3, so 3 + 5 equals 8.
+Balloon + Gift = ? | Each gift is 5 and each balloon is 3, so 3 + 5 equals 8.
   answer check: MISMATCH (Gemini: 30)
 CM-L1-008 (level 1)
-  fix #1: audio, re-voicing with a plain reveal
-  answer check: OK, checked 2026-12-05 20:32 (Gemini: 6)
+  fix #2: video, wording tightened: Two donuts = 10. One donut + one cookie = 8. What is one donut + two c | A donut is 5 and a cookie is 3, so 5 + 3 + 3 equals 11.
+  answer check: OK (Gemini: 11)
   visuals: 🍩 🍪 | answer 🎯 | title SNACK MATHS
-  picture review (silent draft, before voicing): 6.0/10 ['The puzzle is mathematically ambiguous because the final equation uses two cookies, but the second line only defines one cookie.', 'The visual representation of the cookies is identical in both the second and third lines, making the assumption that two cookies equal 6 (3+3) confusing without explicit visual distinction.', 'The puzzle logic relies on an unstated assumption that the number of items corresponds to the value, which can be misleading for viewers.']
-CM-L2-034 (level 2)
-  fix #1: video, wording tightened: Connect these 9 dots in a 3x3 grid using only 4 straight lines without | You must draw lines that extend beyond the boundary of the d
-  answer check: OK (Gemini: Extend the lines beyond the 3x3 grid boundaries to create a path that covers all)
-  visuals: ✏️ 📐 🧩 | answer 〰️ | title CONNECT THE DOTS
-  picture review (silent draft, before voicing): 9.0/10 ['The answer diagram is slightly small and could be clearer for mobile viewers', 'The visual representation of the solution lines could be more distinct from the dots']
-  voice: hook 2.6s, puzzle 6.9s, prompt 3.1s, reveal_intro 1.5s, reveal 7.4s, outro 2.4s
-  render: 38.2s -> CM-L2-034.mp4
-  image post: CM-L2-034.jpg
+  picture review (silent draft, before voicing): 9.0/10 ['The puzzle is mathematically sound, but the visual representation of the final equation (two cookies + one donut) is slightly ambiguous as it could be interpreted as a single unit rather than individual items.']
+  voice: hook 2.8s, puzzle 8.0s, prompt 3.1s, reveal_intro 1.5s, reveal 8.4s, outro 1.7s
+  render: 35.4s -> CM-L1-008.mp4
+  image post: CM-L1-008.jpg
   audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-034/CM-L2-034.mp4
-CM-L2-035 (level 2)
-  fix #1: video, wording tightened: How many total squares of any size are on a standard 8x8 chessboard? | The total is the sum of squares from 1² to 8², which equals 
-  answer check: OK (Gemini: 204)
-  visuals: ♟️ ⬛ ⬜ | answer 🎯 | title CHESSBOARD SQUARE COUNT
-  picture review (silent draft, before voicing): 10.0/10 []
-  voice: hook 2.0s, puzzle 5.0s, prompt 3.1s, reveal_intro 1.5s, reveal 7.6s, outro 1.7s
-  render: 35.8s -> CM-L2-035.mp4
-  image post: CM-L2-035.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-035/CM-L2-035.mp4
-CM-L3-020 (level 3)
-  fix #1: audio, re-voicing with a plain reveal
-  answer check: OK (Gemini: $10 loss)
-  visuals: 💰 📉 | answer 💸 | title Profit Or Loss?
-  picture review (silent draft, before voicing): 9.0/10 ['The explanation in the reveal is slightly rushed and could benefit from a visual breakdown of the math for better clarity.']
-  voice: hook 2.3s, puzzle 8.1s, prompt 3.1s, reveal_intro 1.5s, reveal 12.1s, outro 1.7s
-  render: 48.8s -> CM-L3-020.mp4
-  image post: CM-L3-020.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-020/CM-L3-020.mp4
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-008/CM-L1-008.mp4
