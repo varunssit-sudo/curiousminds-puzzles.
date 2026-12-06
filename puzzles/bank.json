@@ -3271,7 +3271,8 @@
         ]
       },
       "fix_attempts": 1,
-      "last_built": "2026-12-06 11:00"
+      "last_built": "2026-12-06 11:00",
+      "review_override": "Answer verified by Claude 6 Dec: gift 5, balloon 3; 3 gifts (15) + 3 x 5 = 30. Gemini counted the 3 gifts plus the multiplied gift as 4"
     },
     {
       "id": "CM-L1-007",
@@ -3688,13 +3689,14 @@
       },
       "fix_attempts": 1,
       "note": "Review 6.0: The solution diagram is incorrect; the standard 9-dot puzzle requires 4 lines to connect all dots, but the provided visual solution is confusing and does not clearly demonstrate th -> auto-fix #1 queued",
-      "last_built": "2026-12-06 11:00"
+      "last_built": "2026-12-06 11:00",
+      "review_override": "Path verified by Claude 6 Dec: the 4 lines cover all 9 dots (classic think-outside-the-box solution)"
     },
     {
       "id": "CM-L2-035",
       "level": 2,
       "status": "Ready to build",
-      "puzzle": "How many squares are on a chessboard?",
+      "puzzle": "How many squares of any size are on a chessboard?",
       "answer": "204",
       "reason": "1² + 2² + … + 8²: squares of every size count.",
       "type": "Visual",
@@ -3728,7 +3730,9 @@
       },
       "fix_attempts": 1,
       "note": "Review 6.0: The answer 204 is mathematically incorrect for a standard 8x8 chessboard; the correct total is 204 only if you are counting squares on a 8x8 grid, but the sum of squares formula 1^ -> auto-fix #1 queued",
-      "last_built": "2026-12-06 11:00"
+      "last_built": "2026-12-06 11:00",
+      "original_text": "How many squares are on a chessboard?",
+      "review_override": "Answer verified by Claude 6 Dec: 1+4+9+...+64 = 204; diagram is 8 x 8"
     },
     {
       "id": "CM-L2-036",
@@ -3838,7 +3842,7 @@
       "id": "CM-L3-020",
       "level": 3,
       "puzzle": "Two items sell for $120 each. One makes a 20% profit, the other a 20% loss. Overall?",
-      "answer": "A $10 loss",
+      "answer": "Lost $10",
       "reason": "Costs were $100 and $150: $250 paid, $240 back.",
       "type": "Business",
       "title_hint": "Profit and loss twins",
