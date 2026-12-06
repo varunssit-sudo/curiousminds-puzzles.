@@ -2353,7 +2353,7 @@
       "id": "CM-L1-004",
       "level": 1,
       "slot": "2026-12-23 · 09:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What letter comes next? A, C, F, J, O, ?",
       "answer": "U",
       "reason": "The gaps grow by one each time: +2, +3, +4, +5, +6.",
@@ -2371,11 +2371,44 @@
       ],
       "trap": "T",
       "answer_emoji": "🔠",
-      "audio_review": 6.0,
-      "review_score": 9.0,
+      "audio_review": 10.0,
+      "review_score": 8.0,
       "fix_attempts": 0,
       "note": "",
-      "last_built": "2026-12-06 01:01"
+      "last_built": "2026-12-06 11:00",
+      "fix": null,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.936
+        ],
+        "puzzle": [
+          2.936,
+          7.381
+        ],
+        "timer": [
+          7.381,
+          16.337
+        ],
+        "reveal": [
+          16.337,
+          27.272
+        ],
+        "outro": [
+          27.272,
+          30.872
+        ],
+        "total": 30.872,
+        "cd_delay": 3.556,
+        "ans_t": 18.352,
+        "puzzle_voice": 3.944,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-004/CM-L1-004.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-004/CM-L1-004.jpg",
+      "duration_s": 30.9,
+      "audio_script": "Only 67 percent get this right.\nWhat letter comes next? A, C, F, J, O, ?\nPause the video, and drop your answer in the comments.\nThe answer is...\nU! <break time='400ms'/> The gaps grow by one each time: plus 2, plus 3, plus 4, plus 5, plus 6.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L2-030",
@@ -2508,7 +2541,7 @@
       "id": "CM-L1-005",
       "level": 1,
       "slot": "2026-12-24 · 09:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "🍎 + 🍎 = 12",
@@ -2527,11 +2560,45 @@
       "gemini_answer": "10",
       "answer_check_hash": "206fba4e973c",
       "answer_checked_at": "2026-12-05 20:32",
-      "review_score": 6.0,
+      "review_score": 9.0,
       "fix_attempts": 0,
       "note": "",
-      "last_built": "2026-12-06 01:01",
-      "review_override": "Answer verified by Claude 6 Dec (one emoji = one item); Gemini's picture check wrongly sees bunches/inconsistency"
+      "last_built": "2026-12-06 11:00",
+      "review_override": "Answer verified by Claude 6 Dec (one emoji = one item); Gemini's picture check wrongly sees bunches/inconsistency",
+      "fix": null,
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.171
+        ],
+        "puzzle": [
+          3.171,
+          9.836
+        ],
+        "timer": [
+          9.836,
+          18.792
+        ],
+        "reveal": [
+          18.792,
+          28.29
+        ],
+        "outro": [
+          28.29,
+          31.89
+        ],
+        "total": 31.89,
+        "cd_delay": 3.556,
+        "ans_t": 20.808,
+        "puzzle_voice": 6.165,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-005/CM-L1-005.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-005/CM-L1-005.jpg",
+      "duration_s": 31.9,
+      "audio_script": "Only 71 percent get this right.\nTwo apples make twelve. Two bananas make eight. So what is an apple plus a banana?\nPause the video, and drop your answer in the comments.\nThe answer is...\n10! <break time='400ms'/> Apple equals 6, banana equals 4, so 6 plus 4 equals 10.\nGot it right? Follow for tomorrow's puzzle."
     },
     {
       "id": "CM-L2-031",
@@ -2849,7 +2916,7 @@
       "id": "CM-L2-006",
       "level": 2,
       "slot": "2026-12-23 · 19:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "🍕 + 🍕 + 🍕 = 24",
@@ -2873,8 +2940,42 @@
       "review_score": 6.0,
       "fix_attempts": 0,
       "note": "",
-      "last_built": "2026-12-06 01:01",
-      "review_override": "Answer verified by Claude 6 Dec (one emoji = one item); Gemini's picture check wrongly sees bunches/inconsistency"
+      "last_built": "2026-12-06 11:00",
+      "review_override": "Answer verified by Claude 6 Dec (one emoji = one item); Gemini's picture check wrongly sees bunches/inconsistency",
+      "fix": null,
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          10.411
+        ],
+        "timer": [
+          10.411,
+          24.367
+        ],
+        "reveal": [
+          24.367,
+          41.023
+        ],
+        "outro": [
+          41.023,
+          44.623
+        ],
+        "total": 44.623,
+        "cd_delay": 3.556,
+        "ans_t": 26.382,
+        "puzzle_voice": 7.288,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-006/CM-L2-006.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-006/CM-L2-006.jpg",
+      "duration_s": 44.6,
+      "audio_script": "Only 42 percent solve this.\nPizza, burger and fries each have a value. Work them out, then solve the last line. Careful with the order.\nPause the video, and drop your answer in the comments.\nThe answer is...\n32! <break time='400ms'/> Pizza equals 8, burger equals 6, fries equals 4. Multiply first: 8 plus 6 times 4 equals 32. Most people say 56.\nGot it right? Follow for tomorrow's puzzle."
     },
     {
       "id": "CM-L2-007",
@@ -3005,7 +3106,7 @@
       "id": "CM-L2-009",
       "level": 2,
       "slot": "2026-12-25 · 14:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "⭐x3 + ⭐x3 = 12",
@@ -3030,14 +3131,48 @@
       "answer_check_note": "Gemini batch said 24; answer verified by Claude 5 Dec",
       "review_score": 6.0,
       "fix_attempts": 0,
-      "last_built": "2026-12-06 01:01",
-      "review_override": "Answer verified by Claude 6 Dec (one emoji = one item); Gemini's picture check wrongly sees bunches/inconsistency"
+      "last_built": "2026-12-06 11:00",
+      "review_override": "Answer verified by Claude 6 Dec (one emoji = one item); Gemini's picture check wrongly sees bunches/inconsistency",
+      "fix": null,
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.936
+        ],
+        "puzzle": [
+          2.936,
+          9.314
+        ],
+        "timer": [
+          9.314,
+          23.27
+        ],
+        "reveal": [
+          23.27,
+          38.332
+        ],
+        "outro": [
+          38.332,
+          41.932
+        ],
+        "total": 41.932,
+        "cd_delay": 3.556,
+        "ans_t": 25.285,
+        "puzzle_voice": 5.878,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-009/CM-L2-009.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-009/CM-L2-009.jpg",
+      "duration_s": 41.9,
+      "audio_script": "Only 34 percent solve this.\nStars, moons and a sun. Count every star, then solve the last line.\nPause the video, and drop your answer in the comments.\nThe answer is...\n29! <break time='400ms'/> Each star equals 2, moon equals 5, sun equals 9. Two stars equals 4, then 9 plus 4 times 5 equals 29.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L2-010",
       "level": 2,
       "slot": "2026-12-25 · 19:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "🚗 + 🚗 = 20",
@@ -3059,7 +3194,43 @@
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "15",
       "note": "",
-      "answer_check_note": "Gemini batch said 11; answer verified by Claude 5 Dec"
+      "answer_check_note": "Gemini batch said 11; answer verified by Claude 5 Dec",
+      "fix": null,
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.335
+        ],
+        "puzzle": [
+          2.335,
+          8.295
+        ],
+        "timer": [
+          8.295,
+          22.251
+        ],
+        "reveal": [
+          22.251,
+          35.432
+        ],
+        "outro": [
+          35.432,
+          39.032
+        ],
+        "total": 39.032,
+        "cd_delay": 3.556,
+        "ans_t": 24.24,
+        "puzzle_voice": 5.46,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-010/CM-L2-010.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-010/CM-L2-010.jpg",
+      "review_score": 9.0,
+      "duration_s": 39.0,
+      "audio_script": "Only 38 percent solve this.\nA car, a bike and a scooter. Find each value. What does the last line make?\nPause the video, and drop your answer in the comments.\nAnd the answer...\n8! <break time='400ms'/> Car equals 10, bike equals 3, scooter equals 2. Divide first: 10 divided by 2 plus 3 equals 8.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L2-011",
@@ -3086,14 +3257,27 @@
       "answer_check_hash": "08f0267cc2a8",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "33",
-      "note": "",
-      "answer_check_note": "Gemini batch said 21; answer verified by Claude 5 Dec"
+      "note": "Review 4.0: The puzzle logic is flawed: the final line shows 4 gifts, but the explanation assumes 3 gifts.; The visual representation of the final line is inconsistent with the provided soluti -> auto-fix #1 queued",
+      "answer_check_note": "Gemini batch said 21; answer verified by Claude 5 Dec",
+      "review_score": 4.0,
+      "fix": {
+        "kind": "video",
+        "score": 4.0,
+        "issues": [
+          "The puzzle logic is flawed: the final line shows 4 gifts, but the explanation assumes 3 gifts.",
+          "The visual representation of the final line is inconsistent with the provided solution.",
+          "The math explanation is confusing because it does not account for the change in the number of items in the final equation.",
+          "The puzzle is misleading due to the visual discrepancy between the equation and the explanation."
+        ]
+      },
+      "fix_attempts": 1,
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L1-007",
       "level": 1,
       "slot": "2027-01-01 · 19:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "⭐ + ⭐ + ⭐ = 15",
@@ -3112,7 +3296,44 @@
       "gemini_answer": "20",
       "answer_check_hash": "fee89e87eb20",
       "answer_checked_at": "2026-12-05 20:32",
-      "trap": "24"
+      "trap": "24",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.041
+        ],
+        "puzzle": [
+          3.041,
+          9.288
+        ],
+        "timer": [
+          9.288,
+          18.244
+        ],
+        "reveal": [
+          18.244,
+          28.081
+        ],
+        "outro": [
+          28.081,
+          31.681
+        ],
+        "total": 31.681,
+        "cd_delay": 3.556,
+        "ans_t": 20.259,
+        "puzzle_voice": 5.747,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-007/CM-L1-007.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-007/CM-L1-007.jpg",
+      "review_score": 9.0,
+      "duration_s": 31.7,
+      "audio_script": "Only 58 percent get this right.\nThree stars make fifteen. A star and a moon make nine. What is a moon times a star?\nPause the video, and drop your answer in the comments.\nThe answer is...\n20! <break time='400ms'/> Star equals 5, moon equals 4, so 4 times 5 equals 20.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L1-008",
@@ -3138,14 +3359,25 @@
       "answer_check_hash": "78391e671350",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "18",
-      "note": "",
-      "answer_check_note": "Gemini batch said 6; answer verified by Claude 5 Dec"
+      "note": "Audio review 6.0: The script asks 'What do two cookies and a donut make?' but the audio says 'What do two cookies and a donut make?' and then the audio says '11' instead of '11! Donut equals 5, cook -> auto-fix #1 queued",
+      "answer_check_note": "Gemini batch said 6; answer verified by Claude 5 Dec",
+      "audio_review": 6.0,
+      "review_score": 9.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "The script asks 'What do two cookies and a donut make?' but the audio says 'What do two cookies and a donut make?' and then the audio says '11' instead of '11! Donut equals 5, cookie equals 3, so 3 plus 3 plus 5 equals 11.'"
+        ]
+      },
+      "fix_attempts": 1,
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L1-009",
       "level": 1,
       "slot": "2027-01-03 · 19:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "⚽ + ⚽ = 16",
@@ -3166,13 +3398,49 @@
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "11",
       "note": "",
-      "answer_check_note": "Gemini batch said 19; answer verified by Claude 5 Dec"
+      "answer_check_note": "Gemini batch said 19; answer verified by Claude 5 Dec",
+      "fix": null,
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.936
+        ],
+        "puzzle": [
+          2.936,
+          10.959
+        ],
+        "timer": [
+          10.959,
+          19.916
+        ],
+        "reveal": [
+          19.916,
+          30.093
+        ],
+        "outro": [
+          30.093,
+          33.693
+        ],
+        "total": 33.693,
+        "cd_delay": 3.556,
+        "ans_t": 21.905,
+        "puzzle_voice": 7.523,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-009/CM-L1-009.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-009/CM-L1-009.jpg",
+      "review_score": 9.0,
+      "duration_s": 33.7,
+      "audio_script": "Only 67 percent get this right.\nTwo footballs make sixteen. A football minus a basketball is three. What is a basketball plus a football?\nPause the video, and drop your answer in the comments.\nHere's the answer.\n13! <break time='400ms'/> Football equals 8, basketball equals 5, so 5 plus 8 equals 13.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L1-010",
       "level": 1,
       "slot": "2027-01-04 · 19:00",
-      "status": "Ready to build",
+      "status": "Rendered",
       "type": "picture_equation",
       "rows": [
         "🐱 + 🐱 + 🐱 = 30",
@@ -3191,12 +3459,49 @@
       "gemini_answer": "3",
       "answer_check_hash": "3ec775678d92",
       "answer_checked_at": "2026-12-05 20:32",
-      "trap": "8"
+      "trap": "8",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.171
+        ],
+        "puzzle": [
+          3.171,
+          9.052
+        ],
+        "timer": [
+          9.052,
+          18.009
+        ],
+        "reveal": [
+          18.009,
+          27.428
+        ],
+        "outro": [
+          27.428,
+          31.028
+        ],
+        "total": 31.028,
+        "cd_delay": 3.556,
+        "ans_t": 20.024,
+        "puzzle_voice": 5.381,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-010/CM-L1-010.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-010/CM-L1-010.jpg",
+      "review_score": 9.0,
+      "duration_s": 31.0,
+      "audio_script": "Only 71 percent get this right.\nThree cats make thirty. Two dogs make fourteen. What is a cat minus a dog?\nPause the video, and drop your answer in the comments.\nThe answer is...\n3! <break time='400ms'/> Cat equals 10, dog equals 7, so 10 minus 7 equals 3.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L2-032",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "6 + 4 = 4 is made of matchsticks. Move one match to make it true.",
       "answer": "0 + 4 = 4 (or 8 − 4 = 4)",
       "reason": "Move the 6's middle match to its top right: 0 + 4 = 4. Or move the plus sign's upright onto the 6: 8 − 4 = 4.",
@@ -3220,12 +3525,49 @@
       "answer_checked_at": "2026-12-05 20:32",
       "title": "MATCHSTICK LOGIC TEST",
       "trap": "8-4=4",
-      "answer_emoji": "0️⃣"
+      "answer_emoji": "0️⃣",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.858
+        ],
+        "puzzle": [
+          2.858,
+          9.209
+        ],
+        "timer": [
+          9.209,
+          23.166
+        ],
+        "reveal": [
+          23.166,
+          42.25
+        ],
+        "outro": [
+          42.25,
+          45.85
+        ],
+        "total": 45.85,
+        "cd_delay": 3.556,
+        "ans_t": 25.154,
+        "puzzle_voice": 5.851,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-032/CM-L2-032.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-032/CM-L2-032.jpg",
+      "review_score": 8.0,
+      "duration_s": 45.9,
+      "audio_script": "Only 46 percent solve this.\n6 plus 4 equals 4 is made of matchsticks. Move one match to make it true.\nPause the video, and drop your answer in the comments.\nAnd the answer...\n0 plus 4 equals 4 (or 8 minus 4 equals 4)! <break time='400ms'/> Move the 6's middle match to its top right: 0 plus 4 equals 4. Or move the plus sign's upright onto the 6: 8 minus 4 equals 4.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L2-033",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A triangle with two lines from its top corner down to the base. How many triangles?",
       "answer": "6",
       "reason": "3 small, 2 made of two parts, 1 big.",
@@ -3245,7 +3587,44 @@
       "answer_checked_at": "2026-12-05 20:32",
       "title": "HIDDEN TRIANGLE COUNT",
       "trap": "3",
-      "answer_emoji": "6️⃣"
+      "answer_emoji": "6️⃣",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          8.634
+        ],
+        "timer": [
+          8.634,
+          22.591
+        ],
+        "reveal": [
+          22.591,
+          30.312
+        ],
+        "outro": [
+          30.312,
+          33.912
+        ],
+        "total": 33.912,
+        "cd_delay": 3.556,
+        "ans_t": 24.58,
+        "puzzle_voice": 5.512,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-033/CM-L2-033.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-033/CM-L2-033.jpg",
+      "review_score": 9.0,
+      "duration_s": 33.9,
+      "audio_script": "Only 31 percent solve this.\nA triangle with two lines from its top corner down to the base. How many triangles?\nPause the video, and drop your answer in the comments.\nHere's the answer.\n6! <break time='400ms'/> 3 small, 2 made of two parts, 1 big.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L2-034",
@@ -3296,7 +3675,20 @@
       "answer_checked_at": "2026-12-05 20:32",
       "title": "CONNECT THE DOTS",
       "trap": "Staying inside the box",
-      "answer_emoji": "〰️"
+      "answer_emoji": "〰️",
+      "review_score": 6.0,
+      "fix": {
+        "kind": "video",
+        "score": 6.0,
+        "issues": [
+          "The solution diagram is incorrect; the standard 9-dot puzzle requires 4 lines to connect all dots, but the provided visual solution is confusing and does not clearly demonstrate the correct path.",
+          "The visual solution uses an unconventional and non-standard path that makes the puzzle harder to understand rather than providing the classic, elegant solution.",
+          "The text in the solution frame is slightly cluttered."
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Review 6.0: The solution diagram is incorrect; the standard 9-dot puzzle requires 4 lines to connect all dots, but the provided visual solution is confusing and does not clearly demonstrate th -> auto-fix #1 queued",
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L2-035",
@@ -3323,12 +3715,25 @@
       "answer_checked_at": "2026-12-05 20:32",
       "title": "CHESSBOARD SQUARE COUNT",
       "trap": "64",
-      "answer_emoji": "2️⃣"
+      "answer_emoji": "2️⃣",
+      "review_score": 6.0,
+      "fix": {
+        "kind": "video",
+        "score": 6.0,
+        "issues": [
+          "The answer 204 is mathematically incorrect for a standard 8x8 chessboard; the correct total is 204 only if you are counting squares on a 8x8 grid, but the sum of squares formula 1^2 + 2^2 + ... + 8^2 equals 204. However, the prompt asks for 'squares on a chessboard', which is a classic riddle often answered as 64 (the individual squares) or 204 (all possible squares). Presenting 204 without clarifying that it includes all sizes is confusing.",
+          "The visual representation of the chessboard is a 6x6 grid, not an 8x8 grid, which contradicts the math provided in the answer.",
+          "The math notation in the reveal frame (1^2 + 2^2... + 8^2) is inconsistent with the visual grid shown."
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Review 6.0: The answer 204 is mathematically incorrect for a standard 8x8 chessboard; the correct total is 204 only if you are counting squares on a 8x8 grid, but the sum of squares formula 1^ -> auto-fix #1 queued",
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L2-036",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "10 coins form a triangle pointing up. Move 3 coins to make it point down.",
       "answer": "Move the 3 corner coins",
       "reason": "Each corner moves to the opposite side.",
@@ -3390,7 +3795,44 @@
       "answer_checked_at": "2026-12-05 20:32",
       "title": "FLIP THE TRIANGLE",
       "trap": "Moving all coins",
-      "answer_emoji": "🔻"
+      "answer_emoji": "🔻",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          8.504
+        ],
+        "timer": [
+          8.504,
+          22.46
+        ],
+        "reveal": [
+          22.46,
+          30.312
+        ],
+        "outro": [
+          30.312,
+          33.912
+        ],
+        "total": 33.912,
+        "cd_delay": 3.556,
+        "ans_t": 24.449,
+        "puzzle_voice": 5.381,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-036/CM-L2-036.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-036/CM-L2-036.jpg",
+      "review_score": 9.0,
+      "duration_s": 33.9,
+      "audio_script": "Only 42 percent solve this.\n10 coins form a triangle pointing up. Move 3 coins to make it point down.\nPause the video, and drop your answer in the comments.\nHere's the answer.\nMove the 3 corner coins! <break time='400ms'/> Each corner moves to the opposite side.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L3-020",
@@ -3415,7 +3857,19 @@
         "💰",
         "📉"
       ],
-      "answer_emoji": "💸"
+      "answer_emoji": "💸",
+      "audio_review": 6.0,
+      "review_score": 8.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "A ten dollars loss!"
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Audio review 6.0: A ten dollars loss! -> auto-fix #1 queued",
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L1-027",
@@ -3426,7 +3880,7 @@
       "type": "Riddle",
       "title_hint": "Bigger when you take",
       "trap": "A debt",
-      "status": "Ready to build",
+      "status": "Rendered",
       "source": "Original (Claude, 6 Dec 2026)",
       "publish_date": "2027-01-05",
       "publish_time": "19:00",
@@ -3440,7 +3894,44 @@
         "⛏️",
         "🕳️"
       ],
-      "answer_emoji": "🕳️"
+      "answer_emoji": "🕳️",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.675
+        ],
+        "puzzle": [
+          2.675,
+          5.761
+        ],
+        "timer": [
+          5.761,
+          14.717
+        ],
+        "reveal": [
+          14.717,
+          21.211
+        ],
+        "outro": [
+          21.211,
+          24.811
+        ],
+        "total": 24.811,
+        "cd_delay": 3.556,
+        "ans_t": 16.706,
+        "puzzle_voice": 2.586,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-027/CM-L1-027.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-027/CM-L1-027.jpg",
+      "review_score": 10.0,
+      "duration_s": 24.8,
+      "audio_script": "Only 54 percent get this right.\nWhat gets bigger the more you take away from it?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nA hole! <break time='400ms'/> Every bit you dig out makes it larger.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L3-021",
@@ -3451,7 +3942,7 @@
       "type": "Business",
       "title_hint": "Buy more, pay less?",
       "trap": "No, you pay for 20 extra",
-      "status": "Ready to build",
+      "status": "Rendered",
       "source": "Original (Claude, 6 Dec 2026)",
       "publish_date": "2027-01-06",
       "publish_time": "19:00",
@@ -3465,7 +3956,44 @@
         "📦",
         "🏷️"
       ],
-      "answer_emoji": "✅"
+      "answer_emoji": "✅",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.518
+        ],
+        "puzzle": [
+          2.518,
+          15.27
+        ],
+        "timer": [
+          15.27,
+          34.226
+        ],
+        "reveal": [
+          34.226,
+          49.236
+        ],
+        "outro": [
+          49.236,
+          52.836
+        ],
+        "total": 52.836,
+        "cd_delay": 3.556,
+        "ans_t": 36.215,
+        "puzzle_voice": 12.251,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-021/CM-L3-021.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-021/CM-L3-021.jpg",
+      "review_score": 9.0,
+      "duration_s": 52.8,
+      "audio_script": "Only 7 percent can crack this.\nYou need 100 units at ten dollars each. The supplier says: buy 120 and get 20 percent off the whole order. Extras are worthless. Take the deal?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nYes: nine hundred sixty dollars versus one thousand dollars! <break time='400ms'/> 120 times eight dollars equals nine hundred sixty dollars still forty dollars less than 100 times ten dollars.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L1-028",
@@ -3475,7 +4003,7 @@
       "reason": "Its spine holds the pages together.",
       "type": "Riddle",
       "title_hint": "Spine, no bones",
-      "status": "Ready to build",
+      "status": "Rendered",
       "source": "Original (Claude, 6 Dec 2026)",
       "publish_date": "2027-01-07",
       "publish_time": "19:00",
@@ -3490,7 +4018,44 @@
         "📖"
       ],
       "trap": "A human",
-      "answer_emoji": "📖"
+      "answer_emoji": "📖",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.041
+        ],
+        "puzzle": [
+          3.041,
+          5.395
+        ],
+        "timer": [
+          5.395,
+          14.352
+        ],
+        "reveal": [
+          14.352,
+          20.846
+        ],
+        "outro": [
+          20.846,
+          24.446
+        ],
+        "total": 24.446,
+        "cd_delay": 3.556,
+        "ans_t": 16.367,
+        "puzzle_voice": 1.855,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-028/CM-L1-028.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-028/CM-L1-028.jpg",
+      "review_score": 10.0,
+      "duration_s": 24.4,
+      "audio_script": "Only 58 percent get this right.\nWhat has a spine but no bones?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA book! <break time='400ms'/> Its spine holds the pages together.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 11:00"
     },
     {
       "id": "CM-L3-022",
@@ -3501,7 +4066,7 @@
       "type": "Business",
       "title_hint": "Who got faster?",
       "trap": "Same, both saved 2 days",
-      "status": "Ready to build",
+      "status": "Rendered",
       "source": "Original (Claude, 6 Dec 2026)",
       "publish_date": "2027-01-08",
       "publish_time": "19:00",
@@ -3515,7 +4080,44 @@
         "🚚",
         "⏱️"
       ],
-      "answer_emoji": "🏁"
+      "answer_emoji": "🏁",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.701
+        ],
+        "puzzle": [
+          2.701,
+          9.314
+        ],
+        "timer": [
+          9.314,
+          28.27
+        ],
+        "reveal": [
+          28.27,
+          40.432
+        ],
+        "outro": [
+          40.432,
+          44.032
+        ],
+        "total": 44.032,
+        "cd_delay": 3.556,
+        "ans_t": 30.259,
+        "puzzle_voice": 6.113,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-022/CM-L3-022.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-022/CM-L3-022.jpg",
+      "review_score": 9.0,
+      "duration_s": 44.0,
+      "audio_script": "Only 2 percent can crack this.\nYou cut delivery from 10 days to 8. A rival cuts from 8 days to 6. Who improved more?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe rival: 25 percent versus 20 percent! <break time='400ms'/> 2 days off 10 is 20 percent; 2 days off 8 is 25 percent.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-06 11:00"
     }
   ],
   "removed_in_review": [
