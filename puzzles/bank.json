@@ -3405,7 +3405,17 @@
       "source": "Original (Claude, 6 Dec 2026)",
       "publish_date": "2027-01-04",
       "publish_time": "19:00",
-      "slot": "2027-01-04 · 19:00"
+      "slot": "2027-01-04 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "A loss of $10",
+      "answer_check_hash": "766f4a03c452",
+      "answer_checked_at": "2026-12-06 10:59",
+      "title": "Profit Or Loss?",
+      "visual_emojis": [
+        "💰",
+        "📉"
+      ],
+      "answer_emoji": "💸"
     },
     {
       "id": "CM-L1-027",
@@ -3420,7 +3430,17 @@
       "source": "Original (Claude, 6 Dec 2026)",
       "publish_date": "2027-01-05",
       "publish_time": "19:00",
-      "slot": "2027-01-05 · 19:00"
+      "slot": "2027-01-05 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "A hole",
+      "answer_check_hash": "0631d79f2123",
+      "answer_checked_at": "2026-12-06 10:59",
+      "title": "Growing By Removing",
+      "visual_emojis": [
+        "⛏️",
+        "🕳️"
+      ],
+      "answer_emoji": "🕳️"
     },
     {
       "id": "CM-L3-021",
@@ -3435,7 +3455,17 @@
       "source": "Original (Claude, 6 Dec 2026)",
       "publish_date": "2027-01-06",
       "publish_time": "19:00",
-      "slot": "2027-01-06 · 19:00"
+      "slot": "2027-01-06 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "Yes, it is cheaper",
+      "answer_check_hash": "e8959ec4ef46",
+      "answer_checked_at": "2026-12-06 10:59",
+      "title": "Bulk Buy Math",
+      "visual_emojis": [
+        "📦",
+        "🏷️"
+      ],
+      "answer_emoji": "✅"
     },
     {
       "id": "CM-L1-028",
@@ -3449,7 +3479,18 @@
       "source": "Original (Claude, 6 Dec 2026)",
       "publish_date": "2027-01-07",
       "publish_time": "19:00",
-      "slot": "2027-01-07 · 19:00"
+      "slot": "2027-01-07 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "A book",
+      "answer_check_hash": "974c7f795ae1",
+      "answer_checked_at": "2026-12-06 10:59",
+      "title": "Spine Without Bones",
+      "visual_emojis": [
+        "📚",
+        "📖"
+      ],
+      "trap": "A human",
+      "answer_emoji": "📖"
     },
     {
       "id": "CM-L3-022",
@@ -3464,7 +3505,17 @@
       "source": "Original (Claude, 6 Dec 2026)",
       "publish_date": "2027-01-08",
       "publish_time": "19:00",
-      "slot": "2027-01-08 · 19:00"
+      "slot": "2027-01-08 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "The rival",
+      "answer_check_hash": "53c7923f003e",
+      "answer_checked_at": "2026-12-06 10:59",
+      "title": "Speedy Delivery Gains",
+      "visual_emojis": [
+        "🚚",
+        "⏱️"
+      ],
+      "answer_emoji": "🏁"
     }
   ],
   "removed_in_review": [
