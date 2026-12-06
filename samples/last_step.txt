@@ -1,16 +1,5 @@
-step: build | puzzles: CM-L2-011, CM-L1-008
+step: build | puzzles: CM-L2-011
 CM-L2-011 (level 2)
-  fix #1: video, wording tightened: Gift + Gift = 10
-Gift + Balloon = 8
-Balloon + Gift = ? | Each gift is 5 and each balloon is 3, so 3 + 5 equals 8.
-  answer check: MISMATCH (Gemini: 30)
-CM-L1-008 (level 1)
-  fix #2: video, wording tightened: Two donuts = 10. One donut + one cookie = 8. What is one donut + two c | A donut is 5 and a cookie is 3, so 5 + 3 + 3 equals 11.
-  answer check: OK (Gemini: 11)
-  visuals: 🍩 🍪 | answer 🎯 | title SNACK MATHS
-  picture review (silent draft, before voicing): 9.0/10 ['The puzzle is mathematically sound, but the visual representation of the final equation (two cookies + one donut) is slightly ambiguous as it could be interpreted as a single unit rather than individual items.']
-  voice: hook 2.8s, puzzle 8.0s, prompt 3.1s, reveal_intro 1.5s, reveal 8.4s, outro 1.7s
-  render: 35.4s -> CM-L1-008.mp4
-  image post: CM-L1-008.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-008/CM-L1-008.mp4
+  answer check: OK (Gemini: 30)
+  visuals: 🎁 🎈 | answer 🎯 | title PARTY MATHS
+  picture review (silent draft, before voicing): 4.0/10 ['The puzzle logic is flawed: the last line contains 4 gifts, but the explanation assumes 3 gifts equal 15 (implying 1 gift = 5), which contradicts the first line where 4 gifts equal 20 (implying 1 gift = 5).', 'The visual representation of the last line is confusing because it shows 4 gifts, but the math provided in the reveal uses 3 gifts.', 'The explanation in the reveal is mathematically inconsistent with the visual puzzle provided.', 'The answer 30 is incorrect based on standard order of operations (PEMDAS) if the last line is interpreted as 4 gifts + 1 balloon * 1 gift.']

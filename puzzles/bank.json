@@ -3252,15 +3252,26 @@
       "publish_date": "2026-12-26",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
-      "answer_check_hash": "d6cf363b3d47",
-      "answer_checked_at": "2026-12-06 13:56",
+      "answer_check_hash": "08f0267cc2a8",
+      "answer_checked_at": "2026-12-06 14:03",
       "trap": "33",
-      "note": "Auto-fix rewrote the wording into a different sum; restored original, answer 30 verified by Claude 6 Dec",
+      "note": "Review 4.0: The puzzle logic is flawed: the last line contains 4 gifts, but the explanation assumes 3 gifts equal 15 (implying 1 gift = 5), which contradicts the first line where 4 gifts equal -> auto-fix #2 queued",
       "answer_check_note": "Gemini batch said 21; answer verified by Claude 5 Dec",
       "review_score": 4.0,
-      "fix": null,
-      "fix_attempts": 1,
-      "last_built": "2026-12-06 13:56"
+      "fix": {
+        "kind": "video",
+        "score": 4.0,
+        "issues": [
+          "The puzzle logic is flawed: the last line contains 4 gifts, but the explanation assumes 3 gifts equal 15 (implying 1 gift = 5), which contradicts the first line where 4 gifts equal 20 (implying 1 gift = 5).",
+          "The visual representation of the last line is confusing because it shows 4 gifts, but the math provided in the reveal uses 3 gifts.",
+          "The explanation in the reveal is mathematically inconsistent with the visual puzzle provided.",
+          "The answer 30 is incorrect based on standard order of operations (PEMDAS) if the last line is interpreted as 4 gifts + 1 balloon * 1 gift."
+        ]
+      },
+      "fix_attempts": 2,
+      "last_built": "2026-12-06 14:03",
+      "answer_check": "OK",
+      "gemini_answer": "30"
     },
     {
       "id": "CM-L1-007",
