@@ -3236,7 +3236,7 @@
       "id": "CM-L2-011",
       "level": 2,
       "slot": "2026-12-26 · 19:00",
-      "status": "Ready to build",
+      "status": "Answer mismatch",
       "type": "picture_equation",
       "rows": [
         "🎁x2 + 🎁x2 = 20",
@@ -3244,20 +3244,20 @@
         "🎁 − 🎈 = 2",
         "🎁x3 + 🎈 × 🎁 = ?"
       ],
-      "puzzle": "Gifts and balloons. Count the gifts in every row, then solve the last line.",
+      "puzzle": "Gift + Gift = 10\nGift + Balloon = 8\nBalloon + Gift = ?\n(Each gift is 5, each balloon is 3)",
       "answer": "30",
-      "reason": "Each gift = 5, balloon = 3. Three gifts = 15, then 15 + 3 × 5 = 30.",
+      "reason": "Each gift is 5 and each balloon is 3, so 3 + 5 equals 8.",
       "title": "PARTY MATHS",
       "source": "Original",
       "publish_date": "2026-12-26",
       "publish_time": "19:00",
       "answer_emoji": "🎯",
-      "answer_check": "OK",
-      "gemini_answer": "21",
-      "answer_check_hash": "08f0267cc2a8",
-      "answer_checked_at": "2026-12-05 20:32",
+      "answer_check": "Mismatch",
+      "gemini_answer": "30",
+      "answer_check_hash": "0d8497ce92f0",
+      "answer_checked_at": "2026-12-06 13:39",
       "trap": "33",
-      "note": "Review 4.0: The puzzle logic is flawed: the last line shows 4 gifts, but the explanation assumes 3 gifts.; The visual representation of the gifts in the final equation is inconsistent with the -> auto-fix #1 queued",
+      "note": "Answer check mismatch; Gemini said: 30",
       "answer_check_note": "Gemini batch said 21; answer verified by Claude 5 Dec",
       "review_score": 4.0,
       "fix": {
@@ -3271,7 +3271,11 @@
         ]
       },
       "fix_attempts": 1,
-      "last_built": "2026-12-06 12:56"
+      "last_built": "2026-12-06 13:39",
+      "original_text": {
+        "puzzle": "Gifts and balloons. Count the gifts in every row, then solve the last line.",
+        "reason": "Each gift = 5, balloon = 3. Three gifts = 15, then 15 + 3 × 5 = 30."
+      }
     },
     {
       "id": "CM-L1-007",
@@ -3359,19 +3363,22 @@
       "answer_check_hash": "78391e671350",
       "answer_checked_at": "2026-12-05 20:32",
       "trap": "18",
-      "note": "Audio review 6.0: The script asks 'What do two cookies and a donut make?' but the audio says 'What do two cookies and a donut make?' and then the audio says '11' instead of '11! Donut equals 5, cook -> auto-fix #1 queued",
+      "note": "Review 6.0: The puzzle is mathematically ambiguous because the final equation uses two cookies, but the second line only defines one cookie.; The visual representation of the cookies is identi -> auto-fix #2 queued",
       "answer_check_note": "Gemini batch said 6; answer verified by Claude 5 Dec",
       "audio_review": 6.0,
-      "review_score": 9.0,
+      "review_score": 6.0,
       "fix": {
-        "kind": "audio",
+        "kind": "video",
         "score": 6.0,
         "issues": [
-          "The script asks 'What do two cookies and a donut make?' but the audio says 'What do two cookies and a donut make?' and then the audio says '11' instead of '11! Donut equals 5, cookie equals 3, so 3 plus 3 plus 5 equals 11.'"
+          "The puzzle is mathematically ambiguous because the final equation uses two cookies, but the second line only defines one cookie.",
+          "The visual representation of the cookies is identical in both the second and third lines, making the assumption that two cookies equal 6 (3+3) confusing without explicit visual distinction.",
+          "The puzzle logic relies on an unstated assumption that the number of items corresponds to the value, which can be misleading for viewers."
         ]
       },
-      "fix_attempts": 1,
-      "last_built": "2026-12-06 11:00"
+      "fix_attempts": 2,
+      "last_built": "2026-12-06 13:39",
+      "plain_reveal": true
     },
     {
       "id": "CM-L1-009",
@@ -3629,10 +3636,10 @@
     {
       "id": "CM-L2-034",
       "level": 2,
-      "status": "Ready to build",
-      "puzzle": "Join 9 dots in a 3 × 3 grid with 4 straight lines without lifting your pen.",
+      "status": "Rendered",
+      "puzzle": "Connect these 9 dots in a 3x3 grid using only 4 straight lines without lifting your pen.",
       "answer": "Extend the lines beyond the grid",
-      "reason": "The original 'think outside the box'.",
+      "reason": "You must draw lines that extend beyond the boundary of the dots to solve it.",
       "type": "Visual",
       "title_hint": "Nine dots",
       "source": "Classic (tracker #48)",
@@ -3670,33 +3677,62 @@
       "publish_time": "19:00",
       "slot": "2026-12-29 · 19:00",
       "answer_check": "OK",
-      "gemini_answer": "Extend lines outside the grid",
-      "answer_check_hash": "2b02a12dc6f1",
-      "answer_checked_at": "2026-12-05 20:32",
+      "gemini_answer": "Extend the lines beyond the 3x3 grid boundaries to create a path that covers all 9 dots in 4 segments.",
+      "answer_check_hash": "5e4fa2b3a6a9",
+      "answer_checked_at": "2026-12-06 13:41",
       "title": "CONNECT THE DOTS",
       "trap": "Staying inside the box",
       "answer_emoji": "〰️",
-      "review_score": 6.0,
-      "fix": {
-        "kind": "video",
-        "score": 6.0,
-        "issues": [
-          "The provided answer graphic is incorrect; the standard 9-dot puzzle requires 4 lines, but the visual solution shown uses a non-standard, confusing path that does not clearly connect all dots.",
-          "The visual solution is cluttered and difficult to follow due to the overlapping lines and small numbering.",
-          "The puzzle text is readable, but the solution graphic is poorly executed for a short-form video format."
-        ]
-      },
+      "review_score": 9.0,
+      "fix": null,
       "fix_attempts": 1,
-      "note": "Review 6.0: The provided answer graphic is incorrect; the standard 9-dot puzzle requires 4 lines, but the visual solution shown uses a non-standard, confusing path that does not clearly connec -> auto-fix #1 queued",
-      "last_built": "2026-12-06 13:11"
+      "note": "",
+      "last_built": "2026-12-06 13:39",
+      "original_text": {
+        "puzzle": "Join 9 dots in a 3 × 3 grid with 4 straight lines without lifting your pen.",
+        "reason": "The original 'think outside the box'."
+      },
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.936
+        ],
+        "puzzle": [
+          2.936,
+          10.385
+        ],
+        "timer": [
+          10.385,
+          24.341
+        ],
+        "reveal": [
+          24.341,
+          34.623
+        ],
+        "outro": [
+          34.623,
+          38.223
+        ],
+        "total": 38.223,
+        "cd_delay": 3.556,
+        "ans_t": 26.356,
+        "puzzle_voice": 6.949,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-034/CM-L2-034.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-034/CM-L2-034.jpg",
+      "duration_s": 38.2,
+      "audio_script": "Only 34 percent solve this.\nConnect these 9 dots in a 3 times 3 grid using only 4 straight lines without lifting your pen.\nPause the video, and drop your answer in the comments.\nThe answer is...\nExtend the lines beyond the grid! <break time='400ms'/> You must draw lines that extend beyond the boundary of the dots to solve it.\nGot it right? Follow for tomorrow's puzzle."
     },
     {
       "id": "CM-L2-035",
       "level": 2,
-      "status": "Ready to build",
-      "puzzle": "How many squares of any size are on a chessboard?",
+      "status": "Rendered",
+      "puzzle": "How many total squares of any size are on a standard 8x8 chessboard?",
       "answer": "204",
-      "reason": "1² + 2² + … + 8²: squares of every size count.",
+      "reason": "The total is the sum of squares from 1² to 8², which equals 204.",
       "type": "Visual",
       "title_hint": "Chessboard squares",
       "source": "Classic (tracker #49)",
@@ -3711,26 +3747,51 @@
       "slot": "2026-12-30 · 19:00",
       "answer_check": "OK",
       "gemini_answer": "204",
-      "answer_check_hash": "6eb2970a9395",
-      "answer_checked_at": "2026-12-05 20:32",
+      "answer_check_hash": "987bce3851f8",
+      "answer_checked_at": "2026-12-06 13:45",
       "title": "CHESSBOARD SQUARE COUNT",
       "trap": "64",
       "answer_emoji": "2️⃣",
-      "review_score": 6.0,
-      "fix": {
-        "kind": "video",
-        "score": 6.0,
-        "issues": [
-          "The answer 204 is mathematically incorrect for a standard 8x8 chessboard; the correct total is 204 only if you are counting squares on a 8x8 grid, but the sum of squares formula 1^2 + 2^2 + ... + 8^2 equals 204. However, the prompt asks for 'squares on a chessboard', which is a classic riddle often answered as 64 (the individual squares) or 204 (all possible squares). Presenting 204 without clarifying that it includes all sizes is confusing.",
-          "The visual representation of the chessboard is a 6x6 grid, not an 8x8 grid, which contradicts the math provided in the answer.",
-          "The math notation in the reveal frame (1^2 + 2^2... + 8^2) is inconsistent with the visual grid shown."
-        ]
-      },
+      "review_score": 10.0,
+      "fix": null,
       "fix_attempts": 1,
-      "note": "Review 6.0: The answer 204 is mathematically incorrect for a standard 8x8 chessboard; the correct total is 204 only if you are counting squares on a 8x8 grid, but the sum of squares formula 1^ -> auto-fix #1 queued",
-      "last_built": "2026-12-06 11:00",
+      "note": "",
+      "last_built": "2026-12-06 13:39",
       "original_text": "How many squares are on a chessboard?",
-      "review_override": "Answer verified by Claude 6 Dec: 1+4+9+...+64 = 204; diagram is 8 x 8"
+      "review_override": "Answer verified by Claude 6 Dec: 1+4+9+...+64 = 204; diagram is 8 x 8",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.335
+        ],
+        "puzzle": [
+          2.335,
+          7.799
+        ],
+        "timer": [
+          7.799,
+          21.755
+        ],
+        "reveal": [
+          21.755,
+          32.246
+        ],
+        "outro": [
+          32.246,
+          35.846
+        ],
+        "total": 35.846,
+        "cd_delay": 3.556,
+        "ans_t": 23.744,
+        "puzzle_voice": 4.963,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-035/CM-L2-035.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-035/CM-L2-035.jpg",
+      "duration_s": 35.8,
+      "audio_script": "Only 38 percent solve this.\nHow many total squares of any size are on a standard 8 times 8 chessboard?\nPause the video, and drop your answer in the comments.\nAnd the answer...\n204! <break time='400ms'/> The total is the sum of squares from 1 squared to 8 squared, which equals 204.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L2-036",
@@ -3845,33 +3906,60 @@
       "type": "Business",
       "title_hint": "Profit and loss twins",
       "trap": "Break even",
-      "status": "Ready to build",
+      "status": "Rendered",
       "source": "Original (Claude, 6 Dec 2026)",
       "publish_date": "2027-01-04",
       "publish_time": "19:00",
       "slot": "2027-01-04 · 19:00",
       "answer_check": "OK",
-      "gemini_answer": "A loss of $10",
-      "answer_check_hash": "766f4a03c452",
-      "answer_checked_at": "2026-12-06 10:59",
+      "gemini_answer": "$10 loss",
+      "answer_check_hash": "9db8a9885506",
+      "answer_checked_at": "2026-12-06 13:50",
       "title": "Profit Or Loss?",
       "visual_emojis": [
         "💰",
         "📉"
       ],
       "answer_emoji": "💸",
-      "audio_review": 6.0,
-      "review_score": 8.0,
-      "fix": {
-        "kind": "audio",
-        "score": 6.0,
-        "issues": [
-          "A ten dollars loss!"
-        ]
-      },
+      "audio_review": 10.0,
+      "review_score": 9.0,
+      "fix": null,
       "fix_attempts": 1,
-      "note": "Audio review 6.0: A ten dollars loss! -> auto-fix #1 queued",
-      "last_built": "2026-12-06 11:00"
+      "note": "",
+      "last_built": "2026-12-06 13:39",
+      "plain_reveal": true,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.675
+        ],
+        "puzzle": [
+          2.675,
+          11.247
+        ],
+        "timer": [
+          11.247,
+          30.203
+        ],
+        "reveal": [
+          30.203,
+          45.239
+        ],
+        "outro": [
+          45.239,
+          48.839
+        ],
+        "total": 48.839,
+        "cd_delay": 3.556,
+        "ans_t": 32.218,
+        "puzzle_voice": 8.072,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-020/CM-L3-020.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-020/CM-L3-020.jpg",
+      "duration_s": 48.8,
+      "audio_script": "Only 6 percent can crack this.\nTwo items sell for one hundred twenty dollars each. One makes a 20 percent profit, the other a 20 percent loss. Overall?\nPause the video, and drop your answer in the comments.\nThe answer is...\nThe answer is: Lost ten dollars. <break time='800ms'/> Costs were one hundred dollars and one hundred fifty dollars: two hundred fifty dollars paid, two hundred forty dollars back.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L1-027",
