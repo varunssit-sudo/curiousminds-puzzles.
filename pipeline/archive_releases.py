@@ -76,7 +76,7 @@ def main():
     moved, kept = [], []
     for r in rels:
         tag = r["tag"]
-        if tag.startswith("archive-"):
+        if tag.startswith("archive-") or tag.startswith("ff-"):   # ff-*: Flow & Formula reels, not puzzles
             continue
         p = by_id.get(tag)
         if p and (p.get("status") == "Rendered" or (p.get("status") == "Uploaded" and not finished(p, today))):
