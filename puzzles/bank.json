@@ -4611,7 +4611,7 @@
     {
       "id": "CM-L2-039",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "If a plane crashes on the border of two countries, where do they bury the survivors?",
       "answer": "Nowhere",
       "reason": "Survivors are not buried.",
@@ -4631,12 +4631,49 @@
       ],
       "trap": "On the border",
       "answer_emoji": "🚫",
-      "claude_review": "Kept by Claude 7 Dec"
+      "claude_review": "Kept by Claude 7 Dec",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          7.746
+        ],
+        "timer": [
+          7.746,
+          21.703
+        ],
+        "reveal": [
+          21.703,
+          27.935
+        ],
+        "outro": [
+          27.935,
+          31.535
+        ],
+        "total": 31.535,
+        "cd_delay": 3.556,
+        "ans_t": 23.692,
+        "puzzle_voice": 4.624,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-039/CM-L2-039.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-039/CM-L2-039.jpg",
+      "review_score": 10.0,
+      "duration_s": 31.5,
+      "audio_script": "Only 31 percent solve this.\nIf a plane crashes on the border of two countries, where do they bury the survivors?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nNowhere! <break time='400ms'/> Survivors are not buried.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-07 23:14"
     },
     {
       "id": "CM-L1-033",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What belongs to you but others use it more than you do?",
       "answer": "Your name",
       "reason": "A classic social riddle.",
@@ -4656,7 +4693,44 @@
       ],
       "trap": "Your toothbrush",
       "answer_emoji": "📛",
-      "claude_review": "Kept by Claude 7 Dec"
+      "claude_review": "Kept by Claude 7 Dec",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.675
+        ],
+        "puzzle": [
+          2.675,
+          6.545
+        ],
+        "timer": [
+          6.545,
+          15.501
+        ],
+        "reveal": [
+          15.501,
+          21.734
+        ],
+        "outro": [
+          21.734,
+          25.334
+        ],
+        "total": 25.334,
+        "cd_delay": 3.556,
+        "ans_t": 17.49,
+        "puzzle_voice": 3.37,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-033/CM-L1-033.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-033/CM-L1-033.jpg",
+      "review_score": 9.0,
+      "duration_s": 25.3,
+      "audio_script": "Only 54 percent get this right.\nWhat belongs to you but others use it more than you do?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nYour name! <break time='400ms'/> A classic social riddle.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-07 23:14"
     },
     {
       "id": "CM-L3-031",
@@ -4684,12 +4758,24 @@
       "old_render_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-019.mp4",
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-019.jpg",
       "archived": "archive-tests (2026-12-07)",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "audio_review": 6.0,
+      "review_score": 10.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "five hundred dollars five hundred dollars"
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Audio review 6.0: five hundred dollars five hundred dollars -> auto-fix #1 queued",
+      "last_built": "2026-12-07 23:14"
     },
     {
       "id": "CM-L1-034",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "If you have a bowl with six apples and you take away four, how many do you have?",
       "answer": "Four",
       "reason": "A classic trick question about possession.",
@@ -4709,7 +4795,44 @@
       ],
       "trap": "2",
       "answer_emoji": "4️⃣",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.041
+        ],
+        "puzzle": [
+          3.041,
+          7.851
+        ],
+        "timer": [
+          7.851,
+          16.807
+        ],
+        "reveal": [
+          16.807,
+          23.536
+        ],
+        "outro": [
+          23.536,
+          27.136
+        ],
+        "total": 27.136,
+        "cd_delay": 3.556,
+        "ans_t": 18.796,
+        "puzzle_voice": 4.31,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-034/CM-L1-034.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-034/CM-L1-034.jpg",
+      "review_score": 9.0,
+      "duration_s": 27.1,
+      "audio_script": "Only 58 percent get this right.\nIf you have a bowl with six apples and you take away four, how many do you have?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nFour! <break time='400ms'/> A classic trick question about possession.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-07 23:14"
     },
     {
       "id": "CM-L2-041",
