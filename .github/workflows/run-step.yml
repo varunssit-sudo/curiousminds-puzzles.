@@ -8,7 +8,7 @@ on:
       step:
         description: "Which step"
         type: choice
-        options: [check, build, preview, posters, review, upload, archive, tracker]
+        options: [check, build, preview, posters, review, upload, archive, tracker, credits]
         default: preview
       ids:
         description: "Puzzle IDs, comma-separated (e.g. CM-L1-019,CM-L2-019). Leave empty to use 'next' or 'date'."
