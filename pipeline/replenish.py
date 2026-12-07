@@ -49,7 +49,10 @@ def main():
     avoid = [p["puzzle"][:60] for p in bank["puzzles"]]
     last = max((p.get("publish_date", "") for p in bank["puzzles"]), default="") or dt.date.today().isoformat()
     day = dt.date.fromisoformat(last)
-    counts = {lv: sum(1 for p in bank["puzzles"] if p["level"] == lv) for lv in (1, 2, 3)}
+    # next free number per level: highest id ever used (bank + removed), never a count (gaps caused duplicate ids)
+    used = [p.get("id", "") for p in bank["puzzles"]] + [r.get("id", "") for r in bank.get("removed_in_review", []) if isinstance(r, dict)]
+    counts = {lv: max([int(m.group(1)) for i in used for m in [re.match(rf"CM-L{lv}-(\d+)$", str(i))] if m], default=0)
+              for lv in (1, 2, 3)}
     new = []
     for lv, n in SPLIT.items():
         try:
