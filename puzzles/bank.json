@@ -4661,7 +4661,7 @@
     {
       "id": "CM-L3-031",
       "level": 3,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "A company has $1,000 in cash. They spend half, then spend half of what remains. How much is left?",
       "answer": "$250",
       "reason": "After spending $500, $500 remains; half of that is $250.",
@@ -4683,12 +4683,13 @@
       "answer_emoji": "💰",
       "old_render_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-019.mp4",
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-019.jpg",
-      "archived": "archive-tests (2026-12-07)"
+      "archived": "archive-tests (2026-12-07)",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L1-034",
       "level": 1,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "If you have a bowl with six apples and you take away four, how many do you have?",
       "answer": "Four",
       "reason": "A classic trick question about possession.",
@@ -4707,12 +4708,13 @@
         "🥣"
       ],
       "trap": "2",
-      "answer_emoji": "4️⃣"
+      "answer_emoji": "4️⃣",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L2-041",
       "level": 2,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "What begins with T, ends with T, and has T in it?",
       "answer": "A teapot",
       "reason": "It starts and ends with the letter T and contains tea.",
@@ -4727,72 +4729,25 @@
       "answer_checked_at": "2026-12-07 00:58",
       "title": "The Letter T",
       "visual_emojis": [
-        "🫖",
-        "☕"
+        "🔠",
+        "🤔"
       ],
       "trap": "Tent",
-      "answer_emoji": "🫖"
-    },
-    {
-      "id": "CM-L1-035",
-      "level": 1,
-      "status": "Needs review",
-      "puzzle": "Some months have 31 days, others have 30. How many have 28?",
-      "answer": "All twelve",
-      "reason": "A classic calendar trick.",
-      "type": "Trick",
-      "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-01-19",
-      "publish_time": "19:00",
-      "slot": "2027-01-19 · 19:00",
-      "answer_check": "OK",
-      "gemini_answer": "12",
-      "answer_check_hash": "376170656d7c",
-      "answer_checked_at": "2026-12-07 00:58",
-      "title": "Days In Months",
-      "visual_emojis": [
-        "📅",
-        "🗓️"
-      ],
-      "trap": "1",
-      "answer_emoji": "1️⃣2️⃣"
-    },
-    {
-      "id": "CM-L2-042",
-      "level": 2,
-      "status": "Needs review",
-      "puzzle": "How many sides does a circle have?",
-      "answer": "Two (inside and outside)",
-      "reason": "It is a classic lateral thinking question.",
-      "type": "Trick",
-      "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-01-20",
-      "publish_time": "19:00",
-      "slot": "2027-01-20 · 19:00",
-      "answer_check": "OK",
-      "gemini_answer": "2",
-      "answer_check_hash": "8ce2f4825158",
-      "answer_checked_at": "2026-12-07 00:58",
-      "title": "Round And Round",
-      "visual_emojis": [
-        "⭕",
-        "📐"
-      ],
-      "trap": "0",
-      "answer_emoji": "2️⃣"
+      "answer_emoji": "🫖",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L3-032",
       "level": 3,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "If 5 workers can build 5 units in 5 days, how many days does it take 1 worker to build 1 unit?",
       "answer": "5 days",
       "reason": "The rate of production remains constant for each worker.",
       "type": "Logic",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-01-21",
+      "publish_date": "2027-01-19",
       "publish_time": "19:00",
-      "slot": "2027-01-21 · 19:00",
+      "slot": "2027-01-19 · 19:00",
       "answer_check": "OK",
       "gemini_answer": "5",
       "answer_check_hash": "cd715656d1a4",
@@ -4806,68 +4761,21 @@
       "answer_emoji": "5️⃣",
       "old_render_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-020.mp4",
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-020.jpg",
-      "archived": "archive-tests (2026-12-07)"
-    },
-    {
-      "id": "CM-L1-036",
-      "level": 1,
-      "status": "Needs review",
-      "puzzle": "A man is looking at a photograph. Someone asks who it is. He says: Brothers and sisters I have none, but that man's father is my father's son.",
-      "answer": "His son",
-      "reason": "A classic logic puzzle about family relations.",
-      "type": "Logic",
-      "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-01-22",
-      "publish_time": "19:00",
-      "slot": "2027-01-22 · 19:00",
-      "answer_check": "OK",
-      "gemini_answer": "His son",
-      "answer_check_hash": "72e43511f699",
-      "answer_checked_at": "2026-12-07 00:58",
-      "title": "WHO IS THIS?",
-      "visual_emojis": [
-        "🖼️",
-        "👤"
-      ],
-      "trap": "Himself",
-      "answer_emoji": "👦"
-    },
-    {
-      "id": "CM-L2-043",
-      "level": 2,
-      "status": "Needs review",
-      "puzzle": "A man pushes his car to a hotel and tells the owner he is bankrupt. Why?",
-      "answer": "He is playing Monopoly",
-      "reason": "It is a classic lateral thinking puzzle.",
-      "type": "Logic",
-      "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-01-23",
-      "publish_time": "19:00",
-      "slot": "2027-01-23 · 19:00",
-      "answer_check": "OK",
-      "gemini_answer": "He is playing Monopoly",
-      "answer_check_hash": "3711776aa99f",
-      "answer_checked_at": "2026-12-07 00:58",
-      "title": "BANKRUPT AT HOTEL",
-      "visual_emojis": [
-        "🚗",
-        "🏨"
-      ],
-      "trap": "He ran out of gas",
-      "answer_emoji": "🎲"
+      "archived": "archive-tests (2026-12-07)",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L1-037",
       "level": 1,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "What can you hold in your left hand but not in your right?",
-      "answer": "Your right elbow",
+      "answer": "Your right hand (or right elbow)",
       "reason": "A physical trick that is impossible to perform.",
       "type": "Trick",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-01-24",
+      "publish_date": "2027-01-20",
       "publish_time": "19:00",
-      "slot": "2027-01-24 · 19:00",
+      "slot": "2027-01-20 · 19:00",
       "answer_check": "OK",
       "gemini_answer": "Your right elbow",
       "answer_check_hash": "b2b1ac84f670",
@@ -4878,20 +4786,23 @@
         "🤚"
       ],
       "trap": "Nothing",
-      "answer_emoji": "💪"
+      "answer_emoji": "💪",
+      "original_text": "What can you hold in your left hand but not in your right?",
+      "claude_review_note": "Answer widened: the right hand itself is also valid",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L2-044",
       "level": 2,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "If you are running a race and you pass the person in third place, what position are you in now?",
       "answer": "Third",
       "reason": "You take the spot of the person you passed.",
       "type": "Logic",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-01-25",
+      "publish_date": "2027-01-21",
       "publish_time": "19:00",
-      "slot": "2027-01-25 · 19:00",
+      "slot": "2027-01-21 · 19:00",
       "answer_check": "OK",
       "gemini_answer": "Third place",
       "answer_check_hash": "46c9718b5ae1",
@@ -4902,20 +4813,21 @@
         "🏁"
       ],
       "trap": "Second place",
-      "answer_emoji": "🥉"
+      "answer_emoji": "🥉",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L3-033",
       "level": 3,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "A supplier offers a 5% discount for paying in 10 days. If the invoice is $2,000, how much do you pay to get the discount?",
       "answer": "$1,900",
       "reason": "5% of $2,000 is $100, and $2,000 minus $100 is $1,900.",
       "type": "Procurement",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-01-26",
+      "publish_date": "2027-01-22",
       "publish_time": "19:00",
-      "slot": "2027-01-26 · 19:00",
+      "slot": "2027-01-22 · 19:00",
       "answer_check": "OK",
       "gemini_answer": "$1,900",
       "answer_check_hash": "9107bef7303d",
@@ -4929,20 +4841,21 @@
       "answer_emoji": "💵",
       "old_render_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-021.mp4",
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-021.jpg",
-      "archived": "archive-tests (2026-12-07)"
+      "archived": "archive-tests (2026-12-07)",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L1-038",
       "level": 1,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "What is black when you buy it, red when you use it, and gray when you throw it away?",
       "answer": "Charcoal",
       "reason": "A classic riddle about combustion.",
       "type": "Riddle",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-01-27",
+      "publish_date": "2027-01-23",
       "publish_time": "19:00",
-      "slot": "2027-01-27 · 19:00",
+      "slot": "2027-01-23 · 19:00",
       "answer_check": "OK",
       "gemini_answer": "Charcoal",
       "answer_check_hash": "d2f1e80bee74",
@@ -4953,119 +4866,46 @@
         "🔥"
       ],
       "trap": "Coal",
-      "answer_emoji": "🌑"
-    },
-    {
-      "id": "CM-L2-045",
-      "level": 2,
-      "status": "Needs review",
-      "puzzle": "What is the only thing that gets wetter the more it dries?",
-      "answer": "A towel",
-      "reason": "It absorbs water while drying other objects.",
-      "type": "Riddle",
-      "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-01-28",
-      "publish_time": "19:00",
-      "slot": "2027-01-28 · 19:00",
-      "answer_check": "OK",
-      "gemini_answer": "A towel",
-      "answer_check_hash": "f6f8420049c2",
-      "answer_checked_at": "2026-12-07 00:58",
-      "title": "DRYING PARADOX",
-      "visual_emojis": [
-        "🚿",
-        "🛁"
-      ],
-      "trap": "Sponge",
-      "answer_emoji": "🧖"
+      "answer_emoji": "🌑",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L1-039",
       "level": 1,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "If an electric train is moving north at 100mph and the wind is blowing west at 10mph, which way does the smoke blow?",
       "answer": "No smoke",
       "reason": "Electric trains do not produce smoke.",
       "type": "Trick",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-01-29",
+      "publish_date": "2027-01-24",
       "publish_time": "19:00",
-      "slot": "2027-01-29 · 19:00",
+      "slot": "2027-01-24 · 19:00",
       "answer_check": "OK",
       "gemini_answer": "There is no smoke",
       "answer_check_hash": "96362f8c1d8a",
       "answer_checked_at": "2026-12-07 00:58",
       "title": "TRAIN SMOKE MYSTERY",
       "visual_emojis": [
-        "🚂",
+        "🚆",
         "💨"
       ],
       "trap": "West",
-      "answer_emoji": "⚡"
-    },
-    {
-      "id": "CM-L2-046",
-      "level": 2,
-      "status": "Needs review",
-      "puzzle": "Which weighs more: a pound of lead or a pound of feathers?",
-      "answer": "Neither",
-      "reason": "Both weigh exactly one pound.",
-      "type": "Math trap",
-      "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-01-30",
-      "publish_time": "19:00",
-      "slot": "2027-01-30 · 19:00",
-      "answer_check": "OK",
-      "gemini_answer": "They weigh the same",
-      "answer_check_hash": "fdb53aef9895",
-      "answer_checked_at": "2026-12-07 00:58",
-      "title": "HEAVY WEIGHTS",
-      "visual_emojis": [
-        "⚖️",
-        "🪶"
-      ],
-      "trap": "Lead",
-      "answer_emoji": "🟰"
-    },
-    {
-      "id": "CM-L3-034",
-      "level": 3,
-      "status": "Needs review",
-      "puzzle": "You have $100. You spend $40 on supplies and $20 on shipping. What percentage of your original money remains?",
-      "answer": "40%",
-      "reason": "You spent $60 total, leaving $40 out of $100.",
-      "type": "Finance",
-      "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-01-31",
-      "publish_time": "19:00",
-      "slot": "2027-01-31 · 19:00",
-      "answer_check": "OK",
-      "gemini_answer": "40%",
-      "answer_check_hash": "4448a61755a4",
-      "answer_checked_at": "2026-12-07 00:58",
-      "title": "REMAINING FUNDS",
-      "visual_emojis": [
-        "💵",
-        "📦"
-      ],
-      "trap": "60%",
-      "answer_emoji": "📊",
-      "old_render_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-022.mp4",
-      "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-022.jpg",
-      "archived": "archive-tests (2026-12-07)"
+      "answer_emoji": "⚡",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L1-040",
       "level": 1,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "What word is spelled incorrectly in every dictionary?",
       "answer": "Incorrectly",
       "reason": "A classic wordplay trick.",
       "type": "Trick",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-01",
+      "publish_date": "2027-01-25",
       "publish_time": "19:00",
-      "slot": "2027-02-01 · 19:00",
+      "slot": "2027-01-25 · 19:00",
       "answer_check": "OK",
       "gemini_answer": "incorrectly",
       "answer_check_hash": "b0f1feac927f",
@@ -5076,20 +4916,21 @@
         "🔤"
       ],
       "trap": "wrong",
-      "answer_emoji": "❌"
+      "answer_emoji": "❌",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L2-047",
       "level": 2,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "What can run but never walks, has a mouth but never talks?",
       "answer": "A river",
       "reason": "It is a classic nature-themed riddle.",
       "type": "Riddle",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-02",
+      "publish_date": "2027-01-26",
       "publish_time": "19:00",
-      "slot": "2027-02-02 · 19:00",
+      "slot": "2027-01-26 · 19:00",
       "answer_check": "OK",
       "gemini_answer": "a river",
       "answer_check_hash": "071c7d05e17c",
@@ -5100,44 +4941,21 @@
         "👄"
       ],
       "trap": "a nose",
-      "answer_emoji": "河流"
-    },
-    {
-      "id": "CM-L1-041",
-      "level": 1,
-      "status": "Needs review",
-      "puzzle": "What has a bed but never sleeps, and a mouth but never speaks?",
-      "answer": "A river",
-      "reason": "A classic nature riddle.",
-      "type": "Riddle",
-      "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-03",
-      "publish_time": "19:00",
-      "slot": "2027-02-03 · 19:00",
-      "answer_check": "OK",
-      "gemini_answer": "a river",
-      "answer_check_hash": "c17e53508578",
-      "answer_checked_at": "2026-12-07 00:58",
-      "title": "BED WITHOUT SLEEP",
-      "visual_emojis": [
-        "🛏️",
-        "👄"
-      ],
-      "trap": "a person",
-      "answer_emoji": "河流"
+      "answer_emoji": "河流",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L2-048",
       "level": 2,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "A doctor and a bus driver are both in love with the same woman. The bus driver has to go away for a week. Before he leaves, he gives the woman 7 apples. Why?",
       "answer": "An apple a day keeps the doctor away",
       "reason": "It is a play on a common idiom.",
       "type": "Logic",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-04",
+      "publish_date": "2027-01-27",
       "publish_time": "19:00",
-      "slot": "2027-02-04 · 19:00",
+      "slot": "2027-01-27 · 19:00",
       "answer_check": "OK",
       "gemini_answer": "An apple a day keeps the doctor away",
       "answer_check_hash": "79bf16f3a8bd",
@@ -5148,20 +4966,21 @@
         "🚌"
       ],
       "trap": "she was hungry",
-      "answer_emoji": "👨‍⚕️"
+      "answer_emoji": "👨‍⚕️",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L3-023",
       "level": 3,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "An item is marked down by 25%. If the sale price is $75, what was the original price?",
       "answer": "$100",
       "reason": "$75 represents 75% of the original price, so 100% is $100.",
       "type": "Business",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-05",
+      "publish_date": "2027-01-28",
       "publish_time": "19:00",
-      "slot": "2027-02-05 · 19:00",
+      "slot": "2027-01-28 · 19:00",
       "answer_check": "OK",
       "gemini_answer": "$100",
       "answer_check_hash": "f638b349b0e1",
@@ -5171,31 +4990,8 @@
         "🏷️",
         "📉"
       ],
-      "answer_emoji": "💰"
-    },
-    {
-      "id": "CM-L1-042",
-      "level": 1,
-      "status": "Needs review",
-      "puzzle": "A farmer has 17 sheep and all but 9 die. How many are left?",
-      "answer": "Nine",
-      "reason": "A classic linguistic math trick.",
-      "type": "Math trap",
-      "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-06",
-      "publish_time": "19:00",
-      "slot": "2027-02-06 · 19:00",
-      "answer_check": "OK",
-      "gemini_answer": "9",
-      "answer_check_hash": "1a9de6dd2b64",
-      "answer_checked_at": "2026-12-07 00:58",
-      "title": "FARMER'S REMAINING SHEEP",
-      "visual_emojis": [
-        "🐑",
-        "🚜"
-      ],
-      "trap": "8",
-      "answer_emoji": "9️⃣"
+      "answer_emoji": "💰",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L2-049",
@@ -5206,9 +5002,9 @@
       "reason": "It refers to the sound of a phone ringing.",
       "type": "Riddle",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-14",
+      "publish_date": "2027-02-02",
       "publish_time": "19:00",
-      "slot": "2027-02-14 · 19:00",
+      "slot": "2027-02-02 · 19:00",
       "answer_check": "Mismatch",
       "gemini_answer": "A tree",
       "answer_check_hash": "70453eb16645",
@@ -5223,66 +5019,17 @@
       "note": "Answer check mismatch; Gemini said: A tree"
     },
     {
-      "id": "CM-L1-043",
-      "level": 1,
-      "status": "Needs review",
-      "puzzle": "What can run but never walks, has a mouth but never talks, has a head but never weeps, has a bed but never sleeps?",
-      "answer": "A river",
-      "reason": "A longer version of the classic river riddle.",
-      "type": "Riddle",
-      "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-07",
-      "publish_time": "19:00",
-      "slot": "2027-02-07 · 19:00",
-      "answer_check": "OK",
-      "gemini_answer": "a river",
-      "answer_check_hash": "756aeb2611ee",
-      "answer_checked_at": "2026-12-07 00:58",
-      "title": "THE MYSTERY FLOW",
-      "visual_emojis": [
-        "🏃",
-        "👄",
-        "🛏️"
-      ],
-      "trap": "a person",
-      "answer_emoji": "河流"
-    },
-    {
-      "id": "CM-L3-024",
-      "level": 3,
-      "status": "Needs review",
-      "puzzle": "A store buys a shirt for $20 and sells it for $30. What is the markup percentage on the cost?",
-      "answer": "50%",
-      "reason": "The $10 profit is 50% of the $20 cost.",
-      "type": "Business",
-      "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-08",
-      "publish_time": "19:00",
-      "slot": "2027-02-08 · 19:00",
-      "answer_check": "OK",
-      "gemini_answer": "50%",
-      "answer_check_hash": "5291972a207a",
-      "answer_checked_at": "2026-12-07 00:58",
-      "title": "SHIRT PROFIT MARGIN",
-      "visual_emojis": [
-        "👕",
-        "💵"
-      ],
-      "trap": "33%",
-      "answer_emoji": "📈"
-    },
-    {
       "id": "CM-L3-025",
       "level": 3,
-      "status": "Needs review",
-      "puzzle": "If you have 3 coins totaling 30 cents and one is not a nickel, what are the coins?",
-      "answer": "A quarter and two nickels",
-      "reason": "Only one of the coins is not a nickel; the other two are.",
+      "status": "Ready to build",
+      "puzzle": "You have 2 coins that add up to 30 cents. One of them is not a nickel. What are the two coins?",
+      "answer": "A quarter and a nickel",
+      "reason": "The quarter is the coin that is not a nickel; the other one is.",
       "type": "Trick",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-09",
+      "publish_date": "2027-01-29",
       "publish_time": "19:00",
-      "slot": "2027-02-09 · 19:00",
+      "slot": "2027-01-29 · 19:00",
       "answer_check": "OK",
       "gemini_answer": "A quarter and two nickels",
       "answer_check_hash": "4d5649fdd995",
@@ -5292,60 +5039,52 @@
         "🪙",
         "💰"
       ],
-      "trap": "three dimes",
-      "answer_emoji": "2️⃣5️⃣"
+      "answer_emoji": "2️⃣5️⃣",
+      "original_text": "If you have 3 coins totaling 30 cents and one is not a nickel, what are the coins?",
+      "claude_review_note": "Fixed: original (3 coins, quarter + two nickels) added up to 35 cents; now the classic 2-coin version",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L1-044",
       "level": 1,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "Which is correct: 8 plus 8 is 15, or 8 plus 8 are 15?",
       "answer": "Neither",
       "reason": "Eight plus eight is sixteen.",
       "type": "Math trap",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-10",
+      "publish_date": "2027-01-30",
       "publish_time": "19:00",
-      "slot": "2027-02-10 · 19:00"
+      "slot": "2027-01-30 · 19:00",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L3-026",
       "level": 3,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "A project budget is $500. You spend 20% on labor and 50% of the remainder on materials. How much is left?",
       "answer": "$200",
       "reason": "Labor costs $100, leaving $400; 50% of $400 is $200.",
       "type": "Finance",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-11",
+      "publish_date": "2027-01-31",
       "publish_time": "19:00",
-      "slot": "2027-02-11 · 19:00"
-    },
-    {
-      "id": "CM-L3-027",
-      "level": 3,
-      "status": "Needs review",
-      "puzzle": "What is the total cost of 5 items at $12 each and 2 items at $20 each?",
-      "answer": "$100",
-      "reason": "60 plus 40 equals 100.",
-      "type": "Math trap",
-      "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-12",
-      "publish_time": "19:00",
-      "slot": "2027-02-12 · 19:00"
+      "slot": "2027-01-31 · 19:00",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     },
     {
       "id": "CM-L3-028",
       "level": 3,
-      "status": "Needs review",
+      "status": "Ready to build",
       "puzzle": "A business earns $200 in revenue and has $150 in expenses. What is the profit margin percentage?",
       "answer": "25%",
       "reason": "The $50 profit divided by $200 revenue is 0.25.",
       "type": "Finance",
       "source": "Auto top-up (Gemini)",
-      "publish_date": "2027-02-13",
+      "publish_date": "2027-02-01",
       "publish_time": "19:00",
-      "slot": "2027-02-13 · 19:00"
+      "slot": "2027-02-01 · 19:00",
+      "claude_review": "Kept by Claude 7 Dec (night run)"
     }
   ],
   "removed_in_review": [
@@ -5452,6 +5191,66 @@
       "id": "CM-L2-040",
       "puzzle": "A farmer has 17 sheep. All but 9 die. How many are left?",
       "reason": "Repeat of CM-L2-017 (17 sheep, all but 9); removed by Claude 7 Dec"
+    },
+    {
+      "id": "CM-L1-035",
+      "puzzle": "Some months have 31 days, others have 30. How many have 28?",
+      "reason": "Repeat of CM-L2-022 (how many months have 28 days); removed by Claude 7 Dec"
+    },
+    {
+      "id": "CM-L2-042",
+      "puzzle": "How many sides does a circle have?",
+      "reason": "No single clear answer (two, one, zero or infinite sides all argued); removed by Claude 7 Dec"
+    },
+    {
+      "id": "CM-L1-036",
+      "puzzle": "A man is looking at a photograph. Someone asks who it is. He says: Brothers and sisters I have none, but that man's father is my father's son.",
+      "reason": "Repeat of CM-L2-037 (photograph, \"that man's father is my father's son\"); removed by Claude 7 Dec"
+    },
+    {
+      "id": "CM-L2-043",
+      "puzzle": "A man pushes his car to a hotel and tells the owner he is bankrupt. Why?",
+      "reason": "Monopoly lateral riddle: many explanations fit, not fairly solvable in the countdown; removed by Claude 7 Dec"
+    },
+    {
+      "id": "CM-L2-045",
+      "puzzle": "What is the only thing that gets wetter the more it dries?",
+      "reason": "Repeat of CM-L1-013 (towel gets wetter the more it dries); removed by Claude 7 Dec"
+    },
+    {
+      "id": "CM-L2-046",
+      "puzzle": "Which weighs more: a pound of lead or a pound of feathers?",
+      "reason": "Pound of lead vs feathers: known by heart, no aha left; removed by Claude 7 Dec"
+    },
+    {
+      "id": "CM-L3-034",
+      "puzzle": "You have $100. You spend $40 on supplies and $20 on shipping. What percentage of your original money remains?",
+      "reason": "Flat textbook percentage sum, no trap; removed by Claude 7 Dec"
+    },
+    {
+      "id": "CM-L1-041",
+      "puzzle": "What has a bed but never sleeps, and a mouth but never speaks?",
+      "reason": "Third river riddle in the batch; kept CM-L2-047; removed by Claude 7 Dec"
+    },
+    {
+      "id": "CM-L1-043",
+      "puzzle": "What can run but never walks, has a mouth but never talks, has a head but never weeps, has a bed but never sleeps?",
+      "reason": "Third river riddle in the batch and too long for a Short; kept CM-L2-047; removed by Claude 7 Dec"
+    },
+    {
+      "id": "CM-L1-042",
+      "puzzle": "A farmer has 17 sheep and all but 9 die. How many are left?",
+      "reason": "Repeat of CM-L2-017 (17 sheep, all but 9); removed by Claude 7 Dec"
+    },
+    {
+      "id": "CM-L3-024",
+      "puzzle": "A store buys a shirt for $20 and sells it for $30. What is the markup percentage on the cost?",
+      "reason": "Near-repeat of CM-L3-019 (markup on cost); removed by Claude 7 Dec"
+    },
+    {
+      "id": "CM-L3-027",
+      "puzzle": "What is the total cost of 5 items at $12 each and 2 items at $20 each?",
+      "reason": "Flat textbook sum, no aha; removed by Claude 7 Dec"
     }
   ]
 }
