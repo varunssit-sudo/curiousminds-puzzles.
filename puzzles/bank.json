@@ -5253,7 +5253,7 @@
     {
       "id": "CM-L1-039",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "If an electric train is moving north at 100mph and the wind is blowing west at 10mph, which way does the smoke blow?",
       "answer": "No smoke",
       "reason": "Electric trains do not produce smoke.",
@@ -5274,24 +5274,50 @@
       "trap": "West",
       "answer_emoji": "⚡",
       "claude_review": "Kept by Claude 7 Dec (night run)",
-      "audio_review": 6.0,
+      "audio_review": 10.0,
       "review_score": 10.0,
-      "fix": {
-        "kind": "audio",
-        "score": 6.0,
-        "issues": [
-          "100mph",
-          "10mph"
-        ]
-      },
+      "fix": null,
       "fix_attempts": 1,
-      "note": "Audio review 6.0: 100mph; 10mph -> auto-fix #1 queued",
-      "last_built": "2026-12-08 01:10"
+      "note": "",
+      "last_built": "2026-12-08 02:12",
+      "plain_reveal": true,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.171
+        ],
+        "puzzle": [
+          3.171,
+          11.012
+        ],
+        "timer": [
+          11.012,
+          19.968
+        ],
+        "reveal": [
+          19.968,
+          28.943
+        ],
+        "outro": [
+          28.943,
+          32.543
+        ],
+        "total": 32.543,
+        "cd_delay": 3.556,
+        "ans_t": 21.957,
+        "puzzle_voice": 7.34,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-039/CM-L1-039.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-039/CM-L1-039.jpg",
+      "duration_s": 32.5,
+      "audio_script": "Only 71 percent get this right.\nIf an electric train is moving north at 100mph and the wind is blowing west at 10mph, which way does the smoke blow?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nThe answer is: No smoke. <break time='800ms'/> Electric trains do not produce smoke.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L1-040",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What word is spelled incorrectly in every dictionary?",
       "answer": "Incorrectly",
       "reason": "A classic wordplay trick.",
@@ -5311,7 +5337,44 @@
       ],
       "trap": "wrong",
       "answer_emoji": "❌",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.675
+        ],
+        "puzzle": [
+          2.675,
+          6.466
+        ],
+        "timer": [
+          6.466,
+          15.423
+        ],
+        "reveal": [
+          15.423,
+          22.23
+        ],
+        "outro": [
+          22.23,
+          25.83
+        ],
+        "total": 25.83,
+        "cd_delay": 3.556,
+        "ans_t": 17.438,
+        "puzzle_voice": 3.291,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-040/CM-L1-040.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-040/CM-L1-040.jpg",
+      "review_score": 10.0,
+      "duration_s": 25.8,
+      "audio_script": "Only 54 percent get this right.\nWhat word is spelled incorrectly in every dictionary?\nPause the video, and drop your answer in the comments.\nThe answer is...\nIncorrectly! <break time='400ms'/> A classic wordplay trick.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 02:12"
     },
     {
       "id": "CM-L2-047",

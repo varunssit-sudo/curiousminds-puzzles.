@@ -1,3 +1,20 @@
-credits: used 12011 of 34965, left 22954, resets 2027-01-04 18:39 Dubai
-credits_left=22954
-credits_reset=2027-01-04 18:39
+step: build | puzzles: CM-L1-039, CM-L1-040
+CM-L1-039 (level 1)
+  fix #1: audio, re-voicing with a plain reveal
+  answer check: OK, checked 2026-12-07 00:58 (Gemini: There is no smoke)
+  visuals: 🚆 💨 | answer ⚡ | title None
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.8s, puzzle 7.3s, prompt 3.1s, reveal_intro 1.5s, reveal 6.1s, outro 1.7s
+  render: 32.5s -> CM-L1-039.mp4
+  image post: CM-L1-039.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-039/CM-L1-039.mp4
+CM-L1-040 (level 1)
+  answer check: OK, checked 2026-12-07 00:58 (Gemini: incorrectly)
+  visuals: 📖 🔤 | answer ❌ | title DICTIONARY SPELLING TRAP
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.3s, puzzle 3.3s, prompt 3.1s, reveal_intro 1.5s, reveal 3.9s, outro 2.4s
+  render: 25.8s -> CM-L1-040.mp4
+  image post: CM-L1-040.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-040/CM-L1-040.mp4
