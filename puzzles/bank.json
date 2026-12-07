@@ -297,8 +297,10 @@
       "publish_at": "2026-12-07T05:00:00Z",
       "youtube_uploaded": "2026-12-07 00:42",
       "made_public": "2026-12-07 13:04",
-      "yt_comment_tries": 1,
-      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
+      "yt_comment_tries": 2,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai",
+      "social_posted": "2026-12-07 17:04",
+      "image_posted": "2026-12-07 17:04"
     },
     {
       "id": "CM-L2-014",
@@ -366,7 +368,12 @@
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-014/CM-L2-014.jpg",
       "youtube_id": "BCpM29ao6FI",
       "publish_at": "2026-12-07T10:00:00Z",
-      "youtube_uploaded": "2026-12-07 00:42"
+      "youtube_uploaded": "2026-12-07 00:42",
+      "social_posted": "2026-12-07 17:04",
+      "image_posted": "2026-12-07 17:04",
+      "made_public": "2026-12-07 17:04",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L3-012",
@@ -391,7 +398,8 @@
       "loop_polished": true,
       "youtube_id": "BQzIcJLWkyU",
       "publish_at": "2026-12-07T15:00:00Z",
-      "youtube_uploaded": "2026-12-07 00:42"
+      "youtube_uploaded": "2026-12-07 00:42",
+      "image_posted": "2026-12-07 17:04"
     },
     {
       "id": "CM-L1-015",
