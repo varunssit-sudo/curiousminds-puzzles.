@@ -4765,12 +4765,13 @@
         "kind": "audio",
         "score": 6.0,
         "issues": [
-          "five hundred dollars five hundred dollars"
+          "After spending five hundred dollars five hundred dollars remains"
         ]
       },
-      "fix_attempts": 1,
-      "note": "Audio review 6.0: five hundred dollars five hundred dollars -> auto-fix #1 queued",
-      "last_built": "2026-12-07 23:14"
+      "fix_attempts": 2,
+      "note": "Audio review 6.0: After spending five hundred dollars five hundred dollars remains -> auto-fix #2 queued",
+      "last_built": "2026-12-08 00:12",
+      "plain_reveal": true
     },
     {
       "id": "CM-L1-034",
@@ -4837,7 +4838,7 @@
     {
       "id": "CM-L2-041",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What begins with T, ends with T, and has T in it?",
       "answer": "A teapot",
       "reason": "It starts and ends with the letter T and contains tea.",
@@ -4857,12 +4858,49 @@
       ],
       "trap": "Tent",
       "answer_emoji": "🫖",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.936
+        ],
+        "puzzle": [
+          2.936,
+          7.642
+        ],
+        "timer": [
+          7.642,
+          21.598
+        ],
+        "reveal": [
+          21.598,
+          29.921
+        ],
+        "outro": [
+          29.921,
+          33.521
+        ],
+        "total": 33.521,
+        "cd_delay": 3.556,
+        "ans_t": 23.587,
+        "puzzle_voice": 4.206,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-041/CM-L2-041.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-041/CM-L2-041.jpg",
+      "review_score": 9.0,
+      "duration_s": 33.5,
+      "audio_script": "Only 34 percent solve this.\nWhat begins with T, ends with T, and has T in it?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nA teapot! <break time='400ms'/> It starts and ends with the letter T and contains tea.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 00:12"
     },
     {
       "id": "CM-L3-032",
       "level": 3,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "If 5 workers can build 5 units in 5 days, how many days does it take 1 worker to build 1 unit?",
       "answer": "5 days",
       "reason": "The rate of production remains constant for each worker.",
@@ -4885,12 +4923,49 @@
       "old_render_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-020.mp4",
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-020.jpg",
       "archived": "archive-tests (2026-12-07)",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.675
+        ],
+        "puzzle": [
+          2.675,
+          10.045
+        ],
+        "timer": [
+          10.045,
+          29.001
+        ],
+        "reveal": [
+          29.001,
+          36.462
+        ],
+        "outro": [
+          36.462,
+          40.062
+        ],
+        "total": 40.062,
+        "cd_delay": 3.556,
+        "ans_t": 31.017,
+        "puzzle_voice": 6.87,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-032/CM-L3-032.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-032/CM-L3-032.jpg",
+      "review_score": 10.0,
+      "duration_s": 40.1,
+      "audio_script": "Only 6 percent can crack this.\nIf 5 workers can build 5 units in 5 days, how many days does it take 1 worker to build 1 unit?\nPause the video, and drop your answer in the comments.\nThe answer is...\n5 days! <break time='400ms'/> The rate of production remains constant for each worker.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 00:12"
     },
     {
       "id": "CM-L1-037",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What can you hold in your left hand but not in your right?",
       "answer": "Your right hand (or right elbow)",
       "reason": "A physical trick that is impossible to perform.",
@@ -4900,9 +4975,9 @@
       "publish_time": "19:00",
       "slot": "2027-01-20 · 19:00",
       "answer_check": "OK",
-      "gemini_answer": "Your right elbow",
-      "answer_check_hash": "b2b1ac84f670",
-      "answer_checked_at": "2026-12-07 00:58",
+      "gemini_answer": "Your right elbow (or your right hand)",
+      "answer_check_hash": "9bff8dc518cf",
+      "answer_checked_at": "2026-12-08 00:26",
       "title": "IMPOSSIBLE GRIP",
       "visual_emojis": [
         "✋",
@@ -4912,7 +4987,44 @@
       "answer_emoji": "💪",
       "original_text": "What can you hold in your left hand but not in your right?",
       "claude_review_note": "Answer widened: the right hand itself is also valid",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.119
+        ],
+        "puzzle": [
+          3.119,
+          7.198
+        ],
+        "timer": [
+          7.198,
+          16.154
+        ],
+        "reveal": [
+          16.154,
+          24.607
+        ],
+        "outro": [
+          24.607,
+          28.207
+        ],
+        "total": 28.207,
+        "cd_delay": 3.556,
+        "ans_t": 18.143,
+        "puzzle_voice": 3.579,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-037/CM-L1-037.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-037/CM-L1-037.jpg",
+      "review_score": 9.0,
+      "duration_s": 28.2,
+      "audio_script": "Only 62 percent get this right.\nWhat can you hold in your left hand but not in your right?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nYour right hand (or right elbow)! <break time='400ms'/> A physical trick that is impossible to perform.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 00:12"
     },
     {
       "id": "CM-L2-044",
