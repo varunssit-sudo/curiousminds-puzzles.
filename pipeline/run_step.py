@@ -16,6 +16,8 @@ Steps (pick one):
   polish    give reels already built the clean loop ending (re-edits only the last 0.6 s; no new voice).
   poster-check  make sure every built reel has its poster; draws and stores any that are missing.
   tracker   rebuild the tracker Excel only.
+  credits   ElevenLabs credits used / left this billing month and when they reset (no puzzles needed);
+            the Monday/Tuesday night build window reads this before building extra reels.
 
 Choose puzzles with --ids CM-L1-019,CM-L2-019, or --next N (the next N by publish date that the step
 applies to), or --date YYYY-MM-DD (all puzzles on that day). Examples:
@@ -80,10 +82,29 @@ def key_frames(mp4):
     return out
 
 
+def credits_lines(cfg):
+    """ElevenLabs subscription usage, read with the repo's key (needs the key's user_read permission)."""
+    import json
+    key = os.environ.get("ELEVENLABS_API_KEY", "")
+    if not key or key == "REPLACE_ME":
+        return ["credits: no ELEVENLABS_API_KEY in this run"]
+    req = urllib.request.Request("https://api.elevenlabs.io/v1/user/subscription", headers={"xi-api-key": key})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            sub = json.load(r)
+    except Exception as e:                         # e.g. the key lacks user_read
+        return [f"credits: could not read ElevenLabs usage ({type(e).__name__}: {str(e)[:120]})"]
+    used, limit = int(sub.get("character_count", 0)), int(sub.get("character_limit", 0))
+    reset = sub.get("next_character_count_reset_unix")
+    when = dt.datetime.fromtimestamp(reset, DUBAI).strftime("%Y-%m-%d %H:%M") if reset else "unknown"
+    return [f"credits: used {used} of {limit}, left {max(limit - used, 0)}, resets {when} Dubai",
+            f"credits_left={max(limit - used, 0)}", f"credits_reset={when}"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["check", "build", "preview", "posters", "review", "upload", "archive", "tracker",
-                                     "polish", "poster-check"])
+                                     "polish", "poster-check", "credits"])
     ap.add_argument("--ids", default="")
     ap.add_argument("--next", type=int, default=0)
     ap.add_argument("--date", default="")
@@ -93,6 +114,8 @@ def main():
     lines = []
     now = dt.datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M")
 
+    if a.step == "credits":
+        return report(credits_lines(cfg))
     if a.step in ("archive", "tracker"):
         script = "archive_releases.py" if a.step == "archive" else "tracker_xlsx.py"
         subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), script)], check=True)
