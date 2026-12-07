@@ -4738,7 +4738,7 @@
       "status": "Ready to build",
       "puzzle": "A company has $1,000 in cash. They spend half, then spend half of what remains. How much is left?",
       "answer": "$250",
-      "reason": "After spending $500, $500 remains; half of that is $250.",
+      "reason": "Half of $1,000 is $500. Half of $500 is $250.",
       "type": "Finance",
       "source": "Auto top-up (Gemini)",
       "publish_date": "2027-01-16",
