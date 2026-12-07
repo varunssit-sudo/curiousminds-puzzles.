@@ -372,7 +372,7 @@
       "social_posted": "2026-12-07 17:04",
       "image_posted": "2026-12-07 17:04",
       "made_public": "2026-12-07 17:04",
-      "yt_comment_tries": 2,
+      "yt_comment_tries": 3,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -401,13 +401,13 @@
       "youtube_uploaded": "2026-12-07 00:42",
       "image_posted": "2026-12-07 17:04",
       "made_public": "2026-12-07 19:53",
-      "yt_comment_tries": 1,
+      "yt_comment_tries": 2,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L1-015",
       "level": 1,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "I speak without a mouth and hear without ears. I come alive with the wind. What am I?",
       "answer": "An echo",
       "reason": "A sound bouncing back to you.",
@@ -424,12 +424,15 @@
       "audio_script": "Only 67 percent get this right.\nI speak without a mouth and hear without ears. I come alive with the wind. What am I?\nPause the video, and drop your answer in the comments.\nThe answer is...\nAn echo! <break time='400ms'/> A sound bouncing back to you.\nGot it right? Follow for tomorrow's puzzle.",
       "last_built": "2026-12-05 00:16",
       "audio_review": 6.0,
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "qAbC87WLOn8",
+      "publish_at": "2026-12-08T05:00:00Z",
+      "youtube_uploaded": "2026-12-08 00:52"
     },
     {
       "id": "CM-L2-015",
       "level": 2,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "Two doors, two guards. One always lies, one always tells the truth. One question to find the safe door?",
       "answer": "Ask: \"Which door would the other guard say is safe?\" Then take the other door.",
       "reason": "The liar and the truth-teller both end up pointing to the unsafe door, so the opposite door is safe.",
@@ -482,12 +485,15 @@
       "review_score": 9.0,
       "duration_s": 45.2,
       "audio_script": "Only 42 percent solve this.\nTwo doors, two guards. One always lies, one always tells the truth. One question to find the safe door?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: Ask: Which door would the other guard say is safe? Then take the other door. <break time='800ms'/> The liar and the truth-teller both end up pointing to the unsafe door, so the opposite door is safe.\nFollow for tomorrow's puzzle.",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "z-UaexYsKk8",
+      "publish_at": "2026-12-08T10:00:00Z",
+      "youtube_uploaded": "2026-12-08 00:52"
     },
     {
       "id": "CM-L3-013",
       "level": 3,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "3 guests pay $30 for a room. It's really $25, so the bellboy returns $3 and keeps $2. They paid $27 plus his $2 = $29. Where's the missing dollar?",
       "answer": "There is none",
       "reason": "The $27 already includes the bellboy's $2. 25 + 2 + 3 = 30.",
@@ -503,7 +509,10 @@
       "duration_s": 54.9,
       "audio_script": "Only 6 percent can crack this.\n3 guests pay thirty dollars for a room. It's really twenty-five dollars so the bellboy returns three dollars and keeps two dollars. They paid twenty-seven dollars plus his two dollars equals twenty-nine dollars. Where's the missing dollar?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nThere is none! <break time='400ms'/> The twenty-seven dollars already includes the bellboy's two dollars. 25 plus 2 plus 3 equals 30.\nGot it right? Follow for tomorrow's puzzle.",
       "last_built": "2026-12-05 00:21",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "FAbqI3unZYk",
+      "publish_at": "2026-12-08T15:00:00Z",
+      "youtube_uploaded": "2026-12-08 00:52"
     },
     {
       "id": "CM-L1-016",
