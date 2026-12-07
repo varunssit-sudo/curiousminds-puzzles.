@@ -4298,7 +4298,7 @@
     {
       "id": "CM-L1-029",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What has to be broken before you can use it?",
       "answer": "An egg",
       "reason": "A very common and simple riddle.",
@@ -4318,12 +4318,49 @@
       ],
       "trap": "Glowstick",
       "answer_emoji": "🥚",
-      "claude_review": "Kept by Claude 7 Dec (pictures changed: old ones gave the answer away)"
+      "claude_review": "Kept by Claude 7 Dec (pictures changed: old ones gave the answer away)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.119
+        ],
+        "puzzle": [
+          3.119,
+          6.545
+        ],
+        "timer": [
+          6.545,
+          15.501
+        ],
+        "reveal": [
+          15.501,
+          22.152
+        ],
+        "outro": [
+          22.152,
+          25.752
+        ],
+        "total": 25.752,
+        "cd_delay": 3.556,
+        "ans_t": 17.49,
+        "puzzle_voice": 2.926,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-029/CM-L1-029.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-029/CM-L1-029.jpg",
+      "review_score": 10.0,
+      "duration_s": 25.8,
+      "audio_script": "Only 62 percent get this right.\nWhat has to be broken before you can use it?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nAn egg! <break time='400ms'/> A very common and simple riddle.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-07 22:26"
     },
     {
       "id": "CM-L3-029",
       "level": 3,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A product costs $100. If you increase the price by 10% then decrease the new price by 10%, what is the final price?",
       "answer": "$99",
       "reason": "110% of 100 is 110, and 90% of 110 is 99.",
@@ -4346,12 +4383,49 @@
       "old_render_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-017.mp4",
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-017.jpg",
       "archived": "archive-tests (2026-12-07)",
-      "claude_review": "Kept by Claude 7 Dec"
+      "claude_review": "Kept by Claude 7 Dec",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.518
+        ],
+        "puzzle": [
+          2.518,
+          13.415
+        ],
+        "timer": [
+          13.415,
+          32.371
+        ],
+        "reveal": [
+          32.371,
+          44.508
+        ],
+        "outro": [
+          44.508,
+          48.108
+        ],
+        "total": 48.108,
+        "cd_delay": 3.556,
+        "ans_t": 34.386,
+        "puzzle_voice": 10.397,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-029/CM-L3-029.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-029/CM-L3-029.jpg",
+      "review_score": 10.0,
+      "duration_s": 48.1,
+      "audio_script": "Only 3 percent can crack this.\nA product costs one hundred dollars. If you increase the price by 10 percent then decrease the new price by 10 percent, what is the final price?\nPause the video, and drop your answer in the comments.\nThe answer is...\nninety-nine dollars! <break time='400ms'/> 110 percent of 100 is 110, and 90 percent of 110 is 99.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-07 22:26"
     },
     {
       "id": "CM-L1-030",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What is so fragile that saying its name breaks it?",
       "answer": "Silence",
       "reason": "A well-known metaphorical riddle.",
@@ -4371,12 +4445,49 @@
       ],
       "trap": "Glass",
       "answer_emoji": "🔇",
-      "claude_review": "Kept by Claude 7 Dec (pictures changed: old ones gave the answer away)"
+      "claude_review": "Kept by Claude 7 Dec (pictures changed: old ones gave the answer away)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.936
+        ],
+        "puzzle": [
+          2.936,
+          6.597
+        ],
+        "timer": [
+          6.597,
+          15.553
+        ],
+        "reveal": [
+          15.553,
+          21.917
+        ],
+        "outro": [
+          21.917,
+          25.517
+        ],
+        "total": 25.517,
+        "cd_delay": 3.556,
+        "ans_t": 17.542,
+        "puzzle_voice": 3.161,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-030/CM-L1-030.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-030/CM-L1-030.jpg",
+      "review_score": 10.0,
+      "duration_s": 25.5,
+      "audio_script": "Only 67 percent get this right.\nWhat is so fragile that saying its name breaks it?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nSilence! <break time='400ms'/> A well-known metaphorical riddle.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-07 22:26"
     },
     {
       "id": "CM-L2-037",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A man is looking at a photograph. His friend asks who it is. He says: Brothers and sisters I have none, but that man's father is my father's son. Who is in the photo?",
       "answer": "His son",
       "reason": "My father's son is the speaker, so the man's father is the speaker.",
@@ -4396,12 +4507,49 @@
       ],
       "trap": "Himself",
       "answer_emoji": "👦",
-      "claude_review": "Kept by Claude 7 Dec"
+      "claude_review": "Kept by Claude 7 Dec",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.858
+        ],
+        "puzzle": [
+          2.858,
+          14.251
+        ],
+        "timer": [
+          14.251,
+          28.207
+        ],
+        "reveal": [
+          28.207,
+          36.608
+        ],
+        "outro": [
+          36.608,
+          40.208
+        ],
+        "total": 40.208,
+        "cd_delay": 3.556,
+        "ans_t": 30.196,
+        "puzzle_voice": 10.893,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-037/CM-L2-037.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-037/CM-L2-037.jpg",
+      "review_score": 10.0,
+      "duration_s": 40.2,
+      "audio_script": "Only 46 percent solve this.\nA man is looking at a photograph. His friend asks who it is. He says: Brothers and sisters I have none, but that man's father is my father's son. Who is in the photo?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nHis son! <break time='400ms'/> My father's son is the speaker, so the man's father is the speaker.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-07 22:26"
     },
     {
       "id": "CM-L1-032",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What has a thumb and four fingers but no flesh?",
       "answer": "A glove",
       "reason": "A standard object-based riddle.",
@@ -4421,7 +4569,44 @@
       ],
       "trap": "A hand",
       "answer_emoji": "🧤",
-      "claude_review": "Kept by Claude 7 Dec (pictures changed: old ones gave the answer away)"
+      "claude_review": "Kept by Claude 7 Dec (pictures changed: old ones gave the answer away)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.171
+        ],
+        "puzzle": [
+          3.171,
+          6.832
+        ],
+        "timer": [
+          6.832,
+          15.788
+        ],
+        "reveal": [
+          15.788,
+          22.491
+        ],
+        "outro": [
+          22.491,
+          26.091
+        ],
+        "total": 26.091,
+        "cd_delay": 3.556,
+        "ans_t": 17.803,
+        "puzzle_voice": 3.161,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-032/CM-L1-032.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-032/CM-L1-032.jpg",
+      "review_score": 10.0,
+      "duration_s": 26.1,
+      "audio_script": "Only 71 percent get this right.\nWhat has a thumb and four fingers but no flesh?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA glove! <break time='400ms'/> A standard object-based riddle.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-07 22:26"
     },
     {
       "id": "CM-L2-039",

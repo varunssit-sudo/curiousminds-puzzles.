@@ -1,3 +1,46 @@
-credits: used 10734 of 34965, left 24231, resets 2027-01-04 18:39 Dubai
-credits_left=24231
-credits_reset=2027-01-04 18:39
+step: build | puzzles: CM-L1-029, CM-L3-029, CM-L1-030, CM-L2-037, CM-L1-032
+CM-L1-029 (level 1)
+  answer check: OK, checked 2026-12-07 00:58 (Gemini: An egg)
+  visuals: 🔨 ❓ | answer 🥚 | title Fragile Start
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.8s, puzzle 2.9s, prompt 3.1s, reveal_intro 1.5s, reveal 3.8s, outro 2.4s
+  render: 25.8s -> CM-L1-029.mp4
+  image post: CM-L1-029.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-029/CM-L1-029.mp4
+CM-L3-029 (level 3)
+  answer check: OK, checked 2026-12-07 00:58 (Gemini: $99)
+  visuals: 💰 📉 | answer 💵 | title Price Rollercoaster
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.2s, puzzle 10.4s, prompt 3.1s, reveal_intro 1.5s, reveal 9.2s, outro 1.7s
+  render: 48.1s -> CM-L3-029.mp4
+  image post: CM-L3-029.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-029/CM-L3-029.mp4
+CM-L1-030 (level 1)
+  answer check: OK, checked 2026-12-07 00:58 (Gemini: Silence)
+  visuals: 🗣️ 💥 | answer 🔇 | title Speak Softly
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.6s, puzzle 3.2s, prompt 3.1s, reveal_intro 1.5s, reveal 3.5s, outro 2.4s
+  render: 25.5s -> CM-L1-030.mp4
+  image post: CM-L1-030.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-030/CM-L1-030.mp4
+CM-L2-037 (level 2)
+  answer check: OK, checked 2026-12-07 00:58 (Gemini: His son)
+  visuals: 🖼️ 👨 | answer 👦 | title Family Portrait
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.5s, puzzle 10.9s, prompt 3.1s, reveal_intro 1.5s, reveal 5.5s, outro 1.7s
+  render: 40.2s -> CM-L2-037.mp4
+  image post: CM-L2-037.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-037/CM-L2-037.mp4
+CM-L1-032 (level 1)
+  answer check: OK, checked 2026-12-07 00:58 (Gemini: A glove)
+  visuals: 🖐️ ❓ | answer 🧤 | title Hand Without Skin
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.8s, puzzle 3.2s, prompt 3.1s, reveal_intro 1.5s, reveal 3.8s, outro 2.4s
+  render: 26.1s -> CM-L1-032.mp4
+  image post: CM-L1-032.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-032/CM-L1-032.mp4
