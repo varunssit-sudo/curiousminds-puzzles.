@@ -4744,7 +4744,7 @@
     {
       "id": "CM-L3-031",
       "level": 3,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A company has $1,000 in cash. They spend half, then spend half of what remains. How much is left?",
       "answer": "$250",
       "reason": "Half of $1,000 is $500. Half of $500 is $250.",
@@ -4755,8 +4755,8 @@
       "slot": "2027-01-16 · 19:00",
       "answer_check": "OK",
       "gemini_answer": "$250",
-      "answer_check_hash": "c5f5cccca1dc",
-      "answer_checked_at": "2026-12-07 00:58",
+      "answer_check_hash": "001cc01cd2e0",
+      "answer_checked_at": "2026-12-08 01:10",
       "title": "Spending The Cash",
       "visual_emojis": [
         "💵",
@@ -4768,19 +4768,45 @@
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-019.jpg",
       "archived": "archive-tests (2026-12-07)",
       "claude_review": "Kept by Claude 7 Dec (night run)",
-      "audio_review": 6.0,
+      "audio_review": 10.0,
       "review_score": 10.0,
-      "fix": {
-        "kind": "audio",
-        "score": 6.0,
-        "issues": [
-          "After spending five hundred dollars five hundred dollars remains"
-        ]
-      },
+      "fix": null,
       "fix_attempts": 2,
-      "note": "Audio review 6.0: After spending five hundred dollars five hundred dollars remains -> auto-fix #2 queued",
-      "last_built": "2026-12-08 00:12",
-      "plain_reveal": true
+      "note": "",
+      "last_built": "2026-12-08 01:10",
+      "plain_reveal": true,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.44
+        ],
+        "puzzle": [
+          2.44,
+          10.907
+        ],
+        "timer": [
+          10.907,
+          29.863
+        ],
+        "reveal": [
+          29.863,
+          43.881
+        ],
+        "outro": [
+          43.881,
+          47.481
+        ],
+        "total": 47.481,
+        "cd_delay": 3.556,
+        "ans_t": 31.879,
+        "puzzle_voice": 7.967,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-031/CM-L3-031.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-031/CM-L3-031.jpg",
+      "duration_s": 47.5,
+      "audio_script": "Only 4 percent can crack this.\nA company has one thousand dollars in cash. They spend half, then spend half of what remains. How much is left?\nPause the video, and drop your answer in the comments.\nThe answer is...\nThe answer is: two hundred fifty dollars. <break time='800ms'/> Half of one thousand dollars is five hundred dollars. Half of five hundred dollars is two hundred fifty dollars.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L1-034",
@@ -5038,7 +5064,7 @@
     {
       "id": "CM-L2-044",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "If you are running a race and you pass the person in third place, what position are you in now?",
       "answer": "Third",
       "reason": "You take the spot of the person you passed.",
@@ -5058,12 +5084,49 @@
       ],
       "trap": "Second place",
       "answer_emoji": "🥉",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.335
+        ],
+        "puzzle": [
+          2.335,
+          8.269
+        ],
+        "timer": [
+          8.269,
+          22.225
+        ],
+        "reveal": [
+          22.225,
+          29.137
+        ],
+        "outro": [
+          29.137,
+          32.737
+        ],
+        "total": 32.737,
+        "cd_delay": 3.556,
+        "ans_t": 24.214,
+        "puzzle_voice": 5.433,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-044/CM-L2-044.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-044/CM-L2-044.jpg",
+      "review_score": 9.0,
+      "duration_s": 32.7,
+      "audio_script": "Only 38 percent solve this.\nIf you are running a race and you pass the person in third place, what position are you in now?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nThird! <break time='400ms'/> You take the spot of the person you passed.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 01:10"
     },
     {
       "id": "CM-L3-033",
       "level": 3,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A supplier offers a 5% discount for paying in 10 days. If the invoice is $2,000, how much do you pay to get the discount?",
       "answer": "$1,900",
       "reason": "5% of $2,000 is $100, and $2,000 minus $100 is $1,900.",
@@ -5086,12 +5149,49 @@
       "old_render_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-021.mp4",
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-021.jpg",
       "archived": "archive-tests (2026-12-07)",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.518
+        ],
+        "puzzle": [
+          2.518,
+          12.03
+        ],
+        "timer": [
+          12.03,
+          30.987
+        ],
+        "reveal": [
+          30.987,
+          45.683
+        ],
+        "outro": [
+          45.683,
+          49.283
+        ],
+        "total": 49.283,
+        "cd_delay": 3.556,
+        "ans_t": 33.002,
+        "puzzle_voice": 9.012,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-033/CM-L3-033.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-033/CM-L3-033.jpg",
+      "review_score": 10.0,
+      "duration_s": 49.3,
+      "audio_script": "Only 7 percent can crack this.\nA supplier offers a 5 percent discount for paying in 10 days. If the invoice is two thousand dollars how much do you pay to get the discount?\nPause the video, and drop your answer in the comments.\nThe answer is...\none thousand nine hundred dollars! <break time='400ms'/> 5 percent of two thousand dollars is one hundred dollars and two thousand dollars minus one hundred dollars is one thousand nine hundred dollars.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 01:10"
     },
     {
       "id": "CM-L1-038",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What is black when you buy it, red when you use it, and gray when you throw it away?",
       "answer": "Charcoal",
       "reason": "A classic riddle about combustion.",
@@ -5111,7 +5211,44 @@
       ],
       "trap": "Coal",
       "answer_emoji": "🌑",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.936
+        ],
+        "puzzle": [
+          2.936,
+          8.765
+        ],
+        "timer": [
+          8.765,
+          17.721
+        ],
+        "reveal": [
+          17.721,
+          24.085
+        ],
+        "outro": [
+          24.085,
+          27.685
+        ],
+        "total": 27.685,
+        "cd_delay": 3.556,
+        "ans_t": 19.71,
+        "puzzle_voice": 5.329,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-038/CM-L1-038.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-038/CM-L1-038.jpg",
+      "review_score": 10.0,
+      "duration_s": 27.7,
+      "audio_script": "Only 67 percent get this right.\nWhat is black when you buy it, red when you use it, and gray when you throw it away?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nCharcoal! <break time='400ms'/> A classic riddle about combustion.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 01:10"
     },
     {
       "id": "CM-L1-039",
@@ -5136,7 +5273,20 @@
       ],
       "trap": "West",
       "answer_emoji": "⚡",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "audio_review": 6.0,
+      "review_score": 10.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "100mph",
+          "10mph"
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Audio review 6.0: 100mph; 10mph -> auto-fix #1 queued",
+      "last_built": "2026-12-08 01:10"
     },
     {
       "id": "CM-L1-040",

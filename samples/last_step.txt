@@ -1,3 +1,46 @@
-credits: used 11582 of 34965, left 23383, resets 2027-01-04 18:39 Dubai
-credits_left=23383
-credits_reset=2027-01-04 18:39
+step: build | puzzles: CM-L3-031, CM-L2-044, CM-L3-033, CM-L1-038, CM-L1-039
+CM-L3-031 (level 3)
+  fix #2: audio, re-voicing with a plain reveal
+  answer check: OK (Gemini: $250)
+  visuals: 💵 📉 | answer 💰 | title Spending The Cash
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.1s, puzzle 8.0s, prompt 3.1s, reveal_intro 1.5s, reveal 11.1s, outro 1.7s
+  render: 47.5s -> CM-L3-031.mp4
+  image post: CM-L3-031.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-031/CM-L3-031.mp4
+CM-L2-044 (level 2)
+  answer check: OK, checked 2026-12-07 00:58 (Gemini: Third place)
+  visuals: 🏃 🏁 | answer 🥉 | title RACE TO WIN
+  picture review (silent draft, before voicing): 9.0/10 ["The puzzle is a classic riddle, but some viewers may find the logic slightly ambiguous depending on their interpretation of 'passing' someone."]
+  voice: hook 2.0s, puzzle 5.4s, prompt 3.1s, reveal_intro 1.5s, reveal 4.0s, outro 2.4s
+  render: 32.7s -> CM-L2-044.mp4
+  image post: CM-L2-044.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-044/CM-L2-044.mp4
+CM-L3-033 (level 3)
+  answer check: OK, checked 2026-12-07 00:58 (Gemini: $1,900)
+  visuals: 💰 📉 | answer 💵 | title DISCOUNT MATH
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.2s, puzzle 9.0s, prompt 3.1s, reveal_intro 1.5s, reveal 11.8s, outro 1.7s
+  render: 49.3s -> CM-L3-033.mp4
+  image post: CM-L3-033.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-033/CM-L3-033.mp4
+CM-L1-038 (level 1)
+  answer check: OK, checked 2026-12-07 00:58 (Gemini: Charcoal)
+  visuals: 🛒 🔥 | answer 🌑 | title COLOR CHANGING
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.6s, puzzle 5.3s, prompt 3.1s, reveal_intro 1.5s, reveal 3.5s, outro 2.4s
+  render: 27.7s -> CM-L1-038.mp4
+  image post: CM-L1-038.jpg
+  audio review: 10.0/10 []
+  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-038/CM-L1-038.mp4
+CM-L1-039 (level 1)
+  answer check: OK, checked 2026-12-07 00:58 (Gemini: There is no smoke)
+  visuals: 🚆 💨 | answer ⚡ | title None
+  picture review (silent draft, before voicing): 10.0/10 []
+  voice: hook 2.8s, puzzle 7.8s, prompt 3.1s, reveal_intro 1.5s, reveal 3.8s, outro 1.7s
+  render: 30.7s -> CM-L1-039.mp4
+  image post: CM-L1-039.jpg
+  audio review: 6.0/10 ['100mph', '10mph']
