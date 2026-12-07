@@ -1,36 +1,3 @@
-step: build | puzzles: CM-L2-039, CM-L1-033, CM-L3-031, CM-L1-034
-CM-L2-039 (level 2)
-  answer check: OK, checked 2026-12-07 00:58 (Gemini: You don't bury survivors)
-  visuals: ✈️ 🗺️ | answer 🚫 | title The Border Crash
-  picture review (silent draft, before voicing): 10.0/10 []
-  voice: hook 2.3s, puzzle 4.6s, prompt 3.1s, reveal_intro 1.5s, reveal 3.3s, outro 1.7s
-  render: 31.5s -> CM-L2-039.mp4
-  image post: CM-L2-039.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-039/CM-L2-039.mp4
-CM-L1-033 (level 1)
-  answer check: OK, checked 2026-12-07 00:58 (Gemini: Your name)
-  visuals: 👤 🗣️ | answer 📛 | title Yours To Give
-  picture review (silent draft, before voicing): 9.0/10 ["The hook text 'YOURS TO GIVE' does not match the riddle content, which may confuse viewers.", 'The timer frame is static and does not visually count down, reducing the sense of urgency.']
-  voice: hook 2.3s, puzzle 3.4s, prompt 3.1s, reveal_intro 1.5s, reveal 3.3s, outro 2.4s
-  render: 25.3s -> CM-L1-033.mp4
-  image post: CM-L1-033.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-033/CM-L1-033.mp4
-CM-L3-031 (level 3)
-  answer check: OK, checked 2026-12-07 00:58 (Gemini: $250)
-  visuals: 💵 📉 | answer 💰 | title Spending The Cash
-  picture review (silent draft, before voicing): 10.0/10 []
-  voice: hook 2.1s, puzzle 7.8s, prompt 3.1s, reveal_intro 1.5s, reveal 8.7s, outro 1.7s
-  render: 44.9s -> CM-L3-031.mp4
-  image post: CM-L3-031.jpg
-  audio review: 6.0/10 ['five hundred dollars five hundred dollars']
-CM-L1-034 (level 1)
-  answer check: OK, checked 2026-12-07 00:58 (Gemini: 4)
-  visuals: 🍎 🥣 | answer 🎯 | title Taking The Fruit
-  picture review (silent draft, before voicing): 9.0/10 ["The riddle phrasing 'how many do you have' is slightly ambiguous, as it could be interpreted as 'how many apples do you have' (4) or 'how many apples are left in the bowl' (2), which may confuse some viewers."]
-  voice: hook 2.7s, puzzle 4.3s, prompt 3.1s, reveal_intro 1.5s, reveal 3.8s, outro 2.4s
-  render: 27.1s -> CM-L1-034.mp4
-  image post: CM-L1-034.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-034/CM-L1-034.mp4
+credits: used 11296 of 34965, left 23669, resets 2027-01-04 18:39 Dubai
+credits_left=23669
+credits_reset=2027-01-04 18:39
