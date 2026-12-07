@@ -1,1 +1,3 @@
-step: build | puzzles: none
+credits: used 10734 of 34965, left 24231, resets 2027-01-04 18:39 Dubai
+credits_left=24231
+credits_reset=2027-01-04 18:39
