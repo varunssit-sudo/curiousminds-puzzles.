@@ -1,0 +1,21 @@
+{
+  "name": "XLOOKUP-v2",
+  "voices": ["en-IN-AashiNeural"],
+  "rate": "+0%",
+  "pause_ms": 350,
+  "lines": [
+    "Still using VLOOKUP? Here's why it's time to switch.",
+    "You have a supplier list. IDs in column A, names in column B. And you need the name for one supplier ID.",
+    "Click the cell, and type equals X LOOKUP, open bracket.",
+    "First, the lookup value. That's the supplier ID you're searching for.",
+    "Second, the lookup array. Select the ID column.",
+    "Third, the return array. Select the name column.",
+    "And fourth, what to show if the ID isn't there. Type Not found, in quotes.",
+    "Close the bracket, and press Enter.",
+    "There's your supplier name. Instantly.",
+    "So why is this better than VLOOKUP?",
+    "No counting columns. It can look to the left. It uses exact match by default. And if someone inserts a new column, your formula won't break.",
+    "It works in Excel 365, and Excel 2021 or later.",
+    "Save this for your next report, and follow Flow and Formula for a new Excel tip every day."
+  ]
+}
