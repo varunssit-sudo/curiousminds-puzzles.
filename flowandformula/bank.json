@@ -86,16 +86,16 @@
     ],
     "video_structure": [
       {
-        "time": "0-2 s",
-        "content": "Hook line on screen + 1-second flash of the end result"
+        "time": "0-5 s",
+        "content": "Varun on camera, hook line as a big caption (+ quick flash of the end result)"
       },
       {
-        "time": "2-5 s",
-        "content": "The problem, one line"
+        "time": "5-8 s",
+        "content": "The problem, one line (Azure voice from here)"
       },
       {
-        "time": "5-30 s",
-        "content": "Step-by-step demo, every step captioned (most viewers watch muted)"
+        "time": "8-30 s",
+        "content": "Step-by-step demo, every step captioned"
       },
       {
         "time": "30-35 s",
@@ -107,9 +107,10 @@
       }
     ],
     "video_format": "9:16, 1080x1920, 25-45 s (Excel in 60 Seconds and Challenge 20-35 s; Pro Tricks and automation up to 60 s); captions on every step; 'Excel 365 / 2021+' tag on dynamic-array formulas",
-    "video_style": "Large bold captions (white text on a dark box, centre screen) + voiceover + clear step-by-step instructions (Varun's reference, 8 Dec 2026). Faceless screen recordings unless Varun decides to appear on camera.",
+    "video_style": "Large bold captions (white text on a dark box) + voiceover + clear step-by-step instructions. Voice: Azure Indian English neural voice (en-IN, e.g. PrabhatNeural male / NeerjaNeural female; Varun's choice, 8 Dec 2026). Opening 0-5 s: Varun on camera saying the hook (his footage needed), then screen demo with the Azure voice.",
     "scripts_doc": "https://claude.ai/artifact/3YnPpjfXP54y9GtwLYjNPe",
-    "plan_set": "2026-12-08 (Varun)"
+    "plan_set": "2026-12-08 (Varun)",
+    "bio_status": "Live on Instagram and the Facebook Page (8 Dec 2026)"
   },
   "statuses": [
     "Needs scene",
