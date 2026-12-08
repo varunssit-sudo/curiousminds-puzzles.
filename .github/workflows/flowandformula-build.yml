@@ -1,0 +1,55 @@
+name: Flow & Formula reels
+
+# Separate from the Curious Minds puzzle pipeline: renders Flow & Formula (Excel, Word, PowerPoint, Outlook + Power Automate)
+# Instagram reels from flowandformula/bank.json, stores each on a release (ff-001 ...) and rebuilds
+# flowandformula/tracker/Flow and Formula Tracker.xlsx. Runs when flowandformula/ changes on main,
+# or by hand from the Actions tab (optionally with post IDs to re-render).
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Post IDs to (re)render, comma-separated (e.g. FF-001,FF-002). Empty = every 'Ready to build'."
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths:
+      - "flowandformula/bank.json"
+      - "flowandformula/reels.py"
+      - "flowandformula/engine.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flowandformula
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q "pillow>=11" openpyxl
+      - name: Render reels
+        env:
+          IDS: ${{ inputs.ids }}
+        run: python flowandformula/build.py "$IDS"
+      - name: Save bank and tracker
+        if: always()
+        run: |
+          python flowandformula/tracker.py || true
+          git config user.name "curiousminds-bot"
+          git config user.email "curiousmindpuzzle@gmail.com"
+          git add flowandformula/bank.json flowandformula/tracker || true
+          git commit -m "Flow & Formula build results [skip ci]" || echo "No change"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done
