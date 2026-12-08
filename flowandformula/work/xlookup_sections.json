@@ -1,0 +1,8 @@
+[
+ {"name": "Hook", "start": 0.0, "cue": "hook"},
+ {"name": "Setup", "start": 3.55, "cue": "calm", "whoosh": true},
+ {"name": "Demonstration", "start": 10.9, "cue": "demo"},
+ {"name": "Benefits", "start": 34.6, "cue": "benefits", "whoosh": true},
+ {"name": "Compatibility", "start": 45.4, "cue": "pad"},
+ {"name": "Call to action", "start": 50.6, "cue": "cta", "whoosh": true}
+]

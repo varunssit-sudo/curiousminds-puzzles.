@@ -15,8 +15,8 @@ professionals one practical Excel or Microsoft 365 tip.
 
 ## Specs
 9:16, 1080 × 1920, 30 fps, MP4. 25–45 s (Excel in 60 Seconds and Challenge 20–35 s; Pro Tricks and automation up to 55 s).
-English. Voice: Azure Indian English **Aashi** (`en-IN-AashiNeural`, rate +10%; Varun's pick), clear, friendly, confident, moderate speed. Music: soft, upbeat corporate
-tech bed under the voice. Subtitles always on.
+English. Voice: ElevenLabs **Bhavesh - Indian English & Hindi** (voice id `dloMvYEKtYloiwx06kR4`, Eleven v4; Varun's pick), clear, friendly, confident, moderate speed. Music: original cues made by `music.py`, a different cue per script section with smooth crossfades,
+ducked about 15 dB under the voice. Subtitles always on.
 
 ## Structure
 | Time | Scene | Content |
@@ -28,6 +28,8 @@ tech bed under the voice. Subtitles always on.
 | 42–45 s | Close | FLOW & FORMULA · Small tips. Smarter work. Every day. · "Save this + follow @flowandformula"; last frame loops back to the first |
 
 ## Voiceover
+Scripts use Varun's ElevenLabs format: a bracketed section tag with its tone ([HOOK – Curious and energetic], [SETUP – Friendly explanatory tone], [DEMONSTRATION – Clear and instructional], [BENEFITS – Confident and slightly faster], [COMPATIBILITY – Informative], [CALL TO ACTION – Warm and enthusiastic]), then one short sentence per line. The CTA always says "follow Flow and Formula".
+
 Natural, conversational, friendly professional delivery; formulas and Office terms pronounced clearly; timed to what is on
 screen; nothing said that is not demonstrated.
 

@@ -107,16 +107,19 @@
       }
     ],
     "video_format": "9:16, 1080x1920, 25-45 s (Excel in 60 Seconds and Challenge 20-35 s; Pro Tricks and automation up to 60 s); captions on every step; 'Excel 365 / 2021+' tag on dynamic-array formulas",
-    "video_style": "Large bold captions (white text on a dark box) + voiceover + clear step-by-step instructions. Voice: Azure Indian English, en-IN-AashiNeural (Varun's pick, 8 Dec 2026), rate +10%. Opening 0-5 s: Varun on camera saying the hook (his footage needed), then screen demo with the Azure voice.",
+    "video_style": "Large bold captions (white text on a dark box) + voiceover + clear step-by-step instructions. Voice: ElevenLabs 'Bhavesh - Indian English & Hindi' (Eleven v4). Opening 0-5 s: Varun on camera saying the hook (his footage needed), then screen demo with the Azure voice.",
     "scripts_doc": "https://claude.ai/artifact/3YnPpjfXP54y9GtwLYjNPe",
     "plan_set": "2026-12-08 (Varun)",
     "bio_status": "Live on Instagram and the Facebook Page (8 Dec 2026)",
     "voice": {
-      "provider": "azure",
-      "name": "en-IN-AashiNeural",
-      "rate": "+10%",
-      "pause_ms": 250
-    }
+      "provider": "elevenlabs",
+      "name": "Bhavesh - Indian English & Hindi",
+      "voice_id": "dloMvYEKtYloiwx06kR4",
+      "model": "Eleven v4",
+      "decided": "Varun, 8 Dec 2026 (replaces Azure Aashi)"
+    },
+    "script_format": "Every voiceover script is written in Varun's ElevenLabs format: sections, each headed by a bracketed tag with its tone - [HOOK - Curious and energetic], [SETUP - Friendly explanatory tone], [DEMONSTRATION - Clear and instructional], [BENEFITS - Confident and slightly faster], [COMPATIBILITY - Informative], [CALL TO ACTION - Warm and enthusiastic] - then one short sentence per line; the CTA ends with 'follow Flow and Formula' and the tagline. Tags are not spoken.",
+    "music": "Original music made in code (flowandformula/music.py), a different cue per script section (hook energetic, setup calm, demo steady pulse, benefits driving, compatibility pad, CTA warm bells) with 0.9 s equal-power crossfades and a soft whoosh into hook->setup, demo->benefits and the CTA; ducked about 15 dB under the voice; mix at -14 LUFS."
   },
   "statuses": [
     "Needs scene",
