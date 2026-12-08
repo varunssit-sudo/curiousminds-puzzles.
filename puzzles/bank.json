@@ -532,7 +532,7 @@
       "image_error": "HTTP 502 b'error code: 502\\n'",
       "image_error_tries": 1,
       "made_public": "2026-12-08 19:45",
-      "yt_comment_tries": 1,
+      "yt_comment_tries": 2,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
