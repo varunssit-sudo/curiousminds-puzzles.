@@ -5379,7 +5379,7 @@
     {
       "id": "CM-L2-047",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What can run but never walks, has a mouth but never talks?",
       "answer": "A river",
       "reason": "It is a classic nature-themed riddle.",
@@ -5399,12 +5399,49 @@
       ],
       "trap": "a nose",
       "answer_emoji": "河流",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          6.91
+        ],
+        "timer": [
+          6.91,
+          20.867
+        ],
+        "reveal": [
+          20.867,
+          28.17
+        ],
+        "outro": [
+          28.17,
+          31.77
+        ],
+        "total": 31.77,
+        "cd_delay": 3.556,
+        "ans_t": 22.856,
+        "puzzle_voice": 3.788,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-047/CM-L2-047.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-047/CM-L2-047.jpg",
+      "review_score": 10.0,
+      "duration_s": 31.8,
+      "audio_script": "Only 42 percent solve this.\nWhat can run but never walks, has a mouth but never talks?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nA river! <break time='400ms'/> It is a classic nature-themed riddle.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 06:43"
     },
     {
       "id": "CM-L2-048",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A doctor and a bus driver are both in love with the same woman. The bus driver has to go away for a week. Before he leaves, he gives the woman 7 apples. Why?",
       "answer": "An apple a day keeps the doctor away",
       "reason": "It is a play on a common idiom.",
@@ -5424,12 +5461,49 @@
       ],
       "trap": "she was hungry",
       "answer_emoji": "👨‍⚕️",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.858
+        ],
+        "puzzle": [
+          2.858,
+          13.754
+        ],
+        "timer": [
+          13.754,
+          27.711
+        ],
+        "reveal": [
+          27.711,
+          35.929
+        ],
+        "outro": [
+          35.929,
+          39.529
+        ],
+        "total": 39.529,
+        "cd_delay": 3.556,
+        "ans_t": 29.7,
+        "puzzle_voice": 10.397,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-048/CM-L2-048.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-048/CM-L2-048.jpg",
+      "review_score": 10.0,
+      "duration_s": 39.5,
+      "audio_script": "Only 46 percent solve this.\nA doctor and a bus driver are both in love with the same woman. The bus driver has to go away for a week. Before he leaves, he gives the woman 7 apples. Why?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nAn apple a day keeps the doctor away! <break time='400ms'/> It is a play on a common idiom.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 06:47"
     },
     {
       "id": "CM-L3-023",
       "level": 3,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "An item is marked down by 25%. If the sale price is $75, what was the original price?",
       "answer": "$100",
       "reason": "$75 represents 75% of the original price, so 100% is $100.",
@@ -5448,7 +5522,44 @@
         "📉"
       ],
       "answer_emoji": "💰",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.701
+        ],
+        "puzzle": [
+          2.701,
+          10.75
+        ],
+        "timer": [
+          10.75,
+          29.707
+        ],
+        "reveal": [
+          29.707,
+          43.489
+        ],
+        "outro": [
+          43.489,
+          47.089
+        ],
+        "total": 47.089,
+        "cd_delay": 3.556,
+        "ans_t": 31.722,
+        "puzzle_voice": 7.549,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-023/CM-L3-023.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-023/CM-L3-023.jpg",
+      "review_score": 10.0,
+      "duration_s": 47.1,
+      "audio_script": "Only 2 percent can crack this.\nAn item is marked down by 25 percent. If the sale price is seventy-five dollars what was the original price?\nPause the video, and drop your answer in the comments.\nThe answer is...\none hundred dollars! <break time='400ms'/> seventy-five dollars represents 75 percent of the original price, so 100 percent is one hundred dollars.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 06:56"
     },
     {
       "id": "CM-L2-049",
@@ -5478,7 +5589,7 @@
     {
       "id": "CM-L3-025",
       "level": 3,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "You have 2 coins that add up to 30 cents. One of them is not a nickel. What are the two coins?",
       "answer": "A quarter and a nickel",
       "reason": "The quarter is the coin that is not a nickel; the other one is.",
@@ -5488,9 +5599,9 @@
       "publish_time": "19:00",
       "slot": "2027-01-29 · 19:00",
       "answer_check": "OK",
-      "gemini_answer": "A quarter and two nickels",
-      "answer_check_hash": "4d5649fdd995",
-      "answer_checked_at": "2026-12-07 00:58",
+      "gemini_answer": "A quarter and a nickel",
+      "answer_check_hash": "09ccb29d56bb",
+      "answer_checked_at": "2026-12-08 06:38",
       "title": "COIN PUZZLE TRICK",
       "visual_emojis": [
         "🪙",
@@ -5499,12 +5610,50 @@
       "answer_emoji": "2️⃣5️⃣",
       "original_text": "If you have 3 coins totaling 30 cents and one is not a nickel, what are the coins?",
       "claude_review_note": "Fixed: original (3 coins, quarter + two nickels) added up to 35 cents; now the classic 2-coin version",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "trap": "Two nickels",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.518
+        ],
+        "puzzle": [
+          2.518,
+          9.836
+        ],
+        "timer": [
+          9.836,
+          28.792
+        ],
+        "reveal": [
+          28.792,
+          38.081
+        ],
+        "outro": [
+          38.081,
+          41.681
+        ],
+        "total": 41.681,
+        "cd_delay": 3.556,
+        "ans_t": 30.781,
+        "puzzle_voice": 6.818,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-025/CM-L3-025.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-025/CM-L3-025.jpg",
+      "review_score": 10.0,
+      "duration_s": 41.7,
+      "audio_script": "Only 3 percent can crack this.\nYou have 2 coins that add up to 30 cents. One of them is not a nickel. What are the two coins?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nA quarter and a nickel! <break time='400ms'/> The quarter is the coin that is not a nickel; the other one is.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 07:02"
     },
     {
       "id": "CM-L1-044",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "Which is correct: 8 plus 8 is 15, or 8 plus 8 are 15?",
       "answer": "Neither",
       "reason": "Eight plus eight is sixteen.",
@@ -5513,12 +5662,60 @@
       "publish_date": "2027-01-30",
       "publish_time": "19:00",
       "slot": "2027-01-30 · 19:00",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "answer_check": "OK",
+      "gemini_answer": "Neither",
+      "answer_check_hash": "dc11e91b0ba7",
+      "answer_checked_at": "2026-12-08 06:38",
+      "title": "Math Grammar Check",
+      "visual_emojis": [
+        "🔢",
+        "🧮"
+      ],
+      "trap": "8 plus 8 is 15",
+      "answer_emoji": "❌",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          3.041
+        ],
+        "puzzle": [
+          3.041,
+          8.452
+        ],
+        "timer": [
+          8.452,
+          17.408
+        ],
+        "reveal": [
+          17.408,
+          23.667
+        ],
+        "outro": [
+          23.667,
+          27.267
+        ],
+        "total": 27.267,
+        "cd_delay": 3.556,
+        "ans_t": 19.423,
+        "puzzle_voice": 4.911,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-044/CM-L1-044.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-044/CM-L1-044.jpg",
+      "review_score": 10.0,
+      "duration_s": 27.3,
+      "audio_script": "Only 58 percent get this right.\nWhich is correct: 8 plus 8 is 15, or 8 plus 8 are 15?\nPause the video, and drop your answer in the comments.\nThe answer is...\nNeither! <break time='400ms'/> Eight plus eight is sixteen.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 07:06"
     },
     {
       "id": "CM-L3-026",
       "level": 3,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A project budget is $500. You spend 20% on labor and 50% of the remainder on materials. How much is left?",
       "answer": "$200",
       "reason": "Labor costs $100, leaving $400; 50% of $400 is $200.",
@@ -5527,12 +5724,60 @@
       "publish_date": "2027-01-31",
       "publish_time": "19:00",
       "slot": "2027-01-31 · 19:00",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "answer_check": "OK",
+      "gemini_answer": "$200",
+      "answer_check_hash": "b0b1d3fe7c57",
+      "answer_checked_at": "2026-12-08 06:38",
+      "title": "Budget Left Over",
+      "visual_emojis": [
+        "📉",
+        "💸"
+      ],
+      "trap": "$150",
+      "answer_emoji": "💵",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.44
+        ],
+        "puzzle": [
+          2.44,
+          12.266
+        ],
+        "timer": [
+          12.266,
+          31.222
+        ],
+        "reveal": [
+          31.222,
+          44.142
+        ],
+        "outro": [
+          44.142,
+          47.742
+        ],
+        "total": 47.742,
+        "cd_delay": 3.556,
+        "ans_t": 33.211,
+        "puzzle_voice": 9.326,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-026/CM-L3-026.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-026/CM-L3-026.jpg",
+      "review_score": 10.0,
+      "duration_s": 47.7,
+      "audio_script": "Only 4 percent can crack this.\nA project budget is five hundred dollars. You spend 20 percent on labor and 50 percent of the remainder on materials. How much is left?\nPause the video, and drop your answer in the comments.\nAnd the answer...\ntwo hundred dollars! <break time='400ms'/> Labor costs one hundred dollars leaving four hundred dollars; 50 percent of four hundred dollars is two hundred dollars.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 07:12"
     },
     {
       "id": "CM-L3-028",
       "level": 3,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A business earns $200 in revenue and has $150 in expenses. What is the profit margin percentage?",
       "answer": "25%",
       "reason": "The $50 profit divided by $200 revenue is 0.25.",
@@ -5541,7 +5786,55 @@
       "publish_date": "2027-02-01",
       "publish_time": "19:00",
       "slot": "2027-02-01 · 19:00",
-      "claude_review": "Kept by Claude 7 Dec (night run)"
+      "claude_review": "Kept by Claude 7 Dec (night run)",
+      "answer_check": "OK",
+      "gemini_answer": "25%",
+      "answer_check_hash": "d68e635a6d66",
+      "answer_checked_at": "2026-12-08 06:38",
+      "title": "Profit Margin Math",
+      "visual_emojis": [
+        "📊",
+        "💼"
+      ],
+      "trap": "33%",
+      "answer_emoji": "📈",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.675
+        ],
+        "puzzle": [
+          2.675,
+          11.952
+        ],
+        "timer": [
+          11.952,
+          30.908
+        ],
+        "reveal": [
+          30.908,
+          41.399
+        ],
+        "outro": [
+          41.399,
+          44.999
+        ],
+        "total": 44.999,
+        "cd_delay": 3.556,
+        "ans_t": 32.897,
+        "puzzle_voice": 8.777,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-028/CM-L3-028.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-028/CM-L3-028.jpg",
+      "review_score": 10.0,
+      "duration_s": 45.0,
+      "audio_script": "Only 6 percent can crack this.\nA business earns two hundred dollars in revenue and has one hundred fifty dollars in expenses. What is the profit margin percentage?\nPause the video, and drop your answer in the comments.\nHere's the answer.\n25 percent! <break time='400ms'/> The fifty dollars profit divided by two hundred dollars revenue is 0.25.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 07:18"
     }
   ],
   "removed_in_review": [
