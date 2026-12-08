@@ -14,6 +14,7 @@ The approved 15-video launch list is days 1-15 (`launch: true`, each with a `hoo
 
 | Path | What it holds |
 |---|---|
+| `production_spec.md` | Master video production spec (brand, colours, fonts, scenes, voice, quality rules). Every reel follows it. |
 | `bank.json` | The post plan: day, series, pillar, hook, script, status, caption, hashtags (max 5), links. Source of truth. |
 | `tracker/Flow and Formula Tracker.xlsx` | Rebuilt from the bank after every run (Summary + Posts). |
 | `engine.py` | Shared look: Excel sheet, formula bar, step pill, keycaps, cursor, end card. |

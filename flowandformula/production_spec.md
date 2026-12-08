@@ -1,0 +1,49 @@
+# Flow & Formula: master video production spec
+
+Varun's master prompt (8 Dec 2026), adapted to the decisions already made for the account. Every reel follows this.
+Brand is **Flow & Formula** (@flowandformula), never "365 Office Hacks".
+
+## Role
+Professional educational video producer, motion designer and Microsoft Office trainer. Each reel teaches working
+professionals one practical Excel or Microsoft 365 tip.
+
+## Brand
+- Name: Flow & Formula. Tagline: **Small tips. Smarter work. Every day.**
+- Personality: professional, modern, friendly, educational, practical, technology-focused.
+- Colours: Deep Green `#123B32` · Excel Green `#176B45` · Office Blue `#20A4D8` · White `#FFFFFF` · Light Grey `#F4F6F5`.
+- Type: Montserrat Bold for headings; Inter for supporting text; large, readable captions.
+
+## Specs
+9:16, 1080 × 1920, 30 fps, MP4. 25–45 s (Excel in 60 Seconds and Challenge 20–35 s; Pro Tricks and automation up to 55 s).
+English. Voice: Azure Indian English neural voice, clear, friendly, confident, moderate speed. Music: soft, upbeat corporate
+tech bed under the voice. Subtitles always on.
+
+## Structure
+| Time | Scene | Content |
+|---|---|---|
+| 0–5 s | Hook | Varun on camera saying the hook in his own voice; hook as a large caption; small Flow & Formula logo; quick flash of the end result |
+| 5–10 s | Problem | Real Office interface with sample business data (suppliers, invoices, department spend); the problem in one line |
+| 10–35 s | Demo | The actual workflow: highlight menus, buttons and cells, zoom on key areas, show cursor and clicks, formulas shown clearly, subtle arrows |
+| 35–42 s | Result | Before/after; state the time saved |
+| 42–45 s | Close | FLOW & FORMULA · Small tips. Smarter work. Every day. · "Save this + follow @flowandformula"; last frame loops back to the first |
+
+## Voiceover
+Natural, conversational, friendly professional delivery; formulas and Office terms pronounced clearly; timed to what is on
+screen; nothing said that is not demonstrated.
+
+## Editing
+Smooth cuts, short text overlays, highlights on important cells and menus, subtitles synced to the narration, no excessive
+animation, the software demo is always the main visual, consistent branding.
+
+## Quality rules
+1. Never show an incorrect formula; every formula is tested in Excel before it is shown.
+2. Never show fake or distorted interfaces or invented buttons and features.
+3. All text readable on a phone.
+4. Do not overcrowd the screen.
+5. No unnecessary stock footage.
+6. Never alter the demonstrated results.
+7. Understandable without sound.
+8. Fits Instagram Reels, Facebook Reels, LinkedIn and YouTube Shorts.
+9. Version tag ("Excel 365 / 2021+") on features older versions lack; Copilot reels note that a licence is needed.
+
+The output must look like a professionally produced Microsoft Office tutorial, not a generic AI promo video.
