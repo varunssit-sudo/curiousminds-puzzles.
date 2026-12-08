@@ -5860,7 +5860,7 @@
     {
       "id": "CM-L1-048",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What has legs but cannot walk?",
       "answer": "A table (a chair works too!)",
       "reason": "Its legs hold it up but never walk. A chair is a fair answer too.",
@@ -5869,20 +5869,59 @@
       "publish_date": "2027-02-03",
       "publish_time": "19:00",
       "slot": "2027-02-03 · 19:00",
-      "answer_check_hash": "66cf7f077c82",
-      "answer_checked_at": "2026-12-08 15:24",
+      "answer_check_hash": "d7f2c197fe56",
+      "answer_checked_at": "2026-12-08 22:10",
       "title": "Sturdy Stand",
       "visual_emojis": [
         "🏠",
         "🛋️"
       ],
       "trap": "Chair",
-      "answer_emoji": "🪑"
+      "answer_emoji": "🪑",
+      "answer_check": "OK",
+      "gemini_answer": "A table (or a chair)",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.44
+        ],
+        "puzzle": [
+          2.44,
+          4.794
+        ],
+        "timer": [
+          4.794,
+          13.646
+        ],
+        "reveal": [
+          13.646,
+          23.379
+        ],
+        "outro": [
+          23.379,
+          26.979
+        ],
+        "total": 26.979,
+        "cd_delay": 3.452,
+        "ans_t": 15.243,
+        "puzzle_voice": 1.855,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-048/CM-L1-048.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-048/CM-L1-048.jpg",
+      "review_score": 9.0,
+      "duration_s": 27.0,
+      "audio_script": "Only 62 percent get this right.\nWhat has legs but cannot walk?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA table (a chair works too!)! <break time='400ms'/> Its legs hold it up but never walk. A chair is a fair answer too.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 22:10"
     },
     {
       "id": "CM-L2-056",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "If a rooster lays an egg on the roof of a barn, which way does it roll?",
       "answer": "It doesn't roll; roosters don't lay eggs.",
       "reason": "Roosters are male and cannot produce eggs.",
@@ -5901,7 +5940,44 @@
         "🏠"
       ],
       "trap": "Off the side",
-      "answer_emoji": "🥚"
+      "answer_emoji": "🥚",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.205
+        ],
+        "puzzle": [
+          2.205,
+          7.146
+        ],
+        "timer": [
+          7.146,
+          20.997
+        ],
+        "reveal": [
+          20.997,
+          29.059
+        ],
+        "outro": [
+          29.059,
+          32.749
+        ],
+        "total": 32.749,
+        "cd_delay": 3.452,
+        "ans_t": 22.777,
+        "puzzle_voice": 4.441,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-056/CM-L2-056.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-056/CM-L2-056.jpg",
+      "review_score": 10.0,
+      "duration_s": 32.7,
+      "audio_script": "Only 34 percent solve this.\nIf a rooster lays an egg on the roof of a barn, which way does it roll?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nIt doesn't roll; roosters don't lay eggs! <break time='400ms'/> Roosters are male and cannot produce eggs.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 22:10"
     },
     {
       "id": "CM-L2-057",
@@ -5925,12 +6001,24 @@
         "🧩"
       ],
       "trap": "1111221",
-      "answer_emoji": "🔢"
+      "answer_emoji": "🔢",
+      "audio_review": 6.0,
+      "review_score": 8.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "The sequence read in the video is incorrect and garbled: '1, 11, 21, 1211, 111221, 11112221'"
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Audio review 6.0: The sequence read in the video is incorrect and garbled: '1, 11, 21, 1211, 111221, 11112221' -> auto-fix #1 queued",
+      "last_built": "2026-12-08 22:10"
     },
     {
       "id": "CM-L1-052",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What has a bed but never sleeps?",
       "answer": "A river",
       "reason": "It is a classic riddle about nature.",
@@ -5949,7 +6037,44 @@
         "😴"
       ],
       "trap": "A person",
-      "answer_emoji": "river"
+      "answer_emoji": "river",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.623
+        ],
+        "puzzle": [
+          2.623,
+          5.056
+        ],
+        "timer": [
+          5.056,
+          13.908
+        ],
+        "reveal": [
+          13.908,
+          19.592
+        ],
+        "outro": [
+          19.592,
+          23.282
+        ],
+        "total": 23.282,
+        "cd_delay": 3.452,
+        "ans_t": 15.505,
+        "puzzle_voice": 1.933,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-052/CM-L1-052.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-052/CM-L1-052.jpg",
+      "review_score": 10.0,
+      "duration_s": 23.3,
+      "audio_script": "Only 67 percent get this right.\nWhat has a bed but never sleeps?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA river! <break time='400ms'/> It is a classic riddle about nature.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-08 22:10"
     },
     {
       "id": "CM-L2-058",
@@ -5973,7 +6098,19 @@
         "⚖️"
       ],
       "trap": "180 pounds",
-      "answer_emoji": "🥩"
+      "answer_emoji": "🥩",
+      "audio_review": 6.0,
+      "review_score": 10.0,
+      "fix": {
+        "kind": "audio",
+        "score": 6.0,
+        "issues": [
+          "5'10\""
+        ]
+      },
+      "fix_attempts": 1,
+      "note": "Audio review 6.0: 5'10\" -> auto-fix #1 queued",
+      "last_built": "2026-12-08 22:10"
     },
     {
       "id": "CM-L2-061",
