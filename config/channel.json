@@ -37,7 +37,7 @@
  },
  "voice": {
   "provider": "elevenlabs",
-  "elevenlabs_voice_id": "tVrM8QsFiHlHZf0ly1sA",
+  "elevenlabs_voice_id": "dloMvYEKtYloiwx06kR4",
   "elevenlabs_model": "eleven_multilingual_v2",
   "elevenlabs_settings": {
    "stability": 0.5,
@@ -46,7 +46,7 @@
    "use_speaker_boost": true
   },
   "azure_voice": "en-US-AndrewMultilingualNeural",
-  "note": "ElevenLabs Starter plan, custom 'Puzzle voice'. Falls back to Azure Andrew if the ElevenLabs key is missing."
+  "note": "ElevenLabs 'Bhavesh - Indian English & Hindi' (Varun, 8 Dec 2026; previously custom 'Puzzle voice' tVrM8QsFiHlHZf0ly1sA). Falls back to Azure Andrew if the ElevenLabs key is missing."
  },
  "review": {
   "model": "gemini-3.1-flash-lite",

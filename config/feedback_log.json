@@ -1,22 +1,95 @@
 {
  "_about": "Varun's design and process decisions, newest last. Shown on the 'Feedback log' sheet of the tracker.",
  "items": [
-  ["2026-12-04", "Brand", "One channel, three levels (Quick Thinkers, Brain Teasers, Business Case). No ages; 'for curious minds'."],
-  ["2026-12-04", "Money", "US dollars only (dirham pronunciation was bad). Amounts under $1 shown and spoken as cents, e.g. '50 cents'."],
-  ["2026-12-04", "Voice", "ElevenLabs 'Puzzle voice' (tVrM8QsFiHlHZf0ly1sA); see how it loops, change later if needed."],
-  ["2026-12-04", "Video", "Intro and outro made more catchy: logo burst, letter-by-letter title, Did-you-get-it outro with FOLLOW."],
-  ["2026-12-04", "Video", "Puzzles need visuals, not just text: emoji pictures above the text and icons next to object words."],
-  ["2026-12-04", "Video", "Text appears word by word, paced with the voice. Attractive fonts: Lilita One + Fredoka."],
-  ["2026-12-04", "Video", "Countdown is the brand brain that drains; red + shake for the last 3 seconds."],
-  ["2026-12-04", "Video", "Channel name removed from the bottom of frames."],
-  ["2026-12-04", "Audio", "No whoosh: sparkle sting for the intro, playful bloop for scene changes."],
-  ["2026-12-04", "Video", "Celebration transition on the answer: flash, gold rays, star burst, confetti cannons and shower, ta-da."],
-  ["2026-12-04", "Video", "No frosted card behind the puzzle text; jigsaw background animated."],
-  ["2026-12-04", "Video", "No rotating rays during the puzzle or countdown; no double rays at the end."],
-  ["2026-12-04", "Audio", "Tick-tock louder with echo; countdown starts only after 'pause and comment' finishes."],
-  ["2026-12-04", "Hook", "Rotating percentage hooks: L1 54-71%, L2 31-46%, L3 2-7%; a number repeats only after 5 videos."],
-  ["2026-12-04", "Social", "Max 5 hashtags (Instagram rule) incl. Dubai/UAE and reach tags; image post + Reel."],
-  ["2026-12-04", "Schedule", "Go live 5 Dec. First 3 weeks: 3 puzzles a day on each channel; render as far ahead as possible."],
-  ["2026-12-04", "Content", "Old-school classic puzzles and riddles first; visual puzzles wait for a diagram template."]
+  [
+   "2026-12-04",
+   "Brand",
+   "One channel, three levels (Quick Thinkers, Brain Teasers, Business Case). No ages; 'for curious minds'."
+  ],
+  [
+   "2026-12-04",
+   "Money",
+   "US dollars only (dirham pronunciation was bad). Amounts under $1 shown and spoken as cents, e.g. '50 cents'."
+  ],
+  [
+   "2026-12-04",
+   "Voice",
+   "ElevenLabs 'Puzzle voice' (tVrM8QsFiHlHZf0ly1sA); see how it loops, change later if needed."
+  ],
+  [
+   "2026-12-04",
+   "Video",
+   "Intro and outro made more catchy: logo burst, letter-by-letter title, Did-you-get-it outro with FOLLOW."
+  ],
+  [
+   "2026-12-04",
+   "Video",
+   "Puzzles need visuals, not just text: emoji pictures above the text and icons next to object words."
+  ],
+  [
+   "2026-12-04",
+   "Video",
+   "Text appears word by word, paced with the voice. Attractive fonts: Lilita One + Fredoka."
+  ],
+  [
+   "2026-12-04",
+   "Video",
+   "Countdown is the brand brain that drains; red + shake for the last 3 seconds."
+  ],
+  [
+   "2026-12-04",
+   "Video",
+   "Channel name removed from the bottom of frames."
+  ],
+  [
+   "2026-12-04",
+   "Audio",
+   "No whoosh: sparkle sting for the intro, playful bloop for scene changes."
+  ],
+  [
+   "2026-12-04",
+   "Video",
+   "Celebration transition on the answer: flash, gold rays, star burst, confetti cannons and shower, ta-da."
+  ],
+  [
+   "2026-12-04",
+   "Video",
+   "No frosted card behind the puzzle text; jigsaw background animated."
+  ],
+  [
+   "2026-12-04",
+   "Video",
+   "No rotating rays during the puzzle or countdown; no double rays at the end."
+  ],
+  [
+   "2026-12-04",
+   "Audio",
+   "Tick-tock louder with echo; countdown starts only after 'pause and comment' finishes."
+  ],
+  [
+   "2026-12-04",
+   "Hook",
+   "Rotating percentage hooks: L1 54-71%, L2 31-46%, L3 2-7%; a number repeats only after 5 videos."
+  ],
+  [
+   "2026-12-04",
+   "Social",
+   "Max 5 hashtags (Instagram rule) incl. Dubai/UAE and reach tags; image post + Reel."
+  ],
+  [
+   "2026-12-04",
+   "Schedule",
+   "Go live 5 Dec. First 3 weeks: 3 puzzles a day on each channel; render as far ahead as possible."
+  ],
+  [
+   "2026-12-04",
+   "Content",
+   "Old-school classic puzzles and riddles first; visual puzzles wait for a diagram template."
+  ],
+  [
+   "2026-12-08",
+   "Voice",
+   "Switch to ElevenLabs 'Bhavesh - Indian English & Hindi' (dloMvYEKtYloiwx06kR4) for Curious Minds and Flow & Formula; reels already rendered keep the old voice."
+  ]
  ]
 }
