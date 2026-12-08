@@ -172,7 +172,7 @@ def main(voice, sections_path, out):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", raw, "-i", voice,
                     "-filter_complex",
                     f"[1:a]aformat=channel_layouts=stereo,aresample=44100,apad=whole_dur={total:.2f},asplit=2[v][sc];"
-                    "[0:a]volume=0.11[m];"
+                    "[0:a]volume=0.1078[m];"
                     "[m][sc]sidechaincompress=threshold=0.012:ratio=10:attack=10:release=400:makeup=1[md];"
                     "[v][md]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11",
                     "-ar", "44100", "-b:a", "192k", out], check=True)

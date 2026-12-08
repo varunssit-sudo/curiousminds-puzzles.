@@ -116,10 +116,11 @@
       "name": "Bhavesh - Indian English & Hindi",
       "voice_id": "dloMvYEKtYloiwx06kR4",
       "model": "Eleven v4",
-      "decided": "Varun, 8 Dec 2026 (replaces Azure Aashi)"
+      "decided": "Varun, 8 Dec 2026 (replaces Azure Aashi)",
+      "status": "final (Varun, 8 Dec 2026)"
     },
     "script_format": "Every voiceover script is written in Varun's ElevenLabs format: sections, each headed by a bracketed tag with its tone - [HOOK - Curious and energetic], [SETUP - Friendly explanatory tone], [DEMONSTRATION - Clear and instructional], [BENEFITS - Confident and slightly faster], [COMPATIBILITY - Informative], [CALL TO ACTION - Warm and enthusiastic] - then one short sentence per line; the CTA ends with 'follow Flow and Formula' and the tagline. Tags are not spoken.",
-    "music": "Original music made in code (flowandformula/music.py), a different cue per script section (hook energetic, setup calm, demo steady pulse, benefits driving, compatibility pad, CTA warm bells) with 0.9 s equal-power crossfades and a soft whoosh into hook->setup, demo->benefits and the CTA; ducked about 15 dB under the voice; mix at -14 LUFS."
+    "music": "Original music made in code (flowandformula/music.py), a different cue per script section (hook energetic, setup calm, demo steady pulse, benefits driving, compatibility pad, CTA warm bells) with 0.9 s equal-power crossfades and a soft whoosh into hook->setup, demo->benefits and the CTA; music level 0.1078 (lowered 2% by Varun, 8 Dec 2026), ducked about 15 dB under the voice; mix at -14 LUFS."
   },
   "statuses": [
     "Needs scene",
