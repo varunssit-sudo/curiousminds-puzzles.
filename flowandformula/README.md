@@ -27,3 +27,6 @@ Adding a post: write its scene in `reels.py`, add it to `REELS`, set the post to
 
 **Workflow:** `.github/workflows/flowandformula-build.yml` (on push to these files, or Actions tab → Run workflow, with IDs to re-render).
 **Posting:** manual for now. Automating it needs its own Make.com scenario with the new Instagram account connected.
+
+> **Moved (9 Dec 2026):** Flow & Formula now runs from the private repo **faceless-studio** (`channels/flow-and-formula/`).
+> Its workflows here are retired (`.github/workflows-retired/`); this folder is kept only as history.
