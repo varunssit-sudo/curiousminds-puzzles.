@@ -532,13 +532,13 @@
       "image_error": "HTTP 502 b'error code: 502\\n'",
       "image_error_tries": 1,
       "made_public": "2026-12-08 19:45",
-      "yt_comment_tries": 2,
+      "yt_comment_tries": 3,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L1-016",
       "level": 1,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "What comes once in a minute, twice in a moment, and never in a thousand years?",
       "answer": "The letter M",
       "reason": "Count the M's in each phrase.",
@@ -554,12 +554,15 @@
       "duration_s": 29.4,
       "audio_script": "Only 71 percent get this right.\nWhat comes once in a minute, twice in a moment, and never in a thousand years?\nPause the video, and drop your answer in the comments.\nThe answer is...\nThe letter M! <break time='400ms'/> Count the M's in each phrase.\nFollow for tomorrow's puzzle.",
       "last_built": "2026-12-05 00:24",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "YbKe_kvGY0U",
+      "publish_at": "2026-12-09T05:00:00Z",
+      "youtube_uploaded": "2026-12-09 03:38"
     },
     {
       "id": "CM-L2-016",
       "level": 2,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "A farmer must cross a river with a wolf, a goat and a cabbage. The boat holds him plus one. How?",
       "answer": "Take the goat over, come back, take the wolf over, bring the goat back, take the cabbage over, come back, then take the goat.",
       "reason": "The goat is never left alone with the wolf or the cabbage: seven crossings.",
@@ -576,12 +579,15 @@
       "review_score": 8.0,
       "duration_s": 44.8,
       "audio_script": "Only 46 percent solve this.\nA farmer must cross a river with a wolf, a goat and a cabbage. The boat holds him plus one. How?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nTake the goat over, come back, take the wolf over, bring the goat back, take the cabbage over, come back, then take the goat.! <break time='400ms'/> The goat is never left alone with the wolf or the cabbage: seven crossings.\nGot it right? Follow for tomorrow's puzzle.",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "R8GNzEh9p7E",
+      "publish_at": "2026-12-09T10:00:00Z",
+      "youtube_uploaded": "2026-12-09 03:38"
     },
     {
       "id": "CM-L3-014",
       "level": 3,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "Supplier A: $10 a unit, free shipping. Supplier B: $9 a unit + $150 shipping per order. Who wins for 100 units?",
       "answer": "A ($1,000 v $1,050)",
       "reason": "Break-even is 150 units; above that B is cheaper.",
@@ -598,7 +604,10 @@
       "audio_script": "Only 7 percent can crack this.\nSupplier A: ten dollars a unit, free shipping. Supplier B: nine dollars a unit plus one hundred fifty dollars shipping per order. Who wins for 100 units?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nA (one thousand dollars versus one thousand fifty dollars)! <break time='400ms'/> Break-even is 150 units; above that B is cheaper.\nFollow for tomorrow's puzzle.",
       "last_built": "2026-12-05 00:29",
       "trap": "Supplier B",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "G8ikohFIC3o",
+      "publish_at": "2026-12-09T15:00:00Z",
+      "youtube_uploaded": "2026-12-09 03:38"
     },
     {
       "id": "CM-L1-017",
