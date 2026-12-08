@@ -15,7 +15,7 @@ professionals one practical Excel or Microsoft 365 tip.
 
 ## Specs
 9:16, 1080 × 1920, 30 fps, MP4. 25–45 s (Excel in 60 Seconds and Challenge 20–35 s; Pro Tricks and automation up to 55 s).
-English. Voice: Azure Indian English neural voice (which one: Varun picks from `voice_samples/`), clear, friendly, confident, moderate speed. Music: soft, upbeat corporate
+English. Voice: Azure Indian English **Aashi** (`en-IN-AashiNeural`, rate +10%; Varun's pick), clear, friendly, confident, moderate speed. Music: soft, upbeat corporate
 tech bed under the voice. Subtitles always on.
 
 ## Structure

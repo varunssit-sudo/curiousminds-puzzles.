@@ -107,10 +107,16 @@
       }
     ],
     "video_format": "9:16, 1080x1920, 25-45 s (Excel in 60 Seconds and Challenge 20-35 s; Pro Tricks and automation up to 60 s); captions on every step; 'Excel 365 / 2021+' tag on dynamic-array formulas",
-    "video_style": "Large bold captions (white text on a dark box) + voiceover + clear step-by-step instructions. Voice: Azure Indian English neural voice (en-IN, e.g. PrabhatNeural male / NeerjaNeural female; Varun's choice, 8 Dec 2026). Opening 0-5 s: Varun on camera saying the hook (his footage needed), then screen demo with the Azure voice.",
+    "video_style": "Large bold captions (white text on a dark box) + voiceover + clear step-by-step instructions. Voice: Azure Indian English, en-IN-AashiNeural (Varun's pick, 8 Dec 2026), rate +10%. Opening 0-5 s: Varun on camera saying the hook (his footage needed), then screen demo with the Azure voice.",
     "scripts_doc": "https://claude.ai/artifact/3YnPpjfXP54y9GtwLYjNPe",
     "plan_set": "2026-12-08 (Varun)",
-    "bio_status": "Live on Instagram and the Facebook Page (8 Dec 2026)"
+    "bio_status": "Live on Instagram and the Facebook Page (8 Dec 2026)",
+    "voice": {
+      "provider": "azure",
+      "name": "en-IN-AashiNeural",
+      "rate": "+10%",
+      "pause_ms": 250
+    }
   },
   "statuses": [
     "Needs scene",
