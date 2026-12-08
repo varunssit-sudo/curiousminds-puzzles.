@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["flowandformula/work/*.mp3"]
+    paths: ["flowandformula/work/*.mp3", "flowandformula/transcribe.py"]
 
 permissions:
   contents: write
