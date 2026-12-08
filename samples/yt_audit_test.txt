@@ -1,0 +1,7 @@
+Token scopes: https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.upload
+Uploaded test clip: HLChG-ZNHEU
+Status after upload: {"uploadStatus": "uploaded", "privacyStatus": "private", "license": "youtube", "embeddable": true, "publicStatsViewable": true, "madeForKids": false, "selfDeclaredMadeForKids": false}
+Switch to Unlisted: HTTP 200 -> {"uploadStatus": "uploaded", "privacyStatus": "unlisted", "license": "youtube", "embeddable": false, "publicStatsViewable": false, "selfDeclaredMadeForKids": false}
+Status after switch: {"uploadStatus": "uploaded", "privacyStatus": "unlisted", "license": "youtube", "embeddable": false, "publicStatsViewable": false, "madeForKids": false, "selfDeclaredMadeForKids": false}
+VERDICT: NOT LOCKED: the API project can publish (switch away from Private worked)
+Deleted test clip: HTTP 204 
