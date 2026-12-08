@@ -15,13 +15,13 @@ professionals one practical Excel or Microsoft 365 tip.
 
 ## Specs
 9:16, 1080 × 1920, 30 fps, MP4. 25–45 s (Excel in 60 Seconds and Challenge 20–35 s; Pro Tricks and automation up to 55 s).
-English. Voice: Azure Indian English neural voice, clear, friendly, confident, moderate speed. Music: soft, upbeat corporate
+English. Voice: Azure Indian English neural voice (which one: Varun picks from `voice_samples/`), clear, friendly, confident, moderate speed. Music: soft, upbeat corporate
 tech bed under the voice. Subtitles always on.
 
 ## Structure
 | Time | Scene | Content |
 |---|---|---|
-| 0–5 s | Hook | Varun on camera saying the hook in his own voice; hook as a large caption; small Flow & Formula logo; quick flash of the end result |
+| 0–5 s | Hook | Varun's one reusable on-camera intro clip (same on every reel, his own voice); hook as a large caption; small Flow & Formula logo; quick flash of the end result |
 | 5–10 s | Problem | Real Office interface with sample business data (suppliers, invoices, department spend); the problem in one line |
 | 10–35 s | Demo | The actual workflow: highlight menus, buttons and cells, zoom on key areas, show cursor and clicks, formulas shown clearly, subtle arrows |
 | 35–42 s | Result | Before/after; state the time saved |
@@ -37,7 +37,7 @@ animation, the software demo is always the main visual, consistent branding.
 
 ## Quality rules
 1. Never show an incorrect formula; every formula is tested in Excel before it is shown.
-2. Never show fake or distorted interfaces or invented buttons and features.
+2. Interfaces are recreated in code (Varun's choice, 8 Dec 2026), so they must match the real Office app faithfully: real ribbon tab, menu and button names in their real places, real dialog wording, no invented buttons or features, nothing distorted.
 3. All text readable on a phone.
 4. Do not overcrowd the screen.
 5. No unnecessary stock footage.
