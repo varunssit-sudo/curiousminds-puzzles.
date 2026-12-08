@@ -1,7 +1,7 @@
 name: Weekly compilation
 
 # Every Saturday: the week's reels that went up on YouTube (Saturday to Friday) re-laid out as one
-# 16:9 long-form video with chapters, uploaded to YouTube (Private until the API audit; listed in the
+# 16:9 long-form video with chapters, uploaded to YouTube as Private for Varun to check and make public (listed in the
 # needs-your-action issue). No voice credits are used: each puzzle's sound comes from its reel.
 on:
   schedule:

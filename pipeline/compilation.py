@@ -14,8 +14,8 @@ The sound of each puzzle is cut from its finished reel (hook to outro). Scene ti
 "timeline" saved at build time; reels built before timelines were saved get them estimated from the
 reel's length and the voice-library durations.
 
-YouTube chapters (one per puzzle) go in the description. The video is uploaded like a reel (Private until
-the API audit; listed in the needs-your-action issue), and saved in bank["compilations"].
+YouTube chapters (one per puzzle) go in the description. The video is uploaded as Private with no
+scheduled time, so Varun checks it and makes it public (listed in the needs-your-action issue), and saved in bank["compilations"].
 
 Usage:  python pipeline/compilation.py                     # the last 7 days of uploaded reels
         python pipeline/compilation.py --since 2026-12-05 --until 2026-12-11 [--no-upload]

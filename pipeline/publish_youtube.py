@@ -2,7 +2,8 @@
 
 Every Rendered puzzle whose publish date is today or earlier is uploaded, oldest slot first, so a video
 that missed its day (e.g. YouTube's daily limit) goes out at the next run instead of waiting forever.
-Today's are scheduled for their slot (Dubai time); overdue ones go up straight away.
+Today's are scheduled for their slot (Dubai time) and YouTube makes them Public then; overdue ones go up
+Public straight away.
 
 Runs daily before the first slot. Videos were rendered ahead of time by build.py and parked
 on GitHub releases, so this step only downloads and uploads: a few uploads a day, well inside
@@ -44,7 +45,9 @@ def main():
                 mp4 = os.path.join(tmp, f"{p['id']}.mp4")
                 urllib.request.urlretrieve(p["video_url"], mp4)
                 at = publish_time(p, cfg)
-                vid = upload(mp4, title_for(p, cfg), description_for(p, cfg), "private", at, tags_for(p))
+                # scheduled: Private until publishAt (YouTube makes it Public at the slot); slot passed: Public now
+                vid = upload(mp4, title_for(p, cfg), description_for(p, cfg), "private" if at else "public", at,
+                             tags_for(p))
             try:
                 add_to_playlist(vid, p["level"])
             except Exception as e:
@@ -52,7 +55,7 @@ def main():
             p.pop("youtube_error", None)
             p.update({"status": "Uploaded", "youtube_id": vid, "publish_at": at,
                       "youtube_uploaded": dt.datetime.now(DUBAI).strftime("%Y-%m-%d %H:%M")})
-            done.append(f"{p['id']} -> https://youtu.be/{vid} ({at or 'private'})")
+            done.append(f"{p['id']} -> https://youtu.be/{vid} ({at or 'public now'})")
         except Exception as e:
             if "exceeded the number of videos" in str(e) or "uploadLimitExceeded" in str(e):
                 waiting = queue[queue.index(p):]  # this one and every one after it: retried next run
@@ -65,7 +68,7 @@ def main():
             done.append(f"{p['id']} FAILED: {p['youtube_error']}")
         save_bank(bank)
     print("\n".join(done) or f"Nothing to upload up to {day}.")
-    # tell Varun what needs his hand: reels still Private to make public, and uploads YouTube refused
+    # tell Varun what needs his hand: reels still Private after their slot, and uploads YouTube refused
     import notify
     try:
         notify.update(bank, dt.datetime.now(DUBAI).date().isoformat())

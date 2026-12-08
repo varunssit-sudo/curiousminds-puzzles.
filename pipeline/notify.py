@@ -1,8 +1,10 @@
 """Tells Varun what needs his hand (YouTube, Instagram, Facebook), as a GitHub issue assigned to him (GitHub emails him).
 
 After every YouTube upload run:
-  1. Checks on YouTube which uploaded reels are still Private (until the API audit is approved, every
-     API upload stays Private and has to be made public by hand in YouTube Studio).
+  1. Checks on YouTube which uploaded reels are still Private. Reels are uploaded with publishAt = their
+     slot and YouTube makes them Public by itself (the API project is not locked to Private, tested
+     8 Dec 2026), so only reels still Private more than 1 hour after their slot are listed, plus uploads
+     with no slot (the weekly compilation, which Varun makes public himself).
      Reels that are now public are stamped "made_public" in the bank and drop off the list.
   2. Lists reels YouTube refused (daily upload limit or another error). They stay Rendered and are
      retried automatically at the next upload run; the issue gives the file link in case he wants
@@ -72,7 +74,10 @@ def update(bank, today):
                 p["yt_comment_tries"] = p.get("yt_comment_tries", 0) + 1
                 p["yt_comment_error"] = str(e)[:200]
                 print(f"{p['id']}: YouTube comment failed: {p['yt_comment_error']}")
-    private = sorted((p for p in uploaded if not p.get("made_public")), key=slot)
+    # a scheduled reel goes Public on its own at publishAt; list it only if it is still Private 1 h later
+    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    private = sorted((p for p in uploaded if not p.get("made_public")
+                      and (not p.get("publish_at") or p["publish_at"] <= cutoff)), key=slot)
     refused = sorted((p for p in bank["puzzles"] if p.get("status") == "Rendered" and p.get("youtube_error")
                       and (p.get("publish_date") or "9999") <= today), key=slot)
 
@@ -80,11 +85,11 @@ def update(bank, today):
     social = sorted((p for p in bank["puzzles"] if p.get("social_error") or p.get("image_error")), key=slot)
     lines = []
     if private:
-        lines += ["### Make these public in YouTube Studio (they are uploaded as Private)", ""]
+        lines += ["### Still Private on YouTube: check and make public in Studio", ""]
         lines += [f"- [ ] **{slot(p)}** {p['id']}: [open in Studio](https://studio.youtube.com/video/"
                   f"{p['youtube_id']}/edit) · [watch](https://youtu.be/{p['youtube_id']})" for p in private]
-        lines += ["", "Set each to Public at its slot time (or schedule it there). This list updates after "
-                      "every upload run and drops reels that are already public.", ""]
+        lines += ["", "Reels go Public on their own at their slot; these missed it (or have no slot, like the weekly "
+                      "compilation). This list updates after every upload run and drops videos that are already public.", ""]
     if refused:
         lines += ["### YouTube refused these uploads", "",
                   "They stay queued and are retried automatically at the next upload run. "

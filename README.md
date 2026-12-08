@@ -46,7 +46,7 @@ They are created with the placeholder value `REPLACE_ME`. The setup check (`pipe
 
 **Posting to the other platforms** goes through one Make.com scenario, so no platform API keys are stored here. Each platform is connected once inside Make with the Curious Minds accounts.
 
-**Note on YouTube:** a new Google API project that hasn't passed YouTube's API audit can only upload Private videos. Uploads work; videos are made Public by hand until the audit is approved.
+**Note on YouTube:** this API project is not locked to Private (tested 8 Dec 2026), so no API audit is needed. Reels are uploaded Private with a scheduled publish time (`publishAt`) and YouTube makes them Public at their slot automatically. Uploads have their own quota of 100 a day (1 unit each).
 
 ## Layout
 
