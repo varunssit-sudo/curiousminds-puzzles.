@@ -1,21 +1,26 @@
 {
-  "name": "XLOOKUP-v3",
-  "voices": [
-    "en-IN-AashiNeural"
-  ],
-  "rate": "+10%",
-  "pause_ms": 250,
-  "lines": [
-    "Still using VLOOKUP? Here's why it's time to switch.",
-    "Supplier IDs in column A, names in column B. You need the name for one ID.",
-    "Type equals X LOOKUP.",
-    "First, the ID you're searching for.",
-    "Then the ID column.",
-    "Then the name column.",
-    "And finally, what to show if it's missing. Type Not found, in quotes. Press Enter.",
-    "There's your supplier name.",
-    "Why is it better? No counting columns. It can look left. Exact match by default. And inserting a column won't break it.",
-    "Works in Excel 365 and 2021 or later.",
-    "Save this for your next report, and follow Flow and Formula for a new Excel tip every day."
+  "name": "XLOOKUP-v4",
+  "voices": ["en-IN-AashiNeural"],
+  "pause_ms": 300,
+  "sections": [
+    {"tone": "Hook - curious and energetic", "rate": "+10%", "pitch": "+6%",
+     "lines": ["Still using VLOOKUP? Here's why it's time to switch!"]},
+    {"tone": "Setup - friendly explanatory", "rate": "+5%", "pitch": "+0%",
+     "lines": ["Imagine you have supplier IDs in column A, and supplier names in column B.",
+               "You need to find the name for a particular supplier ID."]},
+    {"tone": "Demonstration - clear and instructional", "rate": "+3%", "pitch": "+0%",
+     "lines": ["Here's how X LOOKUP makes it easy.", "Start by typing equals X LOOKUP.",
+               "First, enter the ID you're searching for.", "Next, select the column containing supplier IDs.",
+               "Then, select the column containing supplier names.",
+               "Finally, enter what you want Excel to display if there's no match.", "Type Not Found, in quotes.",
+               "Press Enter.", "And there you have it! Your supplier name appears instantly."]},
+    {"tone": "Benefits - confident and slightly faster", "rate": "+15%", "pitch": "+2%",
+     "lines": ["So, why is X LOOKUP better?", "No counting column numbers.", "It can look left or right.",
+               "It uses exact matching by default.", "And inserting columns won't break your lookup references."]},
+    {"tone": "Compatibility - informative", "rate": "+8%", "pitch": "+0%",
+     "lines": ["X LOOKUP works in Excel for Microsoft 365, and Excel 2021 or later."]},
+    {"tone": "Call to action - warm and enthusiastic", "rate": "+8%", "pitch": "+5%",
+     "lines": ["Save this tip for your next report, and follow Flow and Formula for a new Excel tip every day!",
+               "Small tips. Smarter work. Every day."]}
   ]
 }
