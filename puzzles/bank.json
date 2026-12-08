@@ -290,8 +290,8 @@
         "puzzle_voice": 3.605,
         "template": 2
       },
-      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-014/CM-L1-014.jpg",
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-2026-12/CM-L1-014.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-2026-12/CM-L1-014.jpg",
       "loop_polished": true,
       "youtube_id": "CI_Wm9G4te8",
       "publish_at": "2026-12-07T05:00:00Z",
@@ -300,7 +300,8 @@
       "yt_comment_tries": 3,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai",
       "social_posted": "2026-12-07 17:04",
-      "image_posted": "2026-12-07 17:04"
+      "image_posted": "2026-12-07 17:04",
+      "archived": "archive-2026-12 (2026-12-08)"
     },
     {
       "id": "CM-L2-014",
@@ -322,7 +323,7 @@
       "note": "",
       "old_render_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L2-014.mp4",
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L2-014.jpg",
-      "archived": "archive-tests (2026-12-05)",
+      "archived": "archive-2026-12 (2026-12-08)",
       "answer_check": "OK",
       "gemini_answer": "Turn on the first switch for a few minutes, turn it off, turn on the second, then enter. The warm bulb is the first, the lit bulb is the second, and the cold/off bulb is the third.",
       "answer_check_hash": "cbd8ad9b0d97",
@@ -364,8 +365,8 @@
         "template": 2
       },
       "loop_polished": true,
-      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-014/CM-L2-014.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-014/CM-L2-014.jpg",
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-2026-12/CM-L2-014.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-2026-12/CM-L2-014.jpg",
       "youtube_id": "BCpM29ao6FI",
       "publish_at": "2026-12-07T10:00:00Z",
       "youtube_uploaded": "2026-12-07 00:42",
