@@ -1,0 +1,10 @@
+{
+  "voice_id": "dloMvYEKtYloiwx06kR4",
+  "voice_name": "Bhavesh - Indian English & Hindi",
+  "models": ["eleven_v4", "eleven_v3", "eleven_multilingual_v2"],
+  "jobs": [
+    {"id": "xlookup-cta",
+     "previous_text": "XLOOKUP works in Excel for Microsoft 365 and Excel 2021 or later.",
+     "text": "[CALL TO ACTION – Warm and enthusiastic]\nSave this tip for your next report, and follow Flow and Formula for a new Excel tip every day!\nSmall Tips. Smarter Work. Every Day."}
+  ]
+}
