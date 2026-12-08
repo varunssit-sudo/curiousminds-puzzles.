@@ -1,0 +1,39 @@
+name: YouTube API audit test
+
+# One-off: upload a 5 s test clip as Private, switch it to Unlisted, report whether YouTube allowed it,
+# then delete the clip. Started by pushing samples/yt_audit_test.trigger or from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "samples/yt_audit_test.trigger"
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python pipeline/yt_audit_test.py
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name "curiousminds-bot"
+          git config user.email "curiousmindpuzzle@gmail.com"
+          git add samples/yt_audit_test.txt || true
+          git commit -m "YouTube API audit test result [skip ci]" || echo "No change"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done
