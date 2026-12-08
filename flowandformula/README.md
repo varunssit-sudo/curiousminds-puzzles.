@@ -4,12 +4,17 @@ A separate Instagram account from Curious Minds, built in this repo but kept apa
 own bank, own tracker, own releases (`ff-001`, `ff-002`, ...), own workflow. The Curious Minds jobs never touch it
 (`archive_releases.py` skips `ff-*` releases).
 
-**Handle:** @flowandformula (pending: Varun to claim). **Format:** 1080x1920 reels, 15-20 s, no voice; add a trending
-track in Instagram when posting.
+**Handle:** @flowandformula (claimed, professional, linked to the Facebook Page). **Format:** 1080x1920 reels, 25-45 s, large
+captions + voiceover (Varun, 8 Dec 2026); structure, pillars, series and the 6-a-week schedule are in `bank.json` → `account`
+and the tracker's Plan sheet.
+
+**Plan (8 Dec 2026):** five pillars (Excel, PowerPoint, Word, Outlook, Microsoft 365 apps), six series (Excel in 60 Seconds,
+Excel Pro Tricks, Microsoft 365 Hacks, Automate Your Work, AI at Work, Office Challenge), 6 reels a week Mon-Sat 08:30 Dubai.
+The approved 15-video launch list is days 1-15 (`launch: true`, each with a `hook`; 10 have a full `script`).
 
 | Path | What it holds |
 |---|---|
-| `bank.json` | The post plan (Excel, Word, PowerPoint, Outlook, Power Automate): day, series, status, caption, hashtags (max 5), links. Source of truth. |
+| `bank.json` | The post plan: day, series, pillar, hook, script, status, caption, hashtags (max 5), links. Source of truth. |
 | `tracker/Flow and Formula Tracker.xlsx` | Rebuilt from the bank after every run (Summary + Posts). |
 | `engine.py` | Shared look: Excel sheet, formula bar, step pill, keycaps, cursor, end card. |
 | `reels.py` | One scene function per post (FF-001 Flash Fill, FF-002 XLOOKUP, FF-003 Remove Duplicates). |
