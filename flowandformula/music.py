@@ -1,7 +1,7 @@
 """Flow & Formula: original background music, synthesised in code (no licensing), one cue per voiceover section with
 equal-power crossfades and a soft whoosh into the big changes, ducked under the voice and loudness-normalised.
 
-Usage: python music.py <voice.mp3> <sections.json> <out.mp3>
+Usage: python music.py <voice.mp3> <sections.json> <out.mp3> [tail_seconds=2.5]
 sections.json: [{"name": "hook", "start": 0.0, "cue": "hook"}, ...]  (start in seconds; cues below)"""
 import json, subprocess, sys, tempfile, os
 import numpy as np
@@ -135,11 +135,12 @@ def reverb(x, rng, secs=1.6, mix=0.22):
     return (1 - mix) * x + mix * wet * np.max(np.abs(x))
 
 
-def main(voice, sections_path, out):
+def main(voice, sections_path, out, tail="2.5"):
+    tail = float(tail)
     secs = json.load(open(sections_path))
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", voice],
                                capture_output=True, text=True, check=True).stdout)
-    total = dur + 2.5  # let the last chord ring out after the voice
+    total = dur + tail  # let the last chord ring out after the voice
     rng = np.random.default_rng(7)
     mix = np.zeros(int(total * SR))
     xf = 0.9  # crossfade seconds
@@ -157,7 +158,7 @@ def main(voice, sections_path, out):
             n = int(xf * SR)
             g[b2 - n:b2] = np.cos(np.linspace(0, np.pi / 2, n))
         else:
-            n = int(2.5 * SR)
+            n = int(max(0.3, tail) * SR)
             g[-n:] *= np.linspace(1, 0, n) ** 1.5
         mix += c * g
         if i > 0 and s.get("whoosh"):
@@ -183,4 +184,4 @@ def main(voice, sections_path, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])
