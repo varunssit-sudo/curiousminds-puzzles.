@@ -2,8 +2,9 @@ step: preview | puzzles: CM-L2-013
 CM-L2-013 (level 2)
   answer check: OK, checked 2026-12-05 11:48 (Gemini: The speaker's son)
   visuals: 🖼️ 👤 | answer 👦 | title WHO IS HE?
-  picture review (silent draft, before voicing): 9.0/10 ['The puzzle text is slightly small and may be difficult to read on smaller mobile screens.', 'The timer element is a bit cluttered with the portrait and text.']
-  voice: hook 1.9s, puzzle 7.4s, prompt 3.0s, reveal_intro 1.1s, reveal 8.5s, outro 1.5s
-  render: 38.6s -> CM-L2-013.mp4
+  picture review (silent draft, before voicing): 8.0/10 ["The answer provided in the video is logically incorrect; the classic riddle 'that man's father is my father's son' refers to the speaker's son, but the phrasing 'that man's father' makes the answer 'the speaker's son' correct, yet the explanation is slightly confusing for a general audience.", 'The visual representation of the riddle could be clearer to help viewers visualize the family tree.']
+  voice: hook 1.9s, puzzle 7.3s, prompt 3.0s, reveal_intro 1.1s, reveal 8.4s, outro 1.5s
+  render: 38.5s -> CM-L2-013.mp4
   image post: CM-L2-013.jpg
-  audio review: 6.0/10 ["'Brothers and sisters I have none, but that man's father is my father's son.'", "'The speaker's son. My father's son is the speaker himself, so the man in the portrait is the speaker's son.'"]
+  audio review: 10.0/10 []
+  preview: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-013-preview/CM-L2-013.mp4

@@ -214,6 +214,13 @@
           },
           "fix_attempts": 3,
           "note": "Audio review 6.0: 'Brothers and sisters I have none, but that man's father is my father's son.'; 'The speaker's son. My father's son is the speaker himself, so the man in the portrait is the speaker -> auto-fix #3 queued"
+        },
+        {
+          "preview_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-013-preview/CM-L2-013.mp4",
+          "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-013-preview/CM-L2-013.jpg",
+          "review_score": 8.0,
+          "audio_review": 10.0,
+          "duration_s": 38.5
         }
       ]
     },
