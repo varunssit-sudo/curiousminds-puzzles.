@@ -410,7 +410,40 @@ def write_wav(path, x):
 
 
 # ---------- render ----------
-def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None, timeline=None):
+def host_frames(host, clip_name, accent):
+    """Extracts a host clip into round, ringed frames (24 fps source). Returns (list of paths, fps)."""
+    import tempfile
+    from pathlib import Path
+    c = host["clips"][clip_name]
+    ROOT = Path(__file__).resolve().parent.parent
+    d_ = host["diameter"]
+    tmp = Path(tempfile.mkdtemp(prefix=f"host_{clip_name}_"))
+    x, y, w, h = c["crop"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(ROOT / c["file"]), "-vf",
+                    f"crop={w}:{h}:{x}:{y},scale={d_}:{d_}:flags=lanczos", str(tmp / "f%04d.png")], check=True)
+    files = sorted(tmp.glob("f*.png"))
+    r = host.get("ring", 12)
+    size = d_ + 2 * r
+    mask = Image.new("L", (d_ * 4, d_ * 4), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, d_ * 4 - 1, d_ * 4 - 1), fill=255)
+    mask = mask.resize((d_, d_), Image.LANCZOS)
+    ring = Image.new("L", (size * 4, size * 4), 0)
+    ImageDraw.Draw(ring).ellipse((0, 0, size * 4 - 1, size * 4 - 1), fill=255)
+    ring = ring.resize((size, size), Image.LANCZOS)
+    shadow = Image.new("RGBA", (size + 80, size + 80), (0, 0, 0, 0))
+    shadow.paste(Image.new("RGBA", (size, size), (0, 0, 0, 150)), (40, 46), ring)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(16))
+    out = []
+    for f in files:
+        im = shadow.copy()
+        im.paste(Image.new("RGBA", (size, size), (*accent, 255)), (40, 40), ring)
+        im.paste(Image.open(f).convert("RGBA"), (40 + r, 40 + r), mask)
+        im.save(f)
+        out.append(f)
+    return out, 24.0
+
+
+def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None, timeline=None, host=None):
     from common import screen_puzzle
     puzzle = screen_puzzle(puzzle)
     """voices: dict hook/puzzle/prompt/reveal/outro -> (mp3 path, duration)."""
@@ -548,6 +581,8 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
     reason_layer = text_layer(rlines, rf, rsize, SOFT, 900, 1.35)
     handle = text_layer(["@CuriousMindsPuzzle"], font("Medium", 34), 34, (170, 180, 220), 700)
     small_logo = logo.resize((92, 92), Image.LANCZOS)
+    hostf = host_frames(host, host["timer_clip"], accent) if host else None
+    top_logo = logo.resize((host["top_logo"]["size"],) * 2, Image.LANCZOS) if host else None
     brand_logo = logo.resize((190, 190), Image.LANCZOS)            # outro brand lockup: logo + name + handle
     brand_name = text_layer(["CURIOUS MINDS"], font("Display", 66), 66, WHITE, 640)
     brand_sub = text_layer(["P U Z Z L E S"], font("Medium", 34), 34, accent, 640)
@@ -591,7 +626,10 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
 
         if tt >= span["hook"][0] and tt < span["outro"][0]:
             bp = ease_out((tt - span["hook"][0] + H0) / 0.45)
-            paste(frame, badge, W / 2, 150 + (1 - bp) * -120, bp)
+            paste(frame, badge, W / 2 + (60 if host else 0), 150 + (1 - bp) * -120, bp)
+            if host:                                       # brand logo at the top, beside the level badge
+                lx, ly = host["top_logo"]["xy"]
+                paste(frame, top_logo, lx, ly + (1 - bp) * -120, bp)
 
         a, b = span["hook"]
         if a <= tt < b + 0.3:
@@ -676,9 +714,20 @@ def render(puzzle, level_cfg, level_no, voices, out_path, emojis=None, plan=None
             p = ease_out((tt - a) / 0.4)
             fade = 1 - ease_out((tt - b) / 0.2)
             pp = back_out((tt - a) / 0.4)
-            paste(frame, prompt_layer, W / 2, 1230, min(1, max(0, pp)) * fade, max(0.01, pp))
             ring, shake = countdown(max(tt, a + cd_delay), a + cd_delay, timer_s, accent)
-            paste(frame, ring, W / 2 + shake, 1610, p * fade, 1.0 * (0.6 + 0.4 * back_out((tt - a) / 0.5)))
+            if host:                                       # host thinks (left) while the brain timer runs (right)
+                paste(frame, prompt_layer, W / 2, host["prompt_y"], min(1, max(0, pp)) * fade, max(0.01, pp))
+                tx, ty = host["timer_xy"]
+                paste(frame, ring, tx + shake, ty, p * fade, host["timer_scale"] * (0.6 + 0.4 * back_out((tt - a) / 0.5)))
+                files, hfps = hostf
+                hp = back_out((tt - a - 0.15) / 0.45)
+                if hp > 0:
+                    him = Image.open(files[int((tt - a) * hfps) % len(files)]).convert("RGBA")
+                    hx, hy = host["host_xy"]
+                    paste(frame, him, hx, hy, min(1, hp) * fade, max(0.01, min(1.08, hp)))
+            else:
+                paste(frame, prompt_layer, W / 2, 1230, min(1, max(0, pp)) * fade, max(0.01, pp))
+                paste(frame, ring, W / 2 + shake, 1610, p * fade, 1.0 * (0.6 + 0.4 * back_out((tt - a) / 0.5)))
 
         a, b = span["reveal"]
         if a <= tt < b + 0.3:

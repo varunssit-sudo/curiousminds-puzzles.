@@ -216,6 +216,9 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
     from visuals import visual_plan
     plan = visual_plan(p)
     plan["hook_text"] = hook_for(p)[1]
+    from render import tpl as _tpl
+    host = _tpl().get("host") if preview else None    # on-screen host: preview builds only, while it is a test
+    host = host if host and host.get("preview") else None
     emojis = plan["emojis"]
     log(f"  visuals: {' '.join(emojis)} | answer {plan['answer_emoji']} | title {plan['title']}")
 
@@ -224,7 +227,7 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
     draft_voices = {}
     for k, (text, shared) in lines.items():
         draft_voices[k] = draft_line(k, text, shared)
-    _, frames = render(p, level_cfg, p["level"], draft_voices, OUT / f"{p['id']}_draft.mp4", plan=plan)
+    _, frames = render(p, level_cfg, p["level"], draft_voices, OUT / f"{p['id']}_draft.mp4", plan=plan, host=host)
     score, issues = gemini.review(frames, script, level_cfg["name"])
     log(f"  picture review (silent draft, before voicing): {score}/10 {issues}")
     if score < cfg["review"]["min_score"] and p.get("review_override"):
@@ -241,7 +244,7 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
 
     # 3. FINAL render timed to the real voice, then the audio review
     timeline = {}
-    total, frames = render(p, level_cfg, p["level"], voices, mp4, plan=plan, timeline=timeline)
+    total, frames = render(p, level_cfg, p["level"], voices, mp4, plan=plan, timeline=timeline, host=host)
     log(f"  render: {total:.1f}s -> {mp4.name}")
     jpg = render_post(p, level_cfg, p["level"], OUT / f"{p['id']}.jpg", emojis=emojis)
     log(f"  image post: {jpg.name}")

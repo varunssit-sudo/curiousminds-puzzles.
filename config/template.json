@@ -1,16 +1,79 @@
 {
  "_about": "The reusable video + audio template. Every Short uses these values; change them here, not in code. Sound files live in assets/sfx (made by pipeline/make_assets.py), pictures in assets/templates, fonts in assets/fonts (Lilita One headlines, Fredoka body, Poppins small text). Reels open straight on the hook (no logo intro; the sparkle sting marks frame one), the brand lockup sits in the outro, and the last loop_crossfade seconds blend back into the first frame so replays loop seamlessly.",
- "timings_s": {"outro_min": 3.6, "loop_crossfade": 0.6, "countdown_after_prompt": 0.5},
- "music_bed_gain": 0.10,
- "sounds": {
-  "intro_sting":   {"file": "sparkle.wav", "gain": 0.55},
-  "puzzle_in":     {"file": "blip.wav",    "gain": 0.35},
-  "reveal_chime":  {"file": "chime.wav",   "gain": 0.6},
-  "celebration":   {"file": "tada.wav",    "gain": 0.6},
-  "tick":          {"file": "tick.wav",    "gain": 0.9},
-  "tock":          {"file": "tock.wav",    "gain": 0.9},
-  "outro_chime":   {"file": "chime.wav",   "gain": 0.45},
-  "outro_pop":     {"file": "pop.wav",     "gain": 0.6}
+ "timings_s": {
+  "outro_min": 3.6,
+  "loop_crossfade": 0.6,
+  "countdown_after_prompt": 0.5
  },
- "voice_gain": 1.0
+ "music_bed_gain": 0.1,
+ "sounds": {
+  "intro_sting": {
+   "file": "sparkle.wav",
+   "gain": 0.55
+  },
+  "puzzle_in": {
+   "file": "blip.wav",
+   "gain": 0.35
+  },
+  "reveal_chime": {
+   "file": "chime.wav",
+   "gain": 0.6
+  },
+  "celebration": {
+   "file": "tada.wav",
+   "gain": 0.6
+  },
+  "tick": {
+   "file": "tick.wav",
+   "gain": 0.9
+  },
+  "tock": {
+   "file": "tock.wav",
+   "gain": 0.9
+  },
+  "outro_chime": {
+   "file": "chime.wav",
+   "gain": 0.45
+  },
+  "outro_pop": {
+   "file": "pop.wav",
+   "gain": 0.6
+  }
+ },
+ "voice_gain": 1.0,
+ "host": {
+  "_about": "On-screen host (Varun, 10 Dec 2026, TEST): used ONLY by preview builds while 'preview' is true; scheduled builds ignore it. Clips are reusable; crop = x,y,w,h of the face square in the 1280x720 clip.",
+  "preview": true,
+  "clips": {
+   "thinking": {
+    "file": "assets/host/thinking.mp4",
+    "crop": [
+     410,
+     30,
+     440,
+     440
+    ]
+   }
+  },
+  "timer_clip": "thinking",
+  "diameter": 410,
+  "ring": 12,
+  "host_xy": [
+   252,
+   1555
+  ],
+  "timer_xy": [
+   768,
+   1555
+  ],
+  "timer_scale": 1.06,
+  "prompt_y": 1160,
+  "top_logo": {
+   "size": 130,
+   "xy": [
+    108,
+    150
+   ]
+  }
+ }
 }
