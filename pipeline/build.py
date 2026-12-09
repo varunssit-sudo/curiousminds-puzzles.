@@ -250,13 +250,15 @@ def build_one(p, n, cfg, test=False, log=print, preview=False):
     log(f"  image post: {jpg.name}")
     a_score, a_issues = gemini.review_audio(mp4, script)
     log(f"  audio review: {a_score}/10 {a_issues}")
-    if a_score < cfg["review"]["min_score"]:
+    if a_score < cfg["review"]["min_score"] and not preview:
         return review_failed(p, "audio", a_score, a_issues, cfg, {"audio_review": a_score, "review_score": score})
+    if a_score < cfg["review"]["min_score"]:      # preview is a design check: keep the video so it can be seen
+        log(f"  audio review under {cfg['review']['min_score']}: preview kept anyway")
 
     if preview:                                   # design check: no YouTube upload, video goes to a preview release
         url, img = release(p, mp4, jpg, tag=f"{p['id']}-preview") if os.environ.get("GITHUB_ACTIONS") else ("", "")
         log(f"  preview: {url}")
-        return {"status": p["status"], "preview_url": url, "image_url": img, "review_score": score,
+        return {"status": p["status"], "preview_url": url, "image_url": img, "review_score": score, "audio_review": a_score,
                 "duration_s": round(total, 1)}
     if test:                                      # test: upload now as private
         vid = upload(str(mp4), title_for(p, cfg), description_for(p, cfg), "private", None, tags_for(p))
