@@ -6012,19 +6012,19 @@
       ],
       "trap": "1111221",
       "answer_emoji": "🔢",
-      "audio_review": 6.0,
+      "audio_review": 3.0,
       "review_score": 8.0,
       "fix": {
         "kind": "audio",
-        "score": 6.0,
+        "score": 3.0,
         "issues": [
           "1211, 111221",
           "312211"
         ]
       },
-      "fix_attempts": 2,
-      "note": "Audio review 6.0: 1211, 111221; 312211 -> auto-fix #2 queued",
-      "last_built": "2026-12-09 03:54",
+      "fix_attempts": 3,
+      "note": "Audio review 3.0: 1211, 111221; 312211 -> auto-fix #3 queued",
+      "last_built": "2026-12-09 16:08",
       "plain_reveal": true
     },
     {

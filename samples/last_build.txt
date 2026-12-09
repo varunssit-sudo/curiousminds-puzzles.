@@ -1,46 +1,9 @@
 CM-L2-057 (level 2)
-  fix #1: audio, re-voicing with a plain reveal
+  fix #2: audio, re-voicing with a plain reveal
   answer check: OK, checked 2026-12-08 15:25 (Gemini: 312211)
   visuals: 🧩 | answer 🔢 | title Number Pattern Puzzle
-  picture review (silent draft, before voicing): 8.0/10 ["The reveal frame includes an irrelevant '1 2 3 4' icon that adds no value and may confuse viewers.", 'The sequence logic is complex for a general audience without a brief example of how the pattern works.']
-  voice: hook 1.8s, puzzle 6.5s, prompt 3.0s, reveal_intro 1.2s, reveal 6.3s, outro 1.6s
-  render: 35.5s -> CM-L2-057.mp4
+  picture review (silent draft, before voicing): 8.0/10 ["The reveal frame includes an irrelevant '1 2 3 4' icon that is confusing and adds no value to the explanation.", 'The explanation text is slightly too small and could be more prominent for mobile viewers.', "The sequence logic is a classic 'Look-and-Say' sequence, but the explanation text is a bit brief for those unfamiliar with the pattern."]
+  voice: hook 1.8s, puzzle 6.5s, prompt 3.0s, reveal_intro 1.2s, reveal 6.0s, outro 1.6s
+  render: 35.2s -> CM-L2-057.mp4
   image post: CM-L2-057.jpg
-  audio review: 6.0/10 ['1211, 111221', '312211']
-CM-L2-058 (level 2)
-  fix #1: audio, re-voicing with a plain reveal
-  answer check: OK, checked 2026-12-08 15:25 (Gemini: Meat)
-  visuals: 🔪 ⚖️ | answer 🥩 | title The Butcher's Scale
-  picture review (silent draft, before voicing): 9.0/10 ["The riddle is a classic, but the phrasing 'What does he weigh?' is slightly ambiguous as it could be interpreted as a physical measurement rather than a wordplay riddle, though it is widely accepted."]
-  voice: hook 1.8s, puzzle 4.0s, prompt 3.0s, reveal_intro 1.3s, reveal 3.8s, outro 1.6s
-  render: 30.6s -> CM-L2-058.mp4
-  image post: CM-L2-058.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-058/CM-L2-058.mp4
-CM-L2-061 (level 2)
-  answer check: OK, checked 2026-12-08 15:25 (Gemini: White)
-  visuals: 🏠 🧭 | answer ❄️ | title The Southern House
-  picture review (silent draft, before voicing): 10.0/10 []
-  voice: hook 1.8s, puzzle 6.2s, prompt 3.0s, reveal_intro 1.2s, reveal 3.0s, outro 2.7s
-  render: 32.0s -> CM-L2-061.mp4
-  image post: CM-L2-061.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-061/CM-L2-061.mp4
-CM-L1-056 (level 1)
-  answer check: OK, checked 2026-12-08 15:25 (Gemini: A shoe)
-  visuals: 👅 🤐 | answer 👞 | title Tongue Tied Tight
-  picture review (silent draft, before voicing): 9.0/10 ['A shoe is technically footwear, not clothing, which makes the explanatory text slightly inaccurate.']
-  voice: hook 2.1s, puzzle 2.0s, prompt 3.0s, reveal_intro 1.1s, reveal 3.3s, outro 1.6s
-  render: 23.2s -> CM-L1-056.mp4
-  image post: CM-L1-056.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-056/CM-L1-056.mp4
-CM-L2-065 (level 2)
-  answer check: OK, checked 2026-12-08 15:25 (Gemini: 3 minutes)
-  visuals: 🐱 🐭 | answer ⏱️ | title Feline Speed Math
-  picture review (silent draft, before voicing): 10.0/10 []
-  voice: hook 1.9s, puzzle 5.1s, prompt 3.0s, reveal_intro 1.3s, reveal 3.6s, outro 2.7s
-  render: 31.7s -> CM-L2-065.mp4
-  image post: CM-L2-065.jpg
-  audio review: 10.0/10 []
-  rendered and stored: https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-065/CM-L2-065.mp4
+  audio review: 3.0/10 ['1211, 111221', '312211']
