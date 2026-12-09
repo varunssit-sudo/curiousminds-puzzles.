@@ -583,7 +583,7 @@
       "publish_at": "2026-12-09T05:00:00Z",
       "youtube_uploaded": "2026-12-09 03:38",
       "made_public": "2026-12-09 16:08",
-      "yt_comment_tries": 2,
+      "yt_comment_tries": 3,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -611,7 +611,7 @@
       "publish_at": "2026-12-09T10:00:00Z",
       "youtube_uploaded": "2026-12-09 03:38",
       "made_public": "2026-12-09 16:08",
-      "yt_comment_tries": 2,
+      "yt_comment_tries": 3,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -639,13 +639,13 @@
       "publish_at": "2026-12-09T15:00:00Z",
       "youtube_uploaded": "2026-12-09 03:38",
       "made_public": "2026-12-09 22:08",
-      "yt_comment_tries": 1,
+      "yt_comment_tries": 2,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L1-017",
       "level": 1,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "What has hands but can't clap?",
       "answer": "A clock",
       "reason": "Hour and minute hands.",
@@ -701,12 +701,15 @@
       },
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.mp4",
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-017/CM-L1-017.jpg",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "kuuaLYLOCrw",
+      "publish_at": "2026-12-10T05:00:00Z",
+      "youtube_uploaded": "2026-12-10 02:35"
     },
     {
       "id": "CM-L2-017",
       "level": 2,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "A farmer has 17 sheep. All but 9 run away. How many are left?",
       "answer": "9",
       "reason": "'All but 9' means 9 stay.",
@@ -759,12 +762,15 @@
       "review_score": 10.0,
       "duration_s": 34.6,
       "audio_script": "Only 31 percent solve this.\nA farmer has 17 sheep. All but 9 run away. How many are left?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: 9. <break time='800ms'/> All but 9 means 9 stay.\nFollow for tomorrow's puzzle.",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "HX_DZTEOlCE",
+      "publish_at": "2026-12-10T10:00:00Z",
+      "youtube_uploaded": "2026-12-10 02:35"
     },
     {
       "id": "CM-L3-015",
       "level": 3,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "Is 10% off then another 10% off the same as 20% off?",
       "answer": "No, it's 19%",
       "reason": "$100 → $90 → $81.",
@@ -781,7 +787,10 @@
       "audio_script": "Only 2 percent can crack this.\nIs 10 percent off then another 10 percent off the same as 20 percent off?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nNo, it's 19 percent! <break time='400ms'/> one hundred dollars to ninety dollars to eighty-one dollars.\nGot it right? Follow for tomorrow's puzzle.",
       "last_built": "2026-12-05 00:52",
       "trap": "Yes, 20%",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "kkeceMl5spE",
+      "publish_at": "2026-12-10T15:00:00Z",
+      "youtube_uploaded": "2026-12-10 02:35"
     },
     {
       "id": "CM-L1-018",
