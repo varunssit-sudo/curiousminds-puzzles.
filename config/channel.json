@@ -37,7 +37,7 @@
  },
  "voice": {
   "provider": "elevenlabs",
-  "elevenlabs_voice_id": "dloMvYEKtYloiwx06kR4",
+  "elevenlabs_voice_id": "gG1NcqH2SGgJqd3cMAHV",
   "elevenlabs_model": "eleven_multilingual_v2",
   "elevenlabs_settings": {
    "stability": 0.5,
@@ -45,8 +45,8 @@
    "style": 0.15,
    "use_speaker_boost": true
   },
-  "azure_voice": "en-US-AndrewMultilingualNeural",
-  "note": "ElevenLabs 'Bhavesh - Indian English & Hindi' (Varun, 8 Dec 2026; previously custom 'Puzzle voice' tVrM8QsFiHlHZf0ly1sA). Falls back to Azure Andrew if the ElevenLabs key is missing."
+  "azure_voice": "en-IN-AartiNeural",
+  "note": "ElevenLabs 'Roopa - Bright, Friendly & Engaging' (Varun, 10 Dec 2026; same as Life of P; Bhavesh is Flow & Formula only). Was Bhavesh from 8 Dec, custom 'Puzzle voice' before. Falls back to Azure Aarti (female) if the ElevenLabs key is missing."
  },
  "review": {
   "model": "gemini-3.1-flash-lite",
