@@ -1,4 +1,4 @@
-name: Post to Instagram and Facebook
+name: Watchdog (Instagram and Facebook moved to faceless-studio)
 
 on:
   schedule:
@@ -39,19 +39,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python pipeline/watchdog.py || echo "watchdog skipped"
-      - name: Send today's videos to Make
-        env:
-          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          GH_TOKEN: ${{ github.token }}
-          ONLY: ${{ github.event.inputs.only }}
-        run: |
-          ARGS=""
-          if [ -n "$ONLY" ]; then ARGS="--only $ONLY"; fi
-          if [ "${{ github.event_name }}" = "push" ]; then ARGS="$(head -n1 samples/social.trigger)"; fi
-          python pipeline/post_social.py $ARGS
+      - name: Instagram and Facebook moved to the faceless-studio scheduler
+        # 9 Dec 2026 (Varun): Curious Minds Instagram + Facebook posts are published by the scheduler in
+        # varunssit-sudo/faceless-studio from schedule/schedule.csv (direct Meta, no Make.com). This repo no longer
+        # posts them, so nothing is posted twice. YouTube uploads and the watchdog stay here.
+        run: echo "Instagram/Facebook posting is done by the faceless-studio scheduler (schedule/schedule.csv)."
       - name: Save tracker
         run: |
           git config user.name "curiousminds-bot"
