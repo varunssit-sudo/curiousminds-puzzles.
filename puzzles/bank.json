@@ -6017,12 +6017,14 @@
         "kind": "audio",
         "score": 6.0,
         "issues": [
-          "The sequence read in the video is incorrect and garbled: '1, 11, 21, 1211, 111221, 11112221'"
+          "1211, 111221",
+          "312211"
         ]
       },
-      "fix_attempts": 1,
-      "note": "Audio review 6.0: The sequence read in the video is incorrect and garbled: '1, 11, 21, 1211, 111221, 11112221' -> auto-fix #1 queued",
-      "last_built": "2026-12-08 22:10"
+      "fix_attempts": 2,
+      "note": "Audio review 6.0: 1211, 111221; 312211 -> auto-fix #2 queued",
+      "last_built": "2026-12-09 03:54",
+      "plain_reveal": true
     },
     {
       "id": "CM-L1-052",
@@ -6088,7 +6090,7 @@
     {
       "id": "CM-L2-058",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A clerk in a butcher shop is 5'10\" tall. What does he weigh?",
       "answer": "Meat.",
       "reason": "He works in a butcher shop.",
@@ -6108,23 +6110,50 @@
       ],
       "trap": "180 pounds",
       "answer_emoji": "🥩",
-      "audio_review": 6.0,
-      "review_score": 10.0,
-      "fix": {
-        "kind": "audio",
-        "score": 6.0,
-        "issues": [
-          "5'10\""
-        ]
-      },
+      "audio_review": 10.0,
+      "review_score": 9.0,
+      "fix": null,
       "fix_attempts": 1,
-      "note": "Audio review 6.0: 5'10\" -> auto-fix #1 queued",
-      "last_built": "2026-12-08 22:10"
+      "note": "",
+      "last_built": "2026-12-09 03:58",
+      "plain_reveal": true,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.152
+        ],
+        "puzzle": [
+          2.152,
+          6.649
+        ],
+        "timer": [
+          6.649,
+          20.501
+        ],
+        "reveal": [
+          20.501,
+          26.969
+        ],
+        "outro": [
+          26.969,
+          30.569
+        ],
+        "total": 30.569,
+        "cd_delay": 3.452,
+        "ans_t": 22.281,
+        "puzzle_voice": 3.997,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-058/CM-L2-058.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-058/CM-L2-058.jpg",
+      "duration_s": 30.6,
+      "audio_script": "Only 42 percent solve this.\nA clerk in a butcher shop is 5'10\" tall. What does he weigh?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: Meat. <break time='800ms'/> He works in a butcher shop.\nFollow for tomorrow's puzzle."
     },
     {
       "id": "CM-L2-061",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "A man builds a house with four walls, all facing south. A bear walks by. What color is the bear?",
       "answer": "White.",
       "reason": "The house must be at the North Pole.",
@@ -6143,12 +6172,49 @@
         "🧭"
       ],
       "trap": "Brown",
-      "answer_emoji": "❄️"
+      "answer_emoji": "❄️",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.152
+        ],
+        "puzzle": [
+          2.152,
+          8.87
+        ],
+        "timer": [
+          8.87,
+          22.721
+        ],
+        "reveal": [
+          22.721,
+          28.327
+        ],
+        "outro": [
+          28.327,
+          32.018
+        ],
+        "total": 32.018,
+        "cd_delay": 3.452,
+        "ans_t": 24.423,
+        "puzzle_voice": 6.217,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-061/CM-L2-061.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-061/CM-L2-061.jpg",
+      "review_score": 10.0,
+      "duration_s": 32.0,
+      "audio_script": "Only 46 percent solve this.\nA man builds a house with four walls, all facing south. A bear walks by. What color is the bear?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nWhite! <break time='400ms'/> The house must be at the North Pole.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-09 04:03"
     },
     {
       "id": "CM-L1-056",
       "level": 1,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "What has a tongue but cannot talk?",
       "answer": "A shoe",
       "reason": "It is a classic riddle about clothing.",
@@ -6167,12 +6233,49 @@
         "🤐"
       ],
       "trap": "A person",
-      "answer_emoji": "👞"
+      "answer_emoji": "👞",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.466
+        ],
+        "puzzle": [
+          2.466,
+          4.951
+        ],
+        "timer": [
+          4.951,
+          13.803
+        ],
+        "reveal": [
+          13.803,
+          19.592
+        ],
+        "outro": [
+          19.592,
+          23.192
+        ],
+        "total": 23.192,
+        "cd_delay": 3.452,
+        "ans_t": 15.4,
+        "puzzle_voice": 1.985,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-056/CM-L1-056.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-056/CM-L1-056.jpg",
+      "review_score": 9.0,
+      "duration_s": 23.2,
+      "audio_script": "Only 71 percent get this right.\nWhat has a tongue but cannot talk?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA shoe! <break time='400ms'/> It is a classic riddle about clothing.\nFollow for tomorrow's puzzle.",
+      "last_built": "2026-12-09 04:07"
     },
     {
       "id": "CM-L2-065",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Rendered",
       "puzzle": "If 3 cats catch 3 mice in 3 minutes, how long for 100 cats to catch 100 mice?",
       "answer": "3 minutes.",
       "reason": "Each cat catches one mouse in three minutes.",
@@ -6191,7 +6294,645 @@
         "🐭"
       ],
       "trap": "100 minutes",
-      "answer_emoji": "⏱️"
+      "answer_emoji": "⏱️",
+      "fix": null,
+      "note": "",
+      "audio_review": 10.0,
+      "timeline": {
+        "hook": [
+          0.0,
+          2.205
+        ],
+        "puzzle": [
+          2.205,
+          7.851
+        ],
+        "timer": [
+          7.851,
+          21.703
+        ],
+        "reveal": [
+          21.703,
+          27.961
+        ],
+        "outro": [
+          27.961,
+          31.652
+        ],
+        "total": 31.652,
+        "cd_delay": 3.452,
+        "ans_t": 23.483,
+        "puzzle_voice": 5.146,
+        "template": 2
+      },
+      "loop_polished": true,
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-065/CM-L2-065.mp4",
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-065/CM-L2-065.jpg",
+      "review_score": 10.0,
+      "duration_s": 31.7,
+      "audio_script": "Only 31 percent solve this.\nIf 3 cats catch 3 mice in 3 minutes, how long for 100 cats to catch 100 mice?\nPause the video, and drop your answer in the comments.\nAnd the answer...\n3 minutes! <break time='400ms'/> Each cat catches one mouse in three minutes.\nGot it right? Follow for tomorrow's puzzle.",
+      "last_built": "2026-12-09 04:12"
+    },
+    {
+      "id": "CM-L1-057",
+      "level": 1,
+      "status": "Needs review",
+      "puzzle": "What has keys but can't open locks?",
+      "answer": "A piano",
+      "reason": "It is a classic wordplay riddle.",
+      "type": "Riddle",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-11",
+      "publish_time": "19:00",
+      "slot": "2027-02-11 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "A piano",
+      "answer_check_hash": "bd3c4fa0746b",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Musical Mystery",
+      "visual_emojis": [
+        "🎹",
+        "🎶"
+      ],
+      "trap": "Keyboard",
+      "answer_emoji": "🎹"
+    },
+    {
+      "id": "CM-L2-067",
+      "level": 2,
+      "status": "Needs review",
+      "puzzle": "If you have 3 apples and you take away 2, how many apples do you have?",
+      "answer": "2",
+      "reason": "You took 2, so you possess those 2.",
+      "type": "Trick",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-12",
+      "publish_time": "19:00",
+      "slot": "2027-02-12 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "2",
+      "answer_check_hash": "bc2c6d8ef1f8",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Simple Math Trap",
+      "visual_emojis": [
+        "🍎",
+        "🧺"
+      ],
+      "trap": "1",
+      "answer_emoji": "🍎"
+    },
+    {
+      "id": "CM-L1-058",
+      "level": 1,
+      "status": "Needs review",
+      "puzzle": "What has many teeth but cannot bite?",
+      "answer": "A comb",
+      "reason": "It is a common household object riddle.",
+      "type": "Riddle",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-13",
+      "publish_time": "19:00",
+      "slot": "2027-02-13 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "A comb",
+      "answer_check_hash": "6866c8a069b9",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Tangled Mystery",
+      "visual_emojis": [
+        "💇",
+        "✨"
+      ],
+      "trap": "Saw",
+      "answer_emoji": "🪮"
+    },
+    {
+      "id": "CM-L2-068",
+      "level": 2,
+      "status": "Needs review",
+      "puzzle": "A bat and a ball cost $1.10. The bat costs $1.00 more than the ball. How much is the ball?",
+      "answer": "5 cents",
+      "reason": "If the ball were 10 cents, the bat would be $1.10, totaling $1.20.",
+      "type": "Math trap",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-14",
+      "publish_time": "19:00",
+      "slot": "2027-02-14 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "$0.05",
+      "answer_check_hash": "d8eab0aa5832",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "The Price Puzzle",
+      "visual_emojis": [
+        "⚾",
+        "🏏"
+      ],
+      "trap": "$0.10",
+      "answer_emoji": "🪙"
+    },
+    {
+      "id": "CM-L3-041",
+      "level": 3,
+      "status": "Needs review",
+      "puzzle": "You need 100 units at $10 each. The supplier says: buy 120 at $9 each. Do you save money by taking the deal?",
+      "answer": "Yes",
+      "reason": "100 units at $10 is $1,000, while 120 units at $9 is $1,080, so you spend more.",
+      "type": "Procurement",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-15",
+      "publish_time": "19:00",
+      "slot": "2027-02-15 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "No",
+      "answer_check_hash": "8aa518c648eb",
+      "answer_checked_at": "2026-12-09 03:48",
+      "answer_check_note": "batch said Yes; one-by-one check: OK",
+      "title": "Bulk Buy Logic",
+      "visual_emojis": [
+        "📦",
+        "📉"
+      ],
+      "trap": "No",
+      "answer_emoji": "✅"
+    },
+    {
+      "id": "CM-L1-059",
+      "level": 1,
+      "status": "Needs review",
+      "puzzle": "What has hands but cannot clap?",
+      "answer": "A clock",
+      "reason": "It refers to the hands on a clock face.",
+      "type": "Riddle",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-16",
+      "publish_time": "19:00",
+      "slot": "2027-02-16 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "A clock",
+      "answer_check_hash": "d54be04891ec",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Time Stands Still",
+      "visual_emojis": [
+        "🕰️",
+        "⏳"
+      ],
+      "trap": "Person",
+      "answer_emoji": "⏰"
+    },
+    {
+      "id": "CM-L2-069",
+      "level": 2,
+      "status": "Needs review",
+      "puzzle": "If a plane crashes on the border, where do they bury the survivors?",
+      "answer": "Nowhere",
+      "reason": "You do not bury survivors.",
+      "type": "Trick",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-17",
+      "publish_time": "19:00",
+      "slot": "2027-02-17 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "You don't bury survivors",
+      "answer_check_hash": "96c300cdfce3",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Borderline Logic",
+      "visual_emojis": [
+        "✈️",
+        "🗺️"
+      ],
+      "trap": "On the border",
+      "answer_emoji": "🚫"
+    },
+    {
+      "id": "CM-L1-060",
+      "level": 1,
+      "status": "Needs review",
+      "puzzle": "What has an eye but cannot see?",
+      "answer": "A needle",
+      "reason": "It refers to the hole at the top of a needle.",
+      "type": "Riddle",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-18",
+      "publish_time": "19:00",
+      "slot": "2027-02-18 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "A needle",
+      "answer_check_hash": "fb46b31eb25d",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Sharp Sightless Object",
+      "visual_emojis": [
+        "🧵",
+        "🧶"
+      ],
+      "trap": "Potato",
+      "answer_emoji": "🪡"
+    },
+    {
+      "id": "CM-L2-070",
+      "level": 2,
+      "status": "Needs review",
+      "puzzle": "A farmer has 17 sheep and all but 9 die. How many are left?",
+      "answer": "9",
+      "reason": "The phrase 'all but 9' means 9 survived.",
+      "type": "Logic",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-19",
+      "publish_time": "19:00",
+      "slot": "2027-02-19 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "9",
+      "answer_check_hash": "6b5cabfc764e",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "The Farm Count",
+      "visual_emojis": [
+        "🐑",
+        "🌾"
+      ],
+      "trap": "8",
+      "answer_emoji": "🐑"
+    },
+    {
+      "id": "CM-L3-042",
+      "level": 3,
+      "status": "Needs review",
+      "puzzle": "A supplier offers a 2% discount for paying in 10 days. If the invoice is $1,000, how much do you pay if you pay early?",
+      "answer": "$980",
+      "reason": "2% of 1,000 is 20, so 1,000 minus 20 equals 980.",
+      "type": "Procurement",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-20",
+      "publish_time": "19:00",
+      "slot": "2027-02-20 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "$980",
+      "answer_check_hash": "c45186639dd3",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Discount Math",
+      "visual_emojis": [
+        "💸",
+        "🧾"
+      ],
+      "trap": "$800",
+      "answer_emoji": "💰"
+    },
+    {
+      "id": "CM-L1-061",
+      "level": 1,
+      "status": "Needs review",
+      "puzzle": "What can you catch but not throw?",
+      "answer": "A cold",
+      "reason": "It plays on the double meaning of catch.",
+      "type": "Trick",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-21",
+      "publish_time": "19:00",
+      "slot": "2027-02-21 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "A cold",
+      "answer_check_hash": "ade35f2dee68",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Unstoppable Flying Object",
+      "visual_emojis": [
+        "🤒",
+        "🤧"
+      ],
+      "trap": "A ball",
+      "answer_emoji": "❄️"
+    },
+    {
+      "id": "CM-L2-071",
+      "level": 2,
+      "status": "Needs review",
+      "puzzle": "If you are running a race and pass the person in second place, what place are you in?",
+      "answer": "Second place",
+      "reason": "You took the spot of the person you passed.",
+      "type": "Logic",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-22",
+      "publish_time": "19:00",
+      "slot": "2027-02-22 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "Second place",
+      "answer_check_hash": "1f6044509b51",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "The Big Race",
+      "visual_emojis": [
+        "🏃",
+        "🏁"
+      ],
+      "trap": "First place",
+      "answer_emoji": "🥈"
+    },
+    {
+      "id": "CM-L1-062",
+      "level": 1,
+      "status": "Needs review",
+      "puzzle": "If you have three apples and you take away two, how many do you have?",
+      "answer": "Two",
+      "reason": "The ones you take are the ones you have.",
+      "type": "Math trap",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-23",
+      "publish_time": "19:00",
+      "slot": "2027-02-23 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "Two",
+      "answer_check_hash": "de49cd82cc23",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Fruit Math Trick",
+      "visual_emojis": [
+        "🍎",
+        "🧺"
+      ],
+      "trap": "One",
+      "answer_emoji": "2️⃣"
+    },
+    {
+      "id": "CM-L2-072",
+      "level": 2,
+      "status": "Needs review",
+      "puzzle": "Which weighs more: a pound of lead or a pound of feathers?",
+      "answer": "Neither",
+      "reason": "Both weigh exactly one pound.",
+      "type": "Trick",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-24",
+      "publish_time": "19:00",
+      "slot": "2027-02-24 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "They weigh the same",
+      "answer_check_hash": "fdb53aef9895",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Heavy Or Light?",
+      "visual_emojis": [
+        "⚖️",
+        "🪶"
+      ],
+      "trap": "Lead",
+      "answer_emoji": "🟰"
+    },
+    {
+      "id": "CM-L3-043",
+      "level": 3,
+      "status": "Needs review",
+      "puzzle": "Two items sell for $120 each. One makes a 20% profit, the other a 20% loss. Is the total profit, loss, or break-even?",
+      "answer": "Loss",
+      "reason": "The first cost $100 and the second cost $150, totaling $250 cost for $240 revenue.",
+      "type": "Math trap",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-25",
+      "publish_time": "19:00",
+      "slot": "2027-02-25 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "A loss",
+      "answer_check_hash": "c3a4699ba617",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "The Price Tag",
+      "visual_emojis": [
+        "💰",
+        "📉"
+      ],
+      "trap": "Break-even",
+      "answer_emoji": "💸"
+    },
+    {
+      "id": "CM-L1-063",
+      "level": 1,
+      "status": "Needs review",
+      "puzzle": "What month has 28 days?",
+      "answer": "All of them",
+      "reason": "Every month contains at least 28 days.",
+      "type": "Trick",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-26",
+      "publish_time": "19:00",
+      "slot": "2027-02-26 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "All of them",
+      "answer_check_hash": "29bb429caa18",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Calendar Mystery",
+      "visual_emojis": [
+        "📅",
+        "🗓️"
+      ],
+      "trap": "February",
+      "answer_emoji": "✅"
+    },
+    {
+      "id": "CM-L2-073",
+      "level": 2,
+      "status": "Needs review",
+      "puzzle": "A man pushes his car to a hotel and tells the owner he is bankrupt. Why?",
+      "answer": "He is playing Monopoly",
+      "reason": "The context implies a board game.",
+      "type": "Logic",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-27",
+      "publish_time": "19:00",
+      "slot": "2027-02-27 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "He is playing Monopoly",
+      "answer_check_hash": "2027ec86eafc",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Hotel Guest Trouble",
+      "visual_emojis": [
+        "🚗",
+        "🏨"
+      ],
+      "trap": "His car broke down",
+      "answer_emoji": "🎲"
+    },
+    {
+      "id": "CM-L1-064",
+      "level": 1,
+      "status": "Needs review",
+      "puzzle": "What is always coming but never arrives?",
+      "answer": "Tomorrow",
+      "reason": "It is a classic philosophical riddle.",
+      "type": "Riddle",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-02-28",
+      "publish_time": "19:00",
+      "slot": "2027-02-28 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "Tomorrow",
+      "answer_check_hash": "18d3d6a2c1e0",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "The Eternal Wait",
+      "visual_emojis": [
+        "⏳",
+        "🌅"
+      ],
+      "trap": "The future",
+      "answer_emoji": "🌅"
+    },
+    {
+      "id": "CM-L2-074",
+      "level": 2,
+      "status": "Needs review",
+      "puzzle": "How many sides does a circle have?",
+      "answer": "Two",
+      "reason": "An inside and an outside.",
+      "type": "Trick",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-03-01",
+      "publish_time": "19:00",
+      "slot": "2027-03-01 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "Two",
+      "answer_check_hash": "47a4e9c49744",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Round And Round",
+      "visual_emojis": [
+        "⭕",
+        "✏️"
+      ],
+      "trap": "Zero",
+      "answer_emoji": "2️⃣"
+    },
+    {
+      "id": "CM-L3-044",
+      "level": 3,
+      "status": "Needs review",
+      "puzzle": "A company has $1,000 in cash. They spend half, then spend half of what remains. How much cash is left?",
+      "answer": "$250",
+      "reason": "Half of 1,000 is 500, and half of 500 is 250.",
+      "type": "Finance",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-03-02",
+      "publish_time": "19:00",
+      "slot": "2027-03-02 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "$250",
+      "answer_check_hash": "a28f15f20960",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "Spending Spree",
+      "visual_emojis": [
+        "💵",
+        "🛍️"
+      ],
+      "trap": "$0"
+    },
+    {
+      "id": "CM-L1-065",
+      "level": 1,
+      "status": "Answer mismatch",
+      "puzzle": "What has one eye but cannot see?",
+      "answer": "A hurricane",
+      "reason": "It refers to the center of a storm.",
+      "type": "Riddle",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-03-03",
+      "publish_time": "19:00",
+      "slot": "2027-03-03 · 19:00",
+      "answer_check": "Mismatch",
+      "gemini_answer": "A needle",
+      "answer_check_hash": "1fa0ed2e15a9",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "BLIND BUT SHARP",
+      "visual_emojis": [
+        "🧵",
+        "👁️"
+      ],
+      "trap": "A cyclops",
+      "answer_emoji": "🪡",
+      "note": "Answer check mismatch; Gemini said: A needle"
+    },
+    {
+      "id": "CM-L3-045",
+      "level": 3,
+      "status": "Needs review",
+      "puzzle": "You buy a stock for $50 and sell it for $60. What is your percentage return on the investment?",
+      "answer": "20%",
+      "reason": "The $10 gain is 20% of the $50 initial investment.",
+      "type": "Finance",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-03-04",
+      "publish_time": "19:00",
+      "slot": "2027-03-04 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "20%",
+      "answer_check_hash": "3e9dad009970",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "PROFIT PERCENTAGE MATH",
+      "visual_emojis": [
+        "📈",
+        "💰"
+      ],
+      "trap": "10%",
+      "answer_emoji": "💵"
+    },
+    {
+      "id": "CM-L1-066",
+      "level": 1,
+      "status": "Needs review",
+      "puzzle": "What kind of coat is always wet when you put it on?",
+      "answer": "A coat of paint",
+      "reason": "It plays on the word coat.",
+      "type": "Trick",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-03-05",
+      "publish_time": "19:00",
+      "slot": "2027-03-05 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "A coat of paint",
+      "answer_check_hash": "7087677d4b14",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "ALWAYS SOAKED",
+      "visual_emojis": [
+        "🧥",
+        "💧"
+      ],
+      "trap": "A raincoat",
+      "answer_emoji": "🎨"
+    },
+    {
+      "id": "CM-L3-046",
+      "level": 3,
+      "status": "Needs review",
+      "puzzle": "A store buys an item for $80 and marks it up by 25%. What is the new selling price?",
+      "answer": "$100",
+      "reason": "25% of 80 is 20, and 80 plus 20 equals 100.",
+      "type": "Business",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-03-06",
+      "publish_time": "19:00",
+      "slot": "2027-03-06 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "$100",
+      "answer_check_hash": "cedfe92bb2a2",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "MARKUP MYSTERY",
+      "visual_emojis": [
+        "🏷️",
+        "🛒"
+      ],
+      "trap": "$105",
+      "answer_emoji": "💯"
+    },
+    {
+      "id": "CM-L3-047",
+      "level": 3,
+      "status": "Needs review",
+      "puzzle": "If you have $10 and spend $3.50, then receive $2.00 back, how much money do you have?",
+      "answer": "$8.50",
+      "reason": "10 minus 3.50 is 6.50, plus 2.00 is 8.50.",
+      "type": "Finance",
+      "source": "Auto top-up (Gemini)",
+      "publish_date": "2027-03-07",
+      "publish_time": "19:00",
+      "slot": "2027-03-07 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "$8.50",
+      "answer_check_hash": "f359b070c224",
+      "answer_checked_at": "2026-12-09 03:48",
+      "title": "POCKET CHANGE MATH",
+      "visual_emojis": [
+        "💸",
+        "👛"
+      ],
+      "trap": "$4.50",
+      "answer_emoji": "🪙"
     }
   ],
   "removed_in_review": [
