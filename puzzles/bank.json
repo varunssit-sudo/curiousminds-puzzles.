@@ -6033,7 +6033,7 @@
     {
       "id": "CM-L2-057",
       "level": 2,
-      "status": "Ready to build",
+      "status": "Failed",
       "puzzle": "What is the next number in the sequence: 1, 11, 21, 1211, 111221, ...?",
       "answer": "312211.",
       "reason": "Each term describes the digits of the previous term.",
@@ -6053,7 +6053,7 @@
       ],
       "trap": "1111221",
       "answer_emoji": "🔢",
-      "audio_review": 3.0,
+      "audio_review": 6.0,
       "review_score": 8.0,
       "fix": {
         "kind": "audio",
@@ -6064,8 +6064,8 @@
         ]
       },
       "fix_attempts": 3,
-      "note": "Audio review 3.0: 1211, 111221; 312211 -> auto-fix #3 queued",
-      "last_built": "2026-12-09 16:08",
+      "note": "Audio review 6.0: 30 percent; 1211, 111221; 312211 (still under 8 after 3 fixes: needs a manual look)",
+      "last_built": "2026-12-10 07:42",
       "plain_reveal": true
     },
     {
