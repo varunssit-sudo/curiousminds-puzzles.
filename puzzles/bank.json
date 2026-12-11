@@ -893,7 +893,7 @@
       "publish_at": "2026-12-11T10:00:00Z",
       "youtube_uploaded": "2026-12-11 04:22",
       "made_public": "2026-12-11 20:20",
-      "yt_comment_tries": 1,
+      "yt_comment_tries": 2,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -920,13 +920,13 @@
       "publish_at": "2026-12-11T15:00:00Z",
       "youtube_uploaded": "2026-12-11 04:23",
       "made_public": "2026-12-11 20:20",
-      "yt_comment_tries": 1,
+      "yt_comment_tries": 2,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L1-019",
       "level": 1,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "What has a neck but no head?",
       "answer": "A bottle (or a shirt, or a guitar)",
       "reason": "A bottle has a neck and no head. Shirts and guitars have necks too!",
@@ -983,12 +983,15 @@
       "trap": "A giraffe",
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.mp4",
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-019/CM-L1-019.jpg",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "hNoDOGguKxs",
+      "publish_at": "2026-12-12T05:00:00Z",
+      "youtube_uploaded": "2026-12-12 01:08"
     },
     {
       "id": "CM-L2-019",
       "level": 2,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "A patch of lily pads doubles every day and covers the lake on day 48. When is it half covered?",
       "answer": "Day 47",
       "reason": "It doubles from half to full on the last day.",
@@ -1039,7 +1042,10 @@
       "duration_s": 33.9,
       "audio_script": "Only 38 percent solve this.\nA patch of lily pads doubles every day and covers the lake on day 48. When is it half covered?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nDay 47! <break time='400ms'/> It doubles from half to full on the last day.\nFollow for tomorrow's puzzle.",
       "last_built": "2026-12-05 12:26",
-      "loop_polished": true
+      "loop_polished": true,
+      "youtube_id": "fAP6yiTrKM0",
+      "publish_at": "2026-12-12T10:00:00Z",
+      "youtube_uploaded": "2026-12-12 01:09"
     },
     {
       "id": "CM-L3-017",
@@ -1096,7 +1102,8 @@
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-017/CM-L3-017.mp4",
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-017/CM-L3-017.jpg",
       "duration_s": 45.9,
-      "audio_script": "Only 4 percent can crack this.\none million dollars spend: 3 of 15 suppliers take 80 percent. What does each of the other 12 get on average?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nThe answer is: About sixteen thousand six hundred sixty-seven dollars. <break time='800ms'/> two hundred thousand dollars divided by 12.\nGot it right? Follow for tomorrow's puzzle."
+      "audio_script": "Only 4 percent can crack this.\none million dollars spend: 3 of 15 suppliers take 80 percent. What does each of the other 12 get on average?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nThe answer is: About sixteen thousand six hundred sixty-seven dollars. <break time='800ms'/> two hundred thousand dollars divided by 12.\nGot it right? Follow for tomorrow's puzzle.",
+      "youtube_error": "HTTPError: HTTP Error 404: Not Found"
     },
     {
       "id": "CM-L1-020",
