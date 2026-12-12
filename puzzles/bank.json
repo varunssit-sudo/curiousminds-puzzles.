@@ -988,7 +988,7 @@
       "publish_at": "2026-12-12T05:00:00Z",
       "youtube_uploaded": "2026-12-12 01:08",
       "made_public": "2026-12-12 09:58",
-      "yt_comment_tries": 2,
+      "yt_comment_tries": 3,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -1048,12 +1048,15 @@
       "loop_polished": true,
       "youtube_id": "fAP6yiTrKM0",
       "publish_at": "2026-12-12T10:00:00Z",
-      "youtube_uploaded": "2026-12-12 01:09"
+      "youtube_uploaded": "2026-12-12 01:09",
+      "made_public": "2026-12-12 14:29",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L3-017",
       "level": 3,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "$1M spend: 3 of 15 suppliers take 80%. What does each of the other 12 get on average?",
       "answer": "About $16,667",
       "reason": "$200,000 ÷ 12.",
@@ -1106,7 +1109,10 @@
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/archive-tests/CM-L3-017.jpg",
       "duration_s": 45.9,
       "audio_script": "Only 4 percent can crack this.\none million dollars spend: 3 of 15 suppliers take 80 percent. What does each of the other 12 get on average?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nThe answer is: About sixteen thousand six hundred sixty-seven dollars. <break time='800ms'/> two hundred thousand dollars divided by 12.\nGot it right? Follow for tomorrow's puzzle.",
-      "media_note": "Final render; its own release was wrongly archived to archive-tests on 7 Dec (checked 12 Dec: same puzzle, same length)"
+      "media_note": "Final render; its own release was wrongly archived to archive-tests on 7 Dec (checked 12 Dec: same puzzle, same length)",
+      "youtube_id": "3HGHyDjvGJQ",
+      "publish_at": "2026-12-12T15:00:00Z",
+      "youtube_uploaded": "2026-12-12 14:29"
     },
     {
       "id": "CM-L1-020",
