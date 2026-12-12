@@ -986,7 +986,10 @@
       "loop_polished": true,
       "youtube_id": "hNoDOGguKxs",
       "publish_at": "2026-12-12T05:00:00Z",
-      "youtube_uploaded": "2026-12-12 01:08"
+      "youtube_uploaded": "2026-12-12 01:08",
+      "made_public": "2026-12-12 09:58",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L2-019",
