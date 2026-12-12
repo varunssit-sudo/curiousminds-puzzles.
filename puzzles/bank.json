@@ -1114,7 +1114,7 @@
       "publish_at": "2026-12-12T15:00:00Z",
       "youtube_uploaded": "2026-12-12 14:29",
       "made_public": "2026-12-12 19:08",
-      "yt_comment_tries": 2,
+      "yt_comment_tries": 3,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -7387,6 +7387,42 @@
       "why": "Flat textbook sum (10% off $500), no aha",
       "date": "2026-12-08",
       "by": "Claude review (night window)"
+    }
+  ],
+  "compilations": [
+    {
+      "id": "COMP-2026-12-06",
+      "since": "2026-12-06",
+      "until": "2026-12-12",
+      "puzzles": [
+        "CM-L1-013",
+        "CM-L2-013",
+        "CM-L3-011",
+        "CM-L1-014",
+        "CM-L2-014",
+        "CM-L3-012",
+        "CM-L1-015",
+        "CM-L2-015",
+        "CM-L3-013",
+        "CM-L1-016",
+        "CM-L2-016",
+        "CM-L3-014",
+        "CM-L1-017",
+        "CM-L2-017",
+        "CM-L3-015",
+        "CM-L1-018",
+        "CM-L2-018",
+        "CM-L3-016",
+        "CM-L1-019",
+        "CM-L2-019",
+        "CM-L3-017"
+      ],
+      "title": "21 Brain Puzzles to Test Your IQ 🧩 Riddles, Logic & Business Puzzles (6 Dec – 12 Dec 2026)",
+      "description": "21 puzzles from this week on Curious Minds Puzzles. Pause before each answer and keep score!\n\n0:00 Intro\n0:05 Puzzle 1: What Gets Wetter The More It Dries?\n0:28 Puzzle 2: \"Brothers And Sisters I Have None, But T\n1:07 Puzzle 3: You Buy A Horse For $70, Sell For $80, B\n1:46 Puzzle 4: The More You Take, The More You Leave Be\n2:11 Puzzle 5: One Room Mystery\n2:51 Puzzle 6: A Customer Buys $70 Shoes With A Fake $1\n3:39 Puzzle 7: I Speak Without A Mouth And Hear Without\n4:06 Puzzle 8: Two Doors, Two Guards. One Always Lies, \n4:49 Puzzle 9: 3 Guests Pay $30 For A Room. It'S Really\n5:41 Puzzle 10: What Comes Once In A Minute, Twice In A \n6:08 Puzzle 11: A Farmer Must Cross A River With A Wolf,\n6:50 Puzzle 12: Supplier A: $10 A Unit, Free Shipping. S\n7:38 Puzzle 13: What Has Hands But Can'T Clap?\n8:00 Puzzle 14: A Farmer Has 17 Sheep. All But 9 Run Awa\n8:32 Puzzle 15: Is 10% Off Then Another 10% Off The Same\n9:11 Puzzle 16: What Can Travel Around The World While S\n9:35 Puzzle 17: 5 Machines Make 5 Widgets In 5 Minutes. \n10:09 Puzzle 18: A Supplier Offers 2% Off If You Pay In 1\n10:51 Puzzle 19: What Has A Neck But No Head?\n11:17 Puzzle 20: A Patch Of Lily Pads Doubles Every Day A\n11:49 Puzzle 21: $1M Spend: 3 Of 15 Suppliers Take 80%. W\n12:33 Your score\n\nHow many did you get? Comment your score!\n\nNew puzzle every day, a new compilation every week.\nInstagram: https://www.instagram.com/curiousmindspuzzle/\nFacebook: https://www.facebook.com/curiousmindspuzzles\n\n#puzzles #brainteasers #riddles #iqtest #curiousminds\n\nEmoji art: Twemoji, CC-BY 4.0",
+      "built": "2026-12-13 03:08",
+      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/COMP-2026-12-06/compilation-2026-12-06.mp4",
+      "youtube_id": "8EUgV3OC288",
+      "status": "Uploaded"
     }
   ]
 }
