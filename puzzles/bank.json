@@ -1175,7 +1175,7 @@
       "publish_at": "2026-12-13T05:00:00Z",
       "youtube_uploaded": "2026-12-13 03:14",
       "made_public": "2026-12-13 17:57",
-      "yt_comment_tries": 2,
+      "yt_comment_tries": 3,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -1236,7 +1236,7 @@
       "publish_at": "2026-12-13T10:00:00Z",
       "youtube_uploaded": "2026-12-13 03:14",
       "made_public": "2026-12-13 17:57",
-      "yt_comment_tries": 2,
+      "yt_comment_tries": 3,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -1300,13 +1300,13 @@
       "publish_at": "2026-12-13T15:00:00Z",
       "youtube_uploaded": "2026-12-13 03:14",
       "made_public": "2026-12-13 23:19",
-      "yt_comment_tries": 1,
+      "yt_comment_tries": 2,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L1-021",
       "level": 1,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "What goes up but never comes down?",
       "answer": "Your age",
       "reason": "It only ever increases.",
@@ -1356,12 +1356,15 @@
       "review_score": 9.0,
       "duration_s": 24.9,
       "audio_script": "Only 71 percent get this right.\nWhat goes up but never comes down?\nPause the video, and drop your answer in the comments.\nThe answer is...\nYour age! <break time='400ms'/> It only ever increases.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 13:17"
+      "last_built": "2026-12-05 13:17",
+      "youtube_id": "l97IpvvQ5D8",
+      "publish_at": "2026-12-14T05:00:00Z",
+      "youtube_uploaded": "2026-12-14 02:57"
     },
     {
       "id": "CM-L2-021",
       "level": 2,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "Two ropes each burn in 60 minutes, unevenly. Measure 45 minutes.",
       "answer": "Light rope A at both ends and rope B at one end. When A is gone (30 min), light B's other end (15 min more).",
       "reason": "Both ends burning halves the time.",
@@ -1413,12 +1416,15 @@
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-021/CM-L2-021.mp4",
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-021/CM-L2-021.jpg",
       "duration_s": 42.6,
-      "audio_script": "Only 46 percent solve this.\nTwo ropes each burn in 60 minutes, unevenly. Measure 45 minutes.\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: Light rope A at both ends and rope B at one end. When A is gone (30 minutes), light B's other end (15 minutes more). <break time='800ms'/> Both ends burning halves the time.\nFollow for tomorrow's puzzle."
+      "audio_script": "Only 46 percent solve this.\nTwo ropes each burn in 60 minutes, unevenly. Measure 45 minutes.\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: Light rope A at both ends and rope B at one end. When A is gone (30 minutes), light B's other end (15 minutes more). <break time='800ms'/> Both ends burning halves the time.\nFollow for tomorrow's puzzle.",
+      "youtube_id": "flG4CEyu4zM",
+      "publish_at": "2026-12-14T10:00:00Z",
+      "youtube_uploaded": "2026-12-14 02:57"
     },
     {
       "id": "CM-L3-019",
       "level": 3,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "Cost $80, sell at $100. What are the markup and the margin?",
       "answer": "Markup 25%, margin 20%",
       "reason": "Markup on cost (20/80), margin on price (20/100).",
@@ -1469,7 +1475,10 @@
       "duration_s": 43.7,
       "audio_script": "Only 7 percent can crack this.\nCost eighty dollars sell at one hundred dollars. What are the markup and the margin?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nMarkup 25 percent, margin 20 percent! <break time='400ms'/> Markup on cost (20/80), margin on price (20/100).\nGot it right? Follow for tomorrow's puzzle.",
       "last_built": "2026-12-05 13:53",
-      "media_note": "Final render; its own release was wrongly archived to archive-tests on 7 Dec (checked 12 Dec: same puzzle, same length)"
+      "media_note": "Final render; its own release was wrongly archived to archive-tests on 7 Dec (checked 12 Dec: same puzzle, same length)",
+      "youtube_id": "daw7MF7uHuQ",
+      "publish_at": "2026-12-14T15:00:00Z",
+      "youtube_uploaded": "2026-12-14 02:57"
     },
     {
       "id": "CM-L1-022",
