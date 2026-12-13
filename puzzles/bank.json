@@ -1175,7 +1175,7 @@
       "publish_at": "2026-12-13T05:00:00Z",
       "youtube_uploaded": "2026-12-13 03:14",
       "made_public": "2026-12-13 17:57",
-      "yt_comment_tries": 1,
+      "yt_comment_tries": 2,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -1236,7 +1236,7 @@
       "publish_at": "2026-12-13T10:00:00Z",
       "youtube_uploaded": "2026-12-13 03:14",
       "made_public": "2026-12-13 17:57",
-      "yt_comment_tries": 1,
+      "yt_comment_tries": 2,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -1298,7 +1298,10 @@
       "media_note": "Final render; its own release was wrongly archived to archive-tests on 7 Dec (checked 12 Dec: same puzzle, same length)",
       "youtube_id": "tf1_SLIwJlg",
       "publish_at": "2026-12-13T15:00:00Z",
-      "youtube_uploaded": "2026-12-13 03:14"
+      "youtube_uploaded": "2026-12-13 03:14",
+      "made_public": "2026-12-13 23:19",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L1-021",
