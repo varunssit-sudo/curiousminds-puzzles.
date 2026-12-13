@@ -1173,7 +1173,10 @@
       "last_built": "2026-12-05 13:17",
       "youtube_id": "k_iRwUAttV0",
       "publish_at": "2026-12-13T05:00:00Z",
-      "youtube_uploaded": "2026-12-13 03:14"
+      "youtube_uploaded": "2026-12-13 03:14",
+      "made_public": "2026-12-13 17:57",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L2-020",
@@ -1231,7 +1234,10 @@
       "last_built": "2026-12-05 13:17",
       "youtube_id": "3_HAgu9AWDU",
       "publish_at": "2026-12-13T10:00:00Z",
-      "youtube_uploaded": "2026-12-13 03:14"
+      "youtube_uploaded": "2026-12-13 03:14",
+      "made_public": "2026-12-13 17:57",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L3-018",
