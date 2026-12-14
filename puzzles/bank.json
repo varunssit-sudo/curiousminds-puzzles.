@@ -6465,7 +6465,7 @@
     {
       "id": "CM-L1-064",
       "level": 1,
-      "status": "Failed",
+      "status": "Ready to build",
       "puzzle": "What is always coming but never arrives?",
       "answer": "Tomorrow",
       "reason": "It is a classic philosophical riddle.",
@@ -6516,7 +6516,7 @@
     {
       "id": "CM-L1-066",
       "level": 1,
-      "status": "Failed",
+      "status": "Ready to build",
       "puzzle": "What kind of coat is always wet when you put it on?",
       "answer": "A coat of paint",
       "reason": "It plays on the word coat.",
@@ -6542,7 +6542,7 @@
     {
       "id": "CM-L2-075",
       "level": 2,
-      "status": "Failed",
+      "status": "Ready to build",
       "puzzle": "A rope ladder hangs off a boat. Its bottom rung touches the water. The rungs are 1 foot apart. The tide rises 3 feet. How many rungs are underwater now?",
       "answer": "None",
       "reason": "The boat floats, so it rises with the tide, and the ladder rises with it.",
@@ -6569,7 +6569,7 @@
     {
       "id": "CM-L3-048",
       "level": 3,
-      "status": "Failed",
+      "status": "Ready to build",
       "puzzle": "You sell 100 mugs a day at $10 each. Cut the price to $8 and you sell 120 a day. Does daily revenue go up or down?",
       "answer": "Down, by $40",
       "reason": "Before: 100 × $10 = $1,000. After: 120 × $8 = $960. 20% more mugs does not make up for 20% off.",
@@ -6595,7 +6595,7 @@
     {
       "id": "CM-L1-067",
       "level": 1,
-      "status": "Failed",
+      "status": "Ready to build",
       "puzzle": "I'm tall when I'm young and short when I'm old. What am I?",
       "answer": "A candle (or a pencil!)",
       "reason": "A candle burns down and a pencil is sharpened down, so both get shorter as they get older.",
