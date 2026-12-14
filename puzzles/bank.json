@@ -1361,7 +1361,7 @@
       "publish_at": "2026-12-14T05:00:00Z",
       "youtube_uploaded": "2026-12-14 02:57",
       "made_public": "2026-12-14 18:57",
-      "yt_comment_tries": 1,
+      "yt_comment_tries": 2,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -1424,7 +1424,7 @@
       "publish_at": "2026-12-14T10:00:00Z",
       "youtube_uploaded": "2026-12-14 02:57",
       "made_public": "2026-12-14 18:57",
-      "yt_comment_tries": 1,
+      "yt_comment_tries": 2,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -1484,12 +1484,15 @@
       "media_note": "Final render; its own release was wrongly archived to archive-tests on 7 Dec (checked 12 Dec: same puzzle, same length)",
       "youtube_id": "daw7MF7uHuQ",
       "publish_at": "2026-12-14T15:00:00Z",
-      "youtube_uploaded": "2026-12-14 02:57"
+      "youtube_uploaded": "2026-12-14 02:57",
+      "made_public": "2026-12-15 01:19",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L1-022",
       "level": 1,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "What has one eye but can't see?",
       "answer": "A needle",
       "reason": "The eye is where the thread goes.",
@@ -1539,12 +1542,15 @@
       "review_score": 9.0,
       "duration_s": 23.8,
       "audio_script": "Only 54 percent get this right.\nWhat has one eye but can't see?\nPause the video, and drop your answer in the comments.\nThe answer is...\nA needle! <break time='400ms'/> The eye is where the thread goes.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 13:53"
+      "last_built": "2026-12-05 13:53",
+      "youtube_id": "JyCQzRMNTdc",
+      "publish_at": "2026-12-15T05:00:00Z",
+      "youtube_uploaded": "2026-12-15 01:19"
     },
     {
       "id": "CM-L2-022",
       "level": 2,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "How many months have 28 days?",
       "answer": "All 12",
       "reason": "Every month has at least 28 days.",
@@ -1602,13 +1608,16 @@
       "visual_emojis": [
         "🗓️",
         "❓"
-      ]
+      ],
+      "youtube_id": "-cIIu4N7QlM",
+      "publish_at": "2026-12-15T10:00:00Z",
+      "youtube_uploaded": "2026-12-15 01:19"
     },
     {
       "id": "CM-L3-001",
       "level": 3,
       "slot": "2026-12-15 · 19:00",
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "Spend report: Supplier A $420,000 (35%), B $300,000 (25%), C $240,000 (20%), D $180,000 (15%). Total spend: $1,200,000. What's wrong with this report?",
       "answer": "$60,000 is missing",
       "reason": "The rows add up to $1,140,000 and the shares to 95%. Five per cent of spend sits outside the report, often unclassified or off-contract spend.",
@@ -1655,7 +1664,10 @@
       "review_score": 9.0,
       "duration_s": 70.4,
       "audio_script": "Only 2 percent can crack this.\nSpend report: Supplier A four hundred twenty thousand dollars (35 percent), B three hundred thousand dollars (25 percent), C two hundred forty thousand dollars (20 percent), D one hundred eighty thousand dollars (15 percent). Total spend: one million two hundred thousand dollars. What's wrong with this report?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nsixty thousand dollars is missing! <break time='400ms'/> The rows add up to one million one hundred forty thousand dollars and the shares to 95 percent. Five per cent of spend sits outside the report, often unclassified or off-contract spend.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 15:06"
+      "last_built": "2026-12-05 15:06",
+      "youtube_id": "NHHmVMA4fIM",
+      "publish_at": "2026-12-15T15:00:00Z",
+      "youtube_uploaded": "2026-12-15 01:19"
     },
     {
       "id": "CM-L1-023",
