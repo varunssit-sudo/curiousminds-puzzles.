@@ -1,3 +1,4 @@
-credits: used 28025 of 34965, left 6940, resets 2027-01-04 18:39 Dubai
-credits_left=6940
-credits_reset=2027-01-04 18:39
+step: check | puzzles: CM-L2-075, CM-L3-048, CM-L1-067
+CM-L2-075: OK (ours: None | Gemini: 0)
+CM-L3-048: OK (ours: Down, by $40 | Gemini: down)
+CM-L1-067: OK (ours: A candle (or a pencil!) | Gemini: a candle)

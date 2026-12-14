@@ -6553,7 +6553,12 @@
       "source": "Claude review (night window, 14 Dec 2026)",
       "publish_date": "2027-02-02",
       "publish_time": "19:00",
-      "slot": "2027-02-02 · 19:00"
+      "slot": "2027-02-02 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "0",
+      "answer_check_hash": "4192938a0d32",
+      "answer_checked_at": "2026-12-14 22:10",
+      "title": "RISING TIDE PUZZLE"
     },
     {
       "id": "CM-L3-048",
@@ -6572,7 +6577,12 @@
       "source": "Claude review (night window, 14 Dec 2026)",
       "publish_date": "2027-02-05",
       "publish_time": "19:00",
-      "slot": "2027-02-05 · 19:00"
+      "slot": "2027-02-05 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "down",
+      "answer_check_hash": "ea4e5ba3bb25",
+      "answer_checked_at": "2026-12-14 22:10",
+      "title": "PRICING STRATEGY TEST"
     },
     {
       "id": "CM-L1-067",
@@ -6591,7 +6601,12 @@
       "source": "Claude review (night window, 14 Dec 2026)",
       "publish_date": "2027-02-13",
       "publish_time": "19:00",
-      "slot": "2027-02-13 · 19:00"
+      "slot": "2027-02-13 · 19:00",
+      "answer_check": "OK",
+      "gemini_answer": "a candle",
+      "answer_check_hash": "159c5aa7f3f9",
+      "answer_checked_at": "2026-12-14 22:10",
+      "title": "SHRINKING WITH AGE"
     }
   ],
   "removed_in_review": [
