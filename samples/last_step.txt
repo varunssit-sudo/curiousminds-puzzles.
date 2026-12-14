@@ -1,4 +1,26 @@
-step: check | puzzles: CM-L2-075, CM-L3-048, CM-L1-067
-CM-L2-075: OK (ours: None | Gemini: 0)
-CM-L3-048: OK (ours: Down, by $40 | Gemini: down)
-CM-L1-067: OK (ours: A candle (or a pencil!) | Gemini: a candle)
+step: build | puzzles: CM-L1-064, CM-L1-066, CM-L2-075, CM-L3-048, CM-L1-067
+CM-L1-064 (level 1)
+  answer check: OK, checked 2026-12-09 03:48 (Gemini: Tomorrow)
+  visuals: ⏳ 🏃 | answer 🌅 | title The Eternal Wait
+  picture review (silent draft, before voicing): 10.0/10 []
+  FAILED: RuntimeError: ElevenLabs TTS failed: HTTP 401 b'{"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice
+CM-L1-066 (level 1)
+  answer check: OK, checked 2026-12-09 03:48 (Gemini: A coat of paint)
+  visuals: 💧 | answer 🎨 | title ALWAYS SOAKED
+  picture review (silent draft, before voicing): 10.0/10 []
+  FAILED: RuntimeError: ElevenLabs TTS failed: HTTP 401 b'{"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice
+CM-L2-075 (level 2)
+  answer check: OK, checked 2026-12-14 22:10 (Gemini: 0)
+  visuals: 🪜 🌊 | answer ⛵ | title RISING TIDE PUZZLE
+  picture review (silent draft, before voicing): 10.0/10 []
+  FAILED: RuntimeError: ElevenLabs TTS failed: HTTP 401 b'{"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice
+CM-L3-048 (level 3)
+  answer check: OK, checked 2026-12-14 22:10 (Gemini: down)
+  visuals: ☕ 🏷️ | answer 📉 | title PRICING STRATEGY TEST
+  picture review (silent draft, before voicing): 10.0/10 []
+  FAILED: RuntimeError: ElevenLabs TTS failed: HTTP 401 b'{"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice
+CM-L1-067 (level 1)
+  answer check: OK, checked 2026-12-14 22:10 (Gemini: a candle)
+  visuals: 📏 ⏳ | answer 🕯️ | title SHRINKING WITH AGE
+  picture review (silent draft, before voicing): 10.0/10 []
+  FAILED: RuntimeError: ElevenLabs TTS failed: HTTP 401 b'{"detail":{"type":"payment_required","code":"payment_issue","message":"Your subscription has a failed or incomplete payment. Complete the latest invoice
