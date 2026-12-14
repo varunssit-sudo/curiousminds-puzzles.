@@ -1359,7 +1359,10 @@
       "last_built": "2026-12-05 13:17",
       "youtube_id": "l97IpvvQ5D8",
       "publish_at": "2026-12-14T05:00:00Z",
-      "youtube_uploaded": "2026-12-14 02:57"
+      "youtube_uploaded": "2026-12-14 02:57",
+      "made_public": "2026-12-14 18:57",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L2-021",
@@ -1419,7 +1422,10 @@
       "audio_script": "Only 46 percent solve this.\nTwo ropes each burn in 60 minutes, unevenly. Measure 45 minutes.\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: Light rope A at both ends and rope B at one end. When A is gone (30 minutes), light B's other end (15 minutes more). <break time='800ms'/> Both ends burning halves the time.\nFollow for tomorrow's puzzle.",
       "youtube_id": "flG4CEyu4zM",
       "publish_at": "2026-12-14T10:00:00Z",
-      "youtube_uploaded": "2026-12-14 02:57"
+      "youtube_uploaded": "2026-12-14 02:57",
+      "made_public": "2026-12-14 18:57",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L3-019",
