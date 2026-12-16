@@ -1486,7 +1486,7 @@
       "publish_at": "2026-12-14T15:00:00Z",
       "youtube_uploaded": "2026-12-14 02:57",
       "made_public": "2026-12-15 01:19",
-      "yt_comment_tries": 2,
+      "yt_comment_tries": 3,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -1545,7 +1545,10 @@
       "last_built": "2026-12-05 13:53",
       "youtube_id": "JyCQzRMNTdc",
       "publish_at": "2026-12-15T05:00:00Z",
-      "youtube_uploaded": "2026-12-15 01:19"
+      "youtube_uploaded": "2026-12-15 01:19",
+      "made_public": "2026-12-16 10:00",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L2-022",
@@ -1611,7 +1614,10 @@
       ],
       "youtube_id": "-cIIu4N7QlM",
       "publish_at": "2026-12-15T10:00:00Z",
-      "youtube_uploaded": "2026-12-15 01:19"
+      "youtube_uploaded": "2026-12-15 01:19",
+      "made_public": "2026-12-16 10:00",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L3-001",
@@ -1667,12 +1673,15 @@
       "last_built": "2026-12-05 15:06",
       "youtube_id": "NHHmVMA4fIM",
       "publish_at": "2026-12-15T15:00:00Z",
-      "youtube_uploaded": "2026-12-15 01:19"
+      "youtube_uploaded": "2026-12-15 01:19",
+      "made_public": "2026-12-16 10:00",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L1-023",
       "level": 1,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "What can you catch but never throw?",
       "answer": "A cold",
       "reason": "You catch a cold, you can't throw it.",
@@ -1729,12 +1738,18 @@
       "old_image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.jpg",
       "loop_polished": true,
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.jpg"
+      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-023/CM-L1-023.jpg",
+      "youtube_id": "IW8KVooNJHQ",
+      "publish_at": null,
+      "youtube_uploaded": "2026-12-16 09:59",
+      "made_public": "2026-12-16 10:00",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L2-023",
       "level": 2,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "What is the angle between the clock hands at 3:15?",
       "answer": "7.5 degrees",
       "reason": "At 3:15 the minute hand points at 3, but the hour hand has moved a quarter of the way to 4. A quarter of 30 degrees is 7.5 degrees.",
@@ -1787,7 +1802,10 @@
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-023/CM-L2-023.mp4",
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L2-023/CM-L2-023.jpg",
       "duration_s": 41.1,
-      "audio_script": "Only 34 percent solve this.\nWhat is the angle between the clock hands at three fifteen?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: 7.5 degrees. <break time='800ms'/> At three fifteen the minute hand points at 3, but the hour hand has moved a quarter of the way to 4. A quarter of 30 degrees is 7.5 degrees.\nFollow for tomorrow's puzzle."
+      "audio_script": "Only 34 percent solve this.\nWhat is the angle between the clock hands at three fifteen?\nPause the video, and drop your answer in the comments.\nAnd the answer...\nThe answer is: 7.5 degrees. <break time='800ms'/> At three fifteen the minute hand points at 3, but the hour hand has moved a quarter of the way to 4. A quarter of 30 degrees is 7.5 degrees.\nFollow for tomorrow's puzzle.",
+      "youtube_id": "Lr0RmHfu0Aw",
+      "publish_at": "2026-12-16T10:00:00Z",
+      "youtube_uploaded": "2026-12-16 10:00"
     },
     {
       "id": "CM-L1-024",
@@ -2376,7 +2394,7 @@
       "id": "CM-L3-007",
       "level": 3,
       "slot": "2026-12-16 · 19:00",
-      "status": "Rendered",
+      "status": "Uploaded",
       "type": "picture_equation",
       "rows": [
         "💵 + 💵 = $200",
@@ -2434,7 +2452,10 @@
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-007/CM-L3-007.mp4",
       "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L3-007/CM-L3-007.jpg",
       "duration_s": 53.4,
-      "audio_script": "Only 3 percent can crack this.\nTwo cash piles make 200 dollars. One pile with one year of growth makes 110 dollars. What about two years of growth?\nPause the video, and drop your answer in the comments.\nThe answer is...\none hundred twenty-one dollars! <break time='400ms'/> Each pile equals one hundred dollars and growth equals times 1.1. Two years: 100 times 1.1 times 1.1 equals one hundred twenty-one dollars not one hundred twenty dollars.\nGot it right? Follow for tomorrow's puzzle."
+      "audio_script": "Only 3 percent can crack this.\nTwo cash piles make 200 dollars. One pile with one year of growth makes 110 dollars. What about two years of growth?\nPause the video, and drop your answer in the comments.\nThe answer is...\none hundred twenty-one dollars! <break time='400ms'/> Each pile equals one hundred dollars and growth equals times 1.1. Two years: 100 times 1.1 times 1.1 equals one hundred twenty-one dollars not one hundred twenty dollars.\nGot it right? Follow for tomorrow's puzzle.",
+      "youtube_id": "BGsaE_VrL4w",
+      "publish_at": "2026-12-16T15:00:00Z",
+      "youtube_uploaded": "2026-12-16 10:00"
     },
     {
       "id": "CM-L1-003",
