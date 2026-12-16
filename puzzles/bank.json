@@ -1807,13 +1807,13 @@
       "publish_at": "2026-12-16T10:00:00Z",
       "youtube_uploaded": "2026-12-16 10:00",
       "made_public": "2026-12-16 19:29",
-      "yt_comment_tries": 2,
+      "yt_comment_tries": 3,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L1-024",
       "level": 1,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "What is full of holes but still holds water?",
       "answer": "A sponge",
       "reason": "Water sits in its holes.",
@@ -1863,12 +1863,15 @@
       "review_score": 10.0,
       "duration_s": 25.2,
       "audio_script": "Only 62 percent get this right.\nWhat is full of holes but still holds water?\nPause the video, and drop your answer in the comments.\nHere's the answer.\nA sponge! <break time='400ms'/> Water sits in its holes.\nGot it right? Follow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 15:06"
+      "last_built": "2026-12-05 15:06",
+      "youtube_id": "w0XVnKyWCYc",
+      "publish_at": "2026-12-17T05:00:00Z",
+      "youtube_uploaded": "2026-12-17 01:12"
     },
     {
       "id": "CM-L2-024",
       "level": 2,
-      "status": "Rendered",
+      "status": "Uploaded",
       "puzzle": "Sally has 3 brothers. Each brother has 2 sisters. How many sisters does Sally have?",
       "answer": "1",
       "reason": "The brothers' 2 sisters are Sally and one more.",
@@ -1919,7 +1922,10 @@
       "review_score": 10.0,
       "duration_s": 33.6,
       "audio_script": "Only 38 percent solve this.\nSally has 3 brothers. Each brother has 2 sisters. How many sisters does Sally have?\nPause the video, and drop your answer in the comments.\nThe answer is...\n1! <break time='400ms'/> The brothers' 2 sisters are Sally and one more.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-05 15:06"
+      "last_built": "2026-12-05 15:06",
+      "youtube_id": "j7iV6akSY7Y",
+      "publish_at": "2026-12-17T10:00:00Z",
+      "youtube_uploaded": "2026-12-17 01:12"
     },
     {
       "id": "CM-L1-025",
@@ -2460,7 +2466,7 @@
       "publish_at": "2026-12-16T15:00:00Z",
       "youtube_uploaded": "2026-12-16 10:00",
       "made_public": "2026-12-16 19:29",
-      "yt_comment_tries": 2,
+      "yt_comment_tries": 3,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -3790,7 +3796,8 @@
       "review_score": 9.0,
       "duration_s": 30.9,
       "audio_script": "Only 71 percent get this right.\nThree cats make thirty. Two dogs make fourteen. What is a cat minus a dog?\nPause the video, and drop your answer in the comments.\nThe answer is...\n3! <break time='400ms'/> Cat equals 10, dog equals 7, so 10 minus 7 equals 3.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-06 12:25"
+      "last_built": "2026-12-06 12:25",
+      "youtube_error": "HTTPError: HTTP Error 404: Not Found"
     },
     {
       "id": "CM-L2-032",
