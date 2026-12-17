@@ -50,3 +50,9 @@ All look-and-sound settings are in `config/template.json` (sounds and volumes, t
 - Never type passwords or keys; secrets live only in the repo's Actions secrets.
 - Another Claude session may also be working in this repo: fetch and rebase before every push, never overwrite puzzles you didn't change, and keep both sides' work when merging `puzzles/bank.json`.
 - Commit messages end with the Co-Authored-By and Claude-Session lines. Report results plainly: what was built, links, scores, and what Varun must do.
+
+## Full workflow, leftovers first (Varun, 17 Dec 2026)
+Curious Minds builds, reviews and posting moved to the private faceless-studio repo on 15 Dec 2026
+(`channels/curious-minds/`); its top `CLAUDE.md` holds the build rule: every item through every step, no skipped review
+(OpenAI first, Claude with the same prompt if OpenAI fails), half-done items finished first in posting-date order. This
+repo now only uploads to YouTube until those keys move; any build or upload run here follows the same rule.
