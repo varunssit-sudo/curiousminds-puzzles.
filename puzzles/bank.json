@@ -1868,7 +1868,7 @@
       "publish_at": "2026-12-17T05:00:00Z",
       "youtube_uploaded": "2026-12-17 01:12",
       "made_public": "2026-12-17 14:02",
-      "yt_comment_tries": 1,
+      "yt_comment_tries": 2,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -1930,7 +1930,7 @@
       "publish_at": "2026-12-17T10:00:00Z",
       "youtube_uploaded": "2026-12-17 01:12",
       "made_public": "2026-12-17 14:02",
-      "yt_comment_tries": 1,
+      "yt_comment_tries": 2,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
@@ -7242,7 +7242,7 @@
       "youtube_id": "8EUgV3OC288",
       "status": "Uploaded",
       "made_public": "2026-12-17 14:02",
-      "yt_comment_tries": 1,
+      "yt_comment_tries": 2,
       "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     }
   ]
