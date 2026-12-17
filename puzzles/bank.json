@@ -3791,13 +3791,12 @@
         "template": 2
       },
       "loop_polished": true,
-      "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-010/CM-L1-010.mp4",
-      "image_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/CM-L1-010/CM-L1-010.jpg",
+      "video_url": "https://github.com/varunssit-sudo/lifeofp-media/releases/download/cm-CM-L1-010/CM-L1-010.mp4",
+      "image_url": "https://github.com/varunssit-sudo/lifeofp-media/releases/download/cm-CM-L1-010/CM-L1-010.jpg",
       "review_score": 9.0,
       "duration_s": 30.9,
       "audio_script": "Only 71 percent get this right.\nThree cats make thirty. Two dogs make fourteen. What is a cat minus a dog?\nPause the video, and drop your answer in the comments.\nThe answer is...\n3! <break time='400ms'/> Cat equals 10, dog equals 7, so 10 minus 7 equals 3.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-06 12:25",
-      "youtube_error": "HTTPError: HTTP Error 404: Not Found"
+      "last_built": "2026-12-06 12:25"
     },
     {
       "id": "CM-L2-032",
