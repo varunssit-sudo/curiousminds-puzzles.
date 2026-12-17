@@ -1866,7 +1866,10 @@
       "last_built": "2026-12-05 15:06",
       "youtube_id": "w0XVnKyWCYc",
       "publish_at": "2026-12-17T05:00:00Z",
-      "youtube_uploaded": "2026-12-17 01:12"
+      "youtube_uploaded": "2026-12-17 01:12",
+      "made_public": "2026-12-17 14:02",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L2-024",
@@ -1925,7 +1928,10 @@
       "last_built": "2026-12-05 15:06",
       "youtube_id": "j7iV6akSY7Y",
       "publish_at": "2026-12-17T10:00:00Z",
-      "youtube_uploaded": "2026-12-17 01:12"
+      "youtube_uploaded": "2026-12-17 01:12",
+      "made_public": "2026-12-17 14:02",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     },
     {
       "id": "CM-L1-025",
@@ -3740,7 +3746,7 @@
       "id": "CM-L1-010",
       "level": 1,
       "slot": "2027-01-04 · 19:00",
-      "status": "Rendered",
+      "status": "Uploaded",
       "type": "picture_equation",
       "rows": [
         "🐱 + 🐱 + 🐱 = 30",
@@ -3796,7 +3802,10 @@
       "review_score": 9.0,
       "duration_s": 30.9,
       "audio_script": "Only 71 percent get this right.\nThree cats make thirty. Two dogs make fourteen. What is a cat minus a dog?\nPause the video, and drop your answer in the comments.\nThe answer is...\n3! <break time='400ms'/> Cat equals 10, dog equals 7, so 10 minus 7 equals 3.\nFollow for tomorrow's puzzle.",
-      "last_built": "2026-12-06 12:25"
+      "last_built": "2026-12-06 12:25",
+      "youtube_id": "Efha3t3eD5M",
+      "publish_at": "2026-12-17T15:00:00Z",
+      "youtube_uploaded": "2026-12-17 14:02"
     },
     {
       "id": "CM-L2-032",
@@ -7231,7 +7240,10 @@
       "built": "2026-12-13 03:08",
       "video_url": "https://github.com/varunssit-sudo/curiousminds-puzzles./releases/download/COMP-2026-12-06/compilation-2026-12-06.mp4",
       "youtube_id": "8EUgV3OC288",
-      "status": "Uploaded"
+      "status": "Uploaded",
+      "made_public": "2026-12-17 14:02",
+      "yt_comment_tries": 1,
+      "yt_comment_error": "HTTP 403 b'{\\n  \"error\": {\\n    \"code\": 403,\\n    \"message\": \"Request had insufficient authentication scopes.\",\\n    \"errors\": [\\n      {\\n        \"message\": \"Insufficient Permission\",\\n        \"domai"
     }
   ]
 }
